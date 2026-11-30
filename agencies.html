@@ -45,11 +45,12 @@
   /* What we handle: numbered service index */
   .handle{background:linear-gradient(160deg,#EAF7F8,#fff 55%);margin:12px;border-radius:32px;border:1px solid var(--line)}
   .handle .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:20px 70px;align-items:start}
-  .handle .section-head{grid-column:1;grid-row:1;display:block;margin:0;position:sticky;top:120px}
+  .handle-side{grid-column:1;grid-row:1;position:sticky;top:110px;display:flex;flex-direction:column;gap:28px}
+  .handle .section-head{display:block;margin:0}
   .handle .section-head .lead{margin-top:18px!important;color:var(--muted)}
-  .handle .promise{grid-column:1;grid-row:2;text-align:left;margin:0;font-size:1.05rem;background:var(--cedar);color:rgba(255,255,255,.75);border-radius:22px;padding:22px 24px}
+  .handle .promise{text-align:left;margin:0;font-size:1.05rem;background:var(--cedar);color:rgba(255,255,255,.75);border-radius:22px;padding:22px 24px}
   .handle .promise b{color:var(--saffron);display:block;margin-top:6px;font-size:1.2rem}
-  .handle .cards.five{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;gap:0;counter-reset:h;border-top:1px solid var(--line)}
+  .handle .cards.five{grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:0;counter-reset:h;border-top:1px solid var(--line)}
   .handle .card.plain{counter-increment:h;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;transition:background .3s,padding .3s}
   .handle .card.plain .body{display:grid;grid-template-columns:54px 52px 1fr 44px;align-items:center;gap:4px 18px;padding:24px 14px}
   .handle .card.plain .body::before{content:counter(h,decimal-leading-zero);font-family:var(--serif);font-weight:600;font-size:1.5rem;letter-spacing:-.03em;color:var(--turq)}
@@ -66,8 +67,31 @@
   .handle .card.plain:hover p{color:rgba(255,255,255,.7)}
   .handle .card.plain:hover .body::after{background:var(--turq);border-color:var(--turq);transform:rotate(-45deg)}
   .handle .card.plain:hover .ico{background:rgba(255,255,255,.1);border-color:transparent}
-  @media (max-width:1060px){.handle .wrap{grid-template-columns:1fr}.handle .section-head,.handle .promise,.handle .cards.five{grid-column:1;grid-row:auto;position:static}.handle .promise{order:3}}
+  @media (max-width:1060px){.handle .wrap{grid-template-columns:1fr}.handle-side,.handle .cards.five{grid-column:1;grid-row:auto;position:static}}
   @media (max-width:640px){.handle{margin:8px;border-radius:24px}.handle .card.plain .body{grid-template-columns:40px 1fr;gap:4px 14px;padding:20px 4px}.handle .card .ico,.handle .card.plain .body::after{display:none}.handle .card.plain .body>h3,.handle .card.plain .body>p{grid-column:2}.handle .card.plain .body::before{grid-column:1;font-size:1.2rem}}
+  /* Why Morocco with us: photo background, glass cards */
+  .why-ma{position:relative;margin:12px;border-radius:32px;overflow:hidden;color:#fff;isolation:isolate;padding:120px 0 40px;
+    background:linear-gradient(180deg,rgba(7,20,28,.55),rgba(7,20,28,.88) 70%),url('assets/media/assets/site/img/agafay.webp') center/cover}
+  .why-ma .section-head{flex-direction:column;align-items:center;text-align:center;gap:0;margin-bottom:60px}
+  .why-ma .section-head>div{display:flex;flex-direction:column;align-items:center}
+  .why-ma .eyebrow{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff;backdrop-filter:blur(8px)}
+  .why-ma h2{color:#fff;max-width:20ch;font-size:clamp(2rem,4.4vw,3.6rem)}
+  .why-ma h2 em{color:var(--saffron)}
+  .why-ma .section-head .lead{color:rgba(255,255,255,.78);max-width:58ch;margin:14px auto 0!important}
+  .why-ma .cards.four{gap:16px;counter-reset:w}
+  .why-ma .card.plain{counter-increment:w;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:.35s}
+  .why-ma .card.plain:hover{background:rgba(255,255,255,.16);transform:translateY(-6px)}
+  .why-ma .card.plain .body{position:relative}
+  .why-ma .card.plain .body::after{content:counter(w,decimal-leading-zero);position:absolute;top:28px;right:26px;font-family:var(--serif);font-weight:600;font-size:.9rem;color:var(--saffron)}
+  .why-ma .card .ico{background:var(--turq);color:var(--cedar);font-weight:700}
+  .why-ma .card.plain h3{color:#fff}
+  .why-ma .card.plain p{color:rgba(255,255,255,.72);margin:0}
+  .why-ma .sets-apart{margin-top:22px;background:linear-gradient(120deg,var(--clay),#0E6472);border:1px solid rgba(255,255,255,.12);display:grid;grid-template-columns:.8fr 2fr;gap:30px;align-items:center}
+  .why-ma .sets-apart h3{color:#fff;margin:0;font-size:1.5rem}
+  .why-ma .sets-apart p{color:rgba(255,255,255,.78)}
+  .why-ma .sets-apart p b{display:block;margin-top:8px;color:var(--saffron);font-family:var(--serif);font-weight:500;font-size:1.15rem}
+  @media (max-width:1060px){.why-ma .sets-apart{grid-template-columns:1fr;gap:10px}}
+  @media (max-width:640px){.why-ma{margin:8px;border-radius:24px;padding:70px 0 24px}}
   @media (max-width:1060px){.ag-intro .statement-wrap{grid-template-columns:1fr;gap:40px}.ag-intro .statement-wrap>.reveal:first-child{position:static}}
   @media (max-width:640px){.ag-intro{margin:8px;border-radius:24px}.ag-intro .cards.four{grid-template-columns:1fr}.ag-intro .card.plain:nth-child(even){margin-top:0}}
   @media (max-width:1060px){.cards.five{grid-template-columns:1fr 1fr}}
@@ -112,13 +136,16 @@
 <!-- ============ WHAT WE HANDLE ============ -->
 <section class="handle">
   <div class="wrap">
-    <div class="section-head reveal">
-      <div>
-        <span class="eyebrow"><span class="en">What we handle</span><span class="fr">Ce que nous prenons en charge</span></span>
-        <h2><span class="en">Everything your clients need. <em>Organized with care.</em></span><span class="fr">Tout ce dont vos clients ont besoin. <em>Organisé avec soin.</em></span></h2>
+    <div class="handle-side">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow"><span class="en">What we handle</span><span class="fr">Ce que nous prenons en charge</span></span>
+          <h2><span class="en">Everything your clients need. <em>Organized with care.</em></span><span class="fr">Tout ce dont vos clients ont besoin. <em>Organisé avec soin.</em></span></h2>
+        </div>
+        <p class="lead"><span class="en">We support your agency with the full travel experience, from the first airport welcome to the final transfer. You do not need to manage every small detail from far away — we are here on the ground.</span><span class="fr">Nous accompagnons votre agence sur l’ensemble de l’expérience de voyage, du premier accueil à l’aéroport jusqu’au dernier transfert. Inutile de gérer chaque petit détail à distance — nous sommes ici, sur le terrain.</span></p>
       </div>
-      <p class="lead"><span class="en">We support your agency with the full travel experience, from the first airport welcome to the final transfer. You do not need to manage every small detail from far away — we are here on the ground.</span><span class="fr">Nous accompagnons votre agence sur l’ensemble de l’expérience de voyage, du premier accueil à l’aéroport jusqu’au dernier transfert. Inutile de gérer chaque petit détail à distance — nous sommes ici, sur le terrain.</span></p>
-    </div>
+        <p class="promise reveal"><span class="en">Our promise to partner agencies: <b>Clear organization. Warm hospitality. Smooth delivery — every time.</b></span><span class="fr">Notre promesse aux agences partenaires : <b>une organisation claire, une hospitalité chaleureuse, une prestation fluide — à chaque fois.</b></span></p>
+      </div>
     <div class="cards five">
       <a href="services.html#transfers" class="card plain reveal"><div class="body"><div class="ico">🚗</div><h3><span class="en">Arrivals &amp; Transfers</span><span class="fr">Accueil &amp; transferts</span></h3><p><span class="en">Airport welcome, private transportation and smooth logistics throughout.</span><span class="fr">Accueil à l’aéroport, transport privé et logistique fluide du début à la fin.</span></p></div></a>
       <a href="services.html#accommodation" class="card plain reveal"><div class="body"><div class="ico">⌂</div><h3><span class="en">Accommodation</span><span class="fr">Hébergement</span></h3><p><span class="en">Hotels, riads, desert camps and eco-lodges — selected with care.</span><span class="fr">Hôtels, riads, bivouacs dans le désert et écolodges — sélectionnés avec soin.</span></p></div></a>
@@ -126,12 +153,11 @@
       <a href="services.html#circuits" class="card plain reveal"><div class="body"><div class="ico">🧭</div><h3><span class="en">Circuits &amp; Stays</span><span class="fr">Circuits &amp; séjours</span></h3><p><span class="en">Group stays, tailor-made circuits and cultural visits across Morocco.</span><span class="fr">Séjours de groupe, circuits sur mesure et visites culturelles à travers le Maroc.</span></p></div></a>
       <a href="services.html#groups" class="card plain reveal"><div class="body"><div class="ico">💼</div><h3><span class="en">Seminars &amp; incentives</span><span class="fr">Séminaires &amp; incentives</span></h3><p><span class="en">Logistics and activities for companies.</span><span class="fr">Logistique et activités pour les entreprises.</span></p></div></a>
     </div>
-    <p class="promise reveal"><span class="en">Our promise to partner agencies: <b>Clear organization. Warm hospitality. Smooth delivery — every time.</b></span><span class="fr">Notre promesse aux agences partenaires : <b>une organisation claire, une hospitalité chaleureuse, une prestation fluide — à chaque fois.</b></span></p>
   </div>
 </section>
 
 <!-- ============ WHY MOROCCO WITH US ============ -->
-<section>
+<section class="why-ma">
   <div class="wrap">
     <div class="section-head reveal">
       <div>
