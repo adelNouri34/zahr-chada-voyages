@@ -29,9 +29,9 @@
 .vhero,.phero{margin-bottom:12px}
 .services,.process,.bg-cedar,.contact,.cta-video,.agencies .box{margin-top:12px;margin-bottom:12px}
 section.contact:last-of-type{margin-bottom:12px}
-/* Hero video: full width at the top, square top corners, rounded bottom only */
-.vhero,.phero{margin:0 0 12px;border-radius:0 0 32px 32px}
-@media (max-width:640px){.vhero,.phero{margin:0 0 8px;border-radius:0 0 24px 24px}}
+/* Hero video: full width at the top, square corners */
+.vhero,.phero{margin:0 0 12px;border-radius:0}
+@media (max-width:640px){.vhero,.phero{margin:0 0 8px;border-radius:0}}
 @media (max-width:640px){.vhero,.phero{margin-bottom:8px}.services,.process,.bg-cedar,.contact,.cta-video{margin-top:8px;margin-bottom:8px}}
 
 /* ---------- Services marquee: light chips with faded edges ---------- */
