@@ -76,12 +76,20 @@
   /* ---------- Footer ---------- */
   const footerHTML = `
   <footer><div class="wrap">
-    <div class="grid">
+    <div class="foot-top">
       <div>
         <img src="${MEDIA}/assets/site/img/logo-blanc.svg" alt="Zahr Chada – Your travel partner in Morocco" class="foot-logo">
-        <p style="margin-top:18px;max-width:38ch">${T('Based in Marrakech, we design and coordinate travel experiences across Morocco for groups, families, couples and agencies who need a trusted partner on the ground.', 'Basés à Marrakech, nous concevons et coordonnons des expériences de voyage à travers le Maroc pour les groupes, les familles, les couples et les agences qui ont besoin d’un partenaire de confiance sur le terrain.')}</p>
-        <p style="color:#fff;font-weight:600">${T('Clear organization. Warm hospitality. Smooth delivery — every time.', 'Une organisation claire. Une hospitalité chaleureuse. Une exécution fluide — à chaque fois.')}</p>
-        <p style="font-size:.88rem">Lotissement Arset Bata N°36, Bureau N°46<br>Gueliz, Marrakech, ${T('Morocco', 'Maroc')}</p>
+        <p class="foot-promise">${T('Clear organization. <em>Warm hospitality.</em> Smooth delivery — every time.', 'Une organisation claire. <em>Une hospitalité chaleureuse.</em> Une exécution fluide — à chaque fois.')}</p>
+      </div>
+      <div class="foot-cta">
+        <a href="contact.html#form" class="btn btn-clay">${T('Request a proposal', 'Demander une proposition')}</a>
+        <a href="${WA}" class="btn foot-wa">${icon.wa} WhatsApp</a>
+      </div>
+    </div>
+    <div class="grid">
+      <div>
+        <p style="max-width:36ch;margin-top:0">${T('Based in Marrakech, we design and coordinate travel experiences across Morocco for groups, families, couples and agencies who need a trusted partner on the ground.', 'Basés à Marrakech, nous concevons et coordonnons des expériences de voyage à travers le Maroc pour les groupes, les familles, les couples et les agences qui ont besoin d’un partenaire de confiance sur le terrain.')}</p>
+        <p class="foot-addr">Lotissement Arset Bata N°36, Bureau N°46<br>Gueliz, Marrakech, ${T('Morocco', 'Maroc')}</p>
         <div class="foot-social"><a href="${IG}" aria-label="Instagram">${icon.ig}</a><a href="${FB}" aria-label="Facebook">${icon.fb}</a><a href="${WA}" aria-label="WhatsApp">${icon.wa}</a></div>
       </div>
       <div><h4>Services</h4><ul>
@@ -94,7 +102,7 @@
         <li><a href="tour-grand-tour.html">${T('Grand Tour of Morocco', 'Grand Tour du Maroc')}</a></li>
         <li><a href="agencies.html">${T('For agencies', 'Pour les agences')}</a></li>
         <li><a href="blog.html">Blog</a></li></ul></div>
-      <div><h4>${T('Get our offers', 'Recevez nos offres')}</h4>
+      <div class="foot-card"><h4>${T('Get our offers', 'Recevez nos offres')}</h4>
         <p>${T('New departures and travel ideas, once a month.', 'Nouveaux départs et idées de voyage, une fois par mois.')}</p>
         <form class="foot-news" onsubmit="event.preventDefault();this.innerHTML='<p style=\\'color:#fff\\'>✓</p>'"><input type="email" required placeholder="Email" aria-label="Email"><button type="submit" aria-label="OK">→</button></form>
         <ul style="margin-top:18px">

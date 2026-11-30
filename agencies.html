@@ -26,6 +26,24 @@
   .sets-apart p b{color:var(--cedar)}
   .tour-row .img .badge{position:absolute;top:18px;left:18px;z-index:2;background:var(--saffron);color:var(--cedar);font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:5px 10px}
   .tour-row .sub{font-weight:600;color:var(--cedar)!important;margin-top:-4px}
+  .ag-intro{background:#fff;margin:12px;border-radius:32px}
+  .ag-intro .statement-wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:start}
+  .ag-intro .statement-wrap>.reveal:first-child{position:sticky;top:120px}
+  .ag-intro .statement{font-weight:400;color:#55666D;font-size:clamp(1.35rem,2.2vw,1.95rem);line-height:1.45;letter-spacing:-.015em;max-width:none}
+  .ag-intro .statement em{font-style:normal;font-weight:500;color:var(--cedar);background:linear-gradient(transparent 64%,rgba(43,179,191,.26) 64%,rgba(43,179,191,.26) 90%,transparent 90%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .ag-intro .statement-wrap .lead{margin:0;padding-left:18px;border-left:3px solid var(--turq);color:var(--ink);font-size:1rem}
+  .ag-intro .cards.four{grid-template-columns:1fr 1fr;gap:16px;counter-reset:pl}
+  .ag-intro .card.plain{background:var(--paper);border:0;counter-increment:pl;position:relative;transition:.3s}
+  .ag-intro .card.plain:nth-child(even){margin-top:40px}
+  .ag-intro .card.plain:hover{background:var(--cedar)}
+  .ag-intro .card.plain:hover h3{color:#fff}
+  .ag-intro .card.plain:hover p{color:rgba(255,255,255,.7)}
+  .ag-intro .card.plain .body{padding:30px 26px}
+  .ag-intro .card.plain .body::after{content:counter(pl,decimal-leading-zero);position:absolute;top:26px;right:24px;font-family:var(--serif);font-weight:600;font-size:.9rem;color:var(--turq)}
+  .ag-intro .card .ico{background:linear-gradient(135deg,var(--clay),var(--turq));color:#fff}
+  .ag-intro .card.plain h3,.ag-intro .card.plain p{transition:color .3s}
+  @media (max-width:1060px){.ag-intro .statement-wrap{grid-template-columns:1fr;gap:40px}.ag-intro .statement-wrap>.reveal:first-child{position:static}}
+  @media (max-width:640px){.ag-intro{margin:8px;border-radius:24px}.ag-intro .cards.four{grid-template-columns:1fr}.ag-intro .card.plain:nth-child(even){margin-top:0}}
   @media (max-width:1060px){.cards.five{grid-template-columns:1fr 1fr}}
   @media (max-width:640px){.cards.five{grid-template-columns:1fr}.sets-apart{padding:28px 24px}}
 </style>
@@ -49,7 +67,7 @@
 </section>
 
 <!-- ============ STATEMENT + PILLARS ============ -->
-<section>
+<section class="ag-intro">
   <div class="wrap statement-wrap">
     <div class="reveal">
       <span class="eyebrow"><span class="en">We are your local hands, eyes and heart in Morocco</span><span class="fr">Nous sommes vos mains, vos yeux et votre cœur au Maroc</span></span>

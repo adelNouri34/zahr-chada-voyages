@@ -58,3 +58,9 @@ Facts that belong to the client are kept as they are: services, contact details,
 5. Complete legal.html (company IDs, licence, hosting).
 6. Confirm the opening hours, the stats on the home page and the FAQ answers.
 7. Do not reuse any file (code, text, images, video) from the other agency's site.
+
+## Round 3: client style remarks applied
+- **Footer:** new layout: logo, a big promise line and two buttons on top, links in four columns, the offers block in a card, a gradient "ZAHR CHADA" wordmark, and a rounded bottom bar (site.js + brand.css).
+- **Instagram:** the reel is a tall 9:16 card in the middle, so the whole video shows; two posts sit on each side. On phones the reel comes first, at full width.
+- **Restyled sections:** Stories from the road (editorial layout), The Morocco your clients will remember (Experiences cards with text over the photo), Everything you need (dark version), Four promises (about.html, dark, numbered), We are your local hands… (agencies.html, two columns with staggered cards). The home "For travel agencies" box also got a photo + quote layout.
+- **"Why Zahr Chada" statement:** only the text style changed (centered, highlighted key phrases).
