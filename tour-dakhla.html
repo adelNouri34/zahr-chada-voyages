@@ -12,252 +12,298 @@
 <link rel="stylesheet" href="assets/css/pages.css?v=9">
 <link rel="stylesheet" href="assets/css/theme.css?v=9">
 <link rel="stylesheet" href="assets/css/brand.css?v=9">
-<link rel="stylesheet" href="assets/css/tour-detail.css?v=9">
+<style>
+.trip-intro{display:grid;grid-template-columns:1.55fr 1fr;gap:60px;align-items:start}
+.route span span::after{content:none!important}
+.trip-intro .route{font-size:.95rem;margin-top:22px}
+.book{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow);position:sticky;top:130px}
+.book .pill{margin:0 0 12px}
+.book h3{font-size:1.5rem;margin:0 0 18px}
+.book dl{margin:0 0 22px;display:grid;gap:0}
+.book dl div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:.93rem}
+.book dt{color:var(--muted)}
+.book dd{margin:0;font-weight:600;color:var(--cedar);text-align:right}
+.book .btn{display:flex;justify-content:center;width:100%;margin-top:10px}
+.book .note{font-size:.85rem;color:var(--muted);text-align:center;margin:16px 0 0}
+.highlight{background:var(--sand);border-radius:var(--radius);padding:32px;margin-top:34px}
+.highlight h3{font-size:1.35rem}
+.highlight .checks{margin-bottom:0}
+.day{grid-template-columns:1fr}
+.day blockquote{margin:20px 0 0;padding:6px 0 6px 20px;border-left:3px solid var(--clay);font-family:var(--serif);font-style:italic;font-size:1.12rem;line-height:1.5;color:var(--cedar)}
+.day .night{margin-top:16px;font-size:.88rem;font-weight:600;color:var(--muted)}
+.day .night::before{content:"☾ ";color:var(--clay)}
+.opt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:18px}
+.opt-grid .opt{display:block;margin:0}
+.opt-grid .opt b{display:block;margin-bottom:4px;color:var(--cedar)}
+.small-note{color:var(--muted);font-size:.9rem;margin:24px 0 0}
+.gallery{grid-template-columns:2fr 1fr 1fr 1fr}
+.gallery>*:nth-child(4){grid-row:span 2}
+@media (max-width:1060px){.trip-intro{grid-template-columns:1fr}.book{position:static}}
+@media (max-width:640px){.gallery{grid-template-columns:1fr 1fr;grid-auto-rows:140px}.gallery>*:nth-child(4){grid-row:auto}.gallery>*:last-child{grid-column:span 2}}
+</style>
 </head>
-<body data-page="tours" data-tour="dakhla">
-<main class="tour-detail">
+<body data-page="tours">
+<main id="top">
 
-<!-- Fil d'Ariane (partials/detail-breadcrumb) -->
-<nav class="detail-breadcrumb container" aria-label="Breadcrumb">
-  <ol>
-    <li><a href="index.html"><span class="en">Home</span><span class="fr">Accueil</span></a></li>
-    <li><a href="tours.html"><span class="en">Journeys</span><span class="fr">Voyages</span></a></li>
-    <li aria-current="page"><span class="en">Marrakech + Dakhla Escape</span><span class="fr">Escapade Marrakech + Dakhla</span></li>
-  </ol>
-</nav>
-
-<div class="container details-clean">
-  <!-- En-tête : titre (Admin › Tour › Titre), partage, villes du programme -->
-  <section class="package-header">
-    <div class="row-title details-page-row-title">
-      <h1 class="package-title"><span class="en">Marrakech + Dakhla Escape</span><span class="fr">Escapade Marrakech + Dakhla</span></h1>
-      <button type="button" class="share-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> <span class="en">Share</span><span class="fr">Partager</span></button>
-    </div>
-    <div class="city-tags"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg> <span class="en">Marrakech</span><span class="fr">Marrakech</span></span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg> <span class="en">Dakhla</span><span class="fr">Dakhla</span></span></div>
-  </section>
-
-  <!-- Galerie (Admin › Tour › Galerie) -->
-  <section class="clean-gallery">
-    <div class="clean-gallery__grid">
-        <div class="clean-gallery__item clean-gallery__item--main">
-          <img id="clean-gallery-hero" loading="eager" fetchpriority="high" src="assets/media/storage/media/2026/11/xWHF6ETBHmO76Y6LtUUeKX2wFq4Mjik5d9rr15RM.webp" class="lightboxed" alt="Marrakech + Dakhla Escape - photo 1">
-          <button type="button" class="clean-gallery__all"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h5v5H3zM10 3h4v5h-4zM16 3h5v5h-5zM3 10h5v4H3zM10 10h4v4h-4zM16 10h5v4h-5zM3 16h5v5H3zM10 16h4v5h-4zM16 16h5v5h-5z"/></svg> <span class="en">View all photos</span><span class="fr">Voir toutes les photos</span></button>
-        </div>
-        <div class="clean-gallery__item">
-          <img loading="lazy" src="assets/media/storage/media/2026/11/bGSIqNOUtSfYTuKmGQNQyUkmjPjDVKA9QPmGA9Ak.webp" class="lightboxed" alt="Marrakech + Dakhla Escape - photo 2">
-        </div>
-        <div class="clean-gallery__item">
-          <img loading="lazy" src="assets/media/storage/media/2026/11/XAld8MNV1zLp1bzTXuTV3Ge3wVKpawVjKckTN1WT.webp" class="lightboxed" alt="Marrakech + Dakhla Escape - photo 3">
-        </div>
-        <div class="clean-gallery__item">
-          <img loading="lazy" src="assets/media/storage/media/2026/11/rEEEAPGMs7W2FBUzXeGllmmIFUOcAbQc3QmbzBro.webp" class="lightboxed" alt="Marrakech + Dakhla Escape - photo 4">
-        </div>
-        <div class="clean-gallery__item">
-          <img loading="lazy" src="assets/media/storage/media/2026/11/JroMOi6fvChEb1Wo56wbA25eZdHi0Fz7yuPyngU5.webp" class="lightboxed" alt="Marrakech + Dakhla Escape - photo 5">
-          <button type="button" class="clean-gallery__more">+1</button>
-        </div>
-    </div>
-  </section>
-  <script type="application/json" id="tour-photos">["assets/media/storage/media/2026/11/xWHF6ETBHmO76Y6LtUUeKX2wFq4Mjik5d9rr15RM.webp","assets/media/storage/media/2026/11/bGSIqNOUtSfYTuKmGQNQyUkmjPjDVKA9QPmGA9Ak.webp","assets/media/storage/media/2026/11/XAld8MNV1zLp1bzTXuTV3Ge3wVKpawVjKckTN1WT.webp","assets/media/storage/media/2026/11/rEEEAPGMs7W2FBUzXeGllmmIFUOcAbQc3QmbzBro.webp","assets/media/storage/media/2026/11/JroMOi6fvChEb1Wo56wbA25eZdHi0Fz7yuPyngU5.webp","assets/media/storage/media/2026/11/rNONhGHiCw3w5hjNp85AUFfV4nE4ZnW10epVdL8M.webp"]</script>
-
-  <!-- Onglets de sections (components/details-v2/section-tabs) -->
-  <nav class="tl-dtabs" data-tl-dtabs aria-label="Page sections" hidden><div class="tl-dtabs__inner" role="list"></div></nav>
-
-  <div class="row">
-    <div class="col-main">
-
-      <!-- Présentation (Admin › Tour › Description) -->
-      <section id="overview" data-tl-tab-en="Overview" data-tl-tab-fr="Présentation">
-        <h2 class="section-title"><span class="en">Trip description</span><span class="fr">Description du voyage</span></h2>
-        <div class="pkg-description"><div class="en"><p><strong>Offer 2 · A 6-Day Morocco Experience: Riad Warmth, Lagoon Freedom &amp; Ocean Air</strong></p>
-<p>From the intimacy of a Marrakech riad to the endless blue of Dakhla.</p>
-<h3>Dakhla is Morocco's unexpected escape.</h3>
-<p>This offer is designed for travelers who want Morocco, but not the usual Morocco. It starts with a soft landing in Marrakech: riad atmosphere, Moroccan hospitality and one curated activity. Then the journey opens toward Dakhla, where the desert meets the Atlantic, and the lagoon becomes the main emotion.</p>
-<ul><li><strong>Duration</strong>6 days</li><li><strong>Start</strong>Marrakech</li><li><strong>End</strong>Dakhla</li><li><strong>Style</strong>Premium, fresh &amp; nature-focused</li></ul>
-<p><em>Indicative programme: the order of visits, accommodation and activities is adjusted to your dates, group size and availability.</em></p></div><div class="fr"><p><strong>Offre 2 · Une expérience de 6 jours au Maroc : douceur du riad, liberté de la lagune &amp; air de l’océan</strong></p>
-<p>De l’intimité d’un riad à Marrakech au bleu infini de Dakhla.</p>
-<h3>Dakhla, l’échappée inattendue du Maroc.</h3>
-<p>Cette offre s’adresse aux voyageurs qui veulent le Maroc, mais pas le Maroc habituel. Elle commence par une arrivée en douceur à Marrakech : atmosphère de riad, hospitalité marocaine et une activité choisie. Puis le voyage s’ouvre vers Dakhla, là où le désert rencontre l’Atlantique et où la lagune devient l’émotion principale.</p>
-<ul><li><strong>Durée</strong>6 jours</li><li><strong>Départ</strong>Marrakech</li><li><strong>Arrivée</strong>Dakhla</li><li><strong>Style</strong>Premium, frais &amp; tourné vers la nature</li></ul>
-<p><em>Programme indicatif : l’ordre des visites, les hébergements et les activités sont ajustés selon vos dates, la taille du groupe et les disponibilités.</em></p></div></div>
-      </section>
-
-      <!-- Programme PDF (tours/{alias}/brochure.pdf) -->
-      <div class="pdf-card">
-        <span class="pdf-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
-        <div><h6><span class="en">Detailed program (PDF)</span><span class="fr">Programme détaillé (PDF)</span></h6><p><span class="en">Download the full itinerary for your records.</span><span class="fr">Téléchargez l’itinéraire complet pour vos dossiers.</span></p></div>
-        <a href="#programme" class="btn btn-line"><span class="en">Download</span><span class="fr">Télécharger</span></a>
-      </div>
-
-      <!-- Programme jour par jour (Admin › Tour › Programme) -->
-      <section id="programme" data-tl-tab-en="Programme" data-tl-tab-fr="Programme">
-        <h2 class="section-title"><span class="en">Tour itinerary</span><span class="fr">Programme du circuit</span></h2>
-        <div class="accordion clean-accordion" id="itineraryAccordion">
-            <div class="accordion-item program-card is-open">
-              <h2 class="accordion-header" id="heading-1">
-                <button class="accordion-button clean-accordion-toggle" type="button" data-target-panel="day-1" aria-expanded="true">
-                  <span class="day-num">1</span>
-                  <span class="day-label"><small><span class="en">Day 1</span><span class="fr">Jour 1</span></small><span class="en">The journey begins with a soft Moroccan welcome</span><span class="fr">Le voyage commence par un accueil marocain tout en douceur</span></span>
-                  <span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
-                </button>
-              </h2>
-              <div id="day-1" class="clean-accordion-panel show">
-                <div class="accordion-body"><div class="en"><p><strong>Your city → Marrakech</strong></p><p>Instead of rushing into a busy program, we give them time to land, breathe and feel Morocco from the inside.</p><ul><li>Arrival at Marrakech airport</li><li>Airport welcome and assistance</li><li>Private transfer to the riad</li><li>Check-in and free time to relax</li><li>Riad atmosphere: patio, mint tea, calm spaces and Moroccan hospitality</li></ul><blockquote>The riad becomes the first experience: the feeling of being welcomed like guests, not processed like tourists.</blockquote><p>🌙 <strong>Night in a riad in Marrakech</strong></p></div><div class="fr"><p><strong>Votre ville → Marrakech</strong></p><p>Plutôt que de se précipiter dans un programme chargé, nous leur laissons le temps d’atterrir, de respirer et de ressentir le Maroc de l’intérieur.</p><ul><li>Arrivée à l’aéroport de Marrakech</li><li>Accueil et assistance à l’aéroport</li><li>Transfert privé jusqu’au riad</li><li>Installation et temps libre pour se détendre</li><li>Atmosphère du riad : patio, thé à la menthe, espaces paisibles et hospitalité marocaine</li></ul><blockquote>Le riad devient la première expérience : le sentiment d’être reçus comme des invités, et non traités comme des touristes.</blockquote><p>🌙 <strong>Nuit en riad à Marrakech</strong></p></div></div>
-              </div>
-            </div>
-            <div class="accordion-item program-card">
-              <h2 class="accordion-header" id="heading-2">
-                <button class="accordion-button clean-accordion-toggle collapsed" type="button" data-target-panel="day-2" aria-expanded="false">
-                  <span class="day-num">2</span>
-                  <span class="day-label"><small><span class="en">Day 2</span><span class="fr">Jour 2</span></small><span class="en">One day to feel Marrakech before the ocean escape</span><span class="fr">Une journée pour ressentir Marrakech avant l’échappée océane</span></span>
-                  <span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
-                </button>
-              </h2>
-              <div id="day-2" class="clean-accordion-panel">
-                <div class="accordion-body"><div class="en"><p><strong>One curated activity for the group</strong></p><p>The group enjoys one selected activity depending on the profile of the travelers: cultural, culinary, active, sporty or nature-oriented.</p><ul><li>Breakfast at the riad</li><li>One selected Marrakech activity for the group</li><li>Local coordination by our guide</li></ul><ul><li><strong>Option 1 — Half-Day Medina &amp; Historical Places</strong> A guided introduction to Marrakech: narrow streets, local life, monuments, souks and cultural atmosphere.</li><li><strong>Option 2 — Moroccan Cooking Class</strong> A warm and interactive food experience: spices, local recipes, preparation and shared meal.</li><li><strong>Option 3 — Quad Biking in Agafay Desert</strong> A soft adventure near Marrakech with rocky desert landscapes and open-air sensations.</li><li><strong>Option 4 — Biking in Marrakech</strong> A dynamic and local way to discover the city differently, through neighborhoods, culture and daily life.</li><li><strong>Option 5 — Ourika Valley Trip</strong> A refreshing escape to the Atlas foothills with mountain views, villages and nature.</li></ul><p>🌙 <strong>Night in a riad in Marrakech</strong></p></div><div class="fr"><p><strong>Une activité choisie pour le groupe</strong></p><p>Le groupe profite d’une activité choisie selon le profil des voyageurs : culturelle, culinaire, active, sportive ou tournée vers la nature.</p><ul><li>Petit-déjeuner au riad</li><li>Une activité sélectionnée à Marrakech pour le groupe</li><li>Coordination locale par notre guide</li></ul><ul><li><strong>Option 1 — Demi-journée médina &amp; lieux historiques</strong> Une découverte guidée de Marrakech : ruelles, vie locale, monuments, souks et atmosphère culturelle.</li><li><strong>Option 2 — Cours de cuisine marocaine</strong> Une expérience culinaire chaleureuse et interactive : épices, recettes locales, préparation et repas partagé.</li><li><strong>Option 3 — Quad dans le désert d’Agafay</strong> Une aventure douce près de Marrakech, entre paysages de désert de pierre et sensations au grand air.</li><li><strong>Option 4 — Vélo dans Marrakech</strong> Une façon dynamique et locale de découvrir la ville autrement, à travers ses quartiers, sa culture et sa vie quotidienne.</li><li><strong>Option 5 — Excursion dans la vallée de l’Ourika</strong> Une escapade rafraîchissante au pied de l’Atlas, entre vues sur les montagnes, villages et nature.</li></ul><p>🌙 <strong>Nuit en riad à Marrakech</strong></p></div></div>
-              </div>
-            </div>
-            <div class="accordion-item program-card">
-              <h2 class="accordion-header" id="heading-3">
-                <button class="accordion-button clean-accordion-toggle collapsed" type="button" data-target-panel="day-3" aria-expanded="false">
-                  <span class="day-num">3</span>
-                  <span class="day-label"><small><span class="en">Day 3</span><span class="fr">Jour 3</span></small><span class="en">From riad atmosphere to lagoon horizon</span><span class="fr">De l’atmosphère du riad à l’horizon de la lagune</span></span>
-                  <span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
-                </button>
-              </h2>
-              <div id="day-3" class="clean-accordion-panel">
-                <div class="accordion-body"><div class="en"><p><strong>Marrakech → Dakhla</strong></p><p>The arrival in Dakhla changes the energy of the trip: the colors become lighter, the air becomes fresher, and the ocean takes over.</p><ul><li>Breakfast, depending on flight timing</li><li>Transfer and domestic flight coordination</li><li>Arrival assistance at Dakhla airport</li><li>Transfer and check-in at the hotel</li><li>Dinner at the hotel</li></ul><p>🌙 <strong>Night at the hotel in Dakhla</strong></p></div><div class="fr"><p><strong>Marrakech → Dakhla</strong></p><p>L’arrivée à Dakhla change l’énergie du voyage : les couleurs s’éclaircissent, l’air se rafraîchit et l’océan prend le dessus.</p><ul><li>Petit-déjeuner, selon l’horaire du vol</li><li>Transfert et coordination du vol intérieur</li><li>Assistance à l’arrivée à l’aéroport de Dakhla</li><li>Transfert et installation à l’hôtel</li><li>Dîner à l’hôtel</li></ul><p>🌙 <strong>Nuit à l’hôtel à Dakhla</strong></p></div></div>
-              </div>
-            </div>
-            <div class="accordion-item program-card">
-              <h2 class="accordion-header" id="heading-4">
-                <button class="accordion-button clean-accordion-toggle collapsed" type="button" data-target-panel="day-4" aria-expanded="false">
-                  <span class="day-num">4</span>
-                  <span class="day-label"><small><span class="en">Day 4</span><span class="fr">Jour 4</span></small><span class="en">The signature Dakhla day</span><span class="fr">La journée signature de Dakhla</span></span>
-                  <span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
-                </button>
-              </h2>
-              <div id="day-4" class="clean-accordion-panel">
-                <div class="accordion-body"><div class="en"><p><strong>Lagoon, oysters, white sand and wild beauty</strong></p><p>A 4x4 excursion to one of the most exceptional natural sites around Dakhla — ocean, lagoon, seafood, desert and untouched landscapes.</p><ul><li>4x4 safari along the lagoon</li><li>Oyster farm visit and tasting facing the sea</li><li>The famous White Dune, around 50 km from Dakhla</li><li>Lagoon landscapes, flamingos and wild nature</li><li>Lunch on the beach</li><li>Around 17:00, visit to the Asma thermal source</li></ul><blockquote>This is the day where Dakhla becomes unforgettable. The group sees the lagoon from different angles, tastes the ocean, touches the desert, and ends the day with warm thermal water in the middle of wild landscapes.</blockquote><p>🌙 <strong>Night at the hotel in Dakhla</strong></p></div><div class="fr"><p><strong>Lagune, huîtres, sable blanc et beauté sauvage</strong></p><p>Une excursion en 4x4 vers l’un des sites naturels les plus exceptionnels des environs de Dakhla — océan, lagune, fruits de mer, désert et paysages préservés.</p><ul><li>Safari en 4x4 le long de la lagune</li><li>Visite d’une ferme ostréicole et dégustation face à la mer</li><li>La célèbre Dune blanche, à environ 50 km de Dakhla</li><li>Paysages de lagune, flamants roses et nature sauvage</li><li>Déjeuner sur la plage</li><li>Vers 17 h, visite de la source thermale d’Asma</li></ul><blockquote>C’est le jour où Dakhla devient inoubliable. Le groupe découvre la lagune sous différents angles, goûte l’océan, touche le désert et termine la journée dans une eau thermale chaude, au milieu de paysages sauvages.</blockquote><p>🌙 <strong>Nuit à l’hôtel à Dakhla</strong></p></div></div>
-              </div>
-            </div>
-            <div class="accordion-item program-card">
-              <h2 class="accordion-header" id="heading-5">
-                <button class="accordion-button clean-accordion-toggle collapsed" type="button" data-target-panel="day-5" aria-expanded="false">
-                  <span class="day-num">5</span>
-                  <span class="day-label"><small><span class="en">Day 5</span><span class="fr">Jour 5</span></small><span class="en">A slower day by the water</span><span class="fr">Une journée plus lente au bord de l’eau</span></span>
-                  <span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
-                </button>
-              </h2>
-              <div id="day-5" class="clean-accordion-panel">
-                <div class="accordion-body"><div class="en"><p><strong>Beach, lagoon and relaxation</strong></p><p>After the emotions of the 4x4 safari, Day 5 is designed for softness and relaxation.</p><ul><li>Beach relaxation and free time</li><li>Lagoon atmosphere and coastal views</li><li>On calm days: paddle between dolphins or following flamingos</li><li>On windy days: kitesurfing, one of Dakhla's strongest experiences</li><li>Late afternoon: optional yoga session or relaxing massage</li></ul><p>🌙 <strong>Night at the hotel in Dakhla</strong></p></div><div class="fr"><p><strong>Plage, lagune et détente</strong></p><p>Après les émotions du safari en 4x4, le jour 5 est pensé pour la douceur et la détente.</p><ul><li>Détente à la plage et temps libre</li><li>Atmosphère de lagune et vues sur la côte</li><li>Les jours calmes : paddle entre les dauphins ou à la suite des flamants roses</li><li>Les jours de vent : kitesurf, l’une des expériences les plus fortes de Dakhla</li><li>En fin d’après-midi : séance de yoga ou massage relaxant en option</li></ul><p>🌙 <strong>Nuit à l’hôtel à Dakhla</strong></p></div></div>
-              </div>
-            </div>
-            <div class="accordion-item program-card">
-              <h2 class="accordion-header" id="heading-6">
-                <button class="accordion-button clean-accordion-toggle collapsed" type="button" data-target-panel="day-6" aria-expanded="false">
-                  <span class="day-num">6</span>
-                  <span class="day-label"><small><span class="en">Day 6</span><span class="fr">Jour 6</span></small><span class="en">A final morning before leaving the lagoon behind</span><span class="fr">Une dernière matinée avant de quitter la lagune</span></span>
-                  <span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
-                </button>
-              </h2>
-              <div id="day-6" class="clean-accordion-panel">
-                <div class="accordion-body"><div class="en"><p><strong>Departure</strong></p><p>The last day is intentionally simple.</p><ul><li>Breakfast at the hotel</li><li>Free morning depending on flight timing</li><li>Transfer to Dakhla airport</li></ul></div><div class="fr"><p><strong>Départ</strong></p><p>Le dernier jour est volontairement simple.</p><ul><li>Petit-déjeuner à l’hôtel</li><li>Matinée libre selon l’horaire du vol</li><li>Transfert à l’aéroport de Dakhla</li></ul></div></div>
-              </div>
-            </div>
-        </div>
-      </section>
-
-      <!-- Itinéraire sur la carte (villes des jours) -->
-      <section class="tour-itinerary-map-section" id="itinerary" data-tl-tab-en="Itinerary" data-tl-tab-fr="Itinéraire">
-        <button type="button" class="tim-toggle-btn" id="timToggleBtn" aria-expanded="false" aria-controls="timMapWrap">
-          <span class="tim-toggle-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg></span>
-          <span class="tim-toggle-label en" data-label-show="View itinerary on map" data-label-hide="Hide map">View itinerary on map</span><span class="tim-toggle-label fr" data-label-show="Voir l’itinéraire sur la carte" data-label-hide="Masquer la carte">Voir l’itinéraire sur la carte</span>
-          <span class="tim-toggle-chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
-        </button>
-        <div class="tim-legend"><span class="tim-legend-item tim-legend-item--departure"><span class="tim-legend-dot">1</span><span class="en">Marrakech</span><span class="fr">Marrakech</span></span><span class="tim-legend-item"><span class="tim-legend-dot">3</span><span class="en">Dakhla</span><span class="fr">Dakhla</span></span></div>
-        <div id="timMapWrap" class="tim-map-wrap" style="display:none;"><div id="timMap" class="tim-map"></div></div>
-        <script type="application/json" id="tour-waypoints">[{"day":1,"city":"Marrakech","departure":true,"lat":31.6295,"lng":-7.9811},{"day":3,"city":"Dakhla","lat":23.6848,"lng":-15.958}]</script>
-      </section>
-
-      <!-- Inclus / Non inclus (Admin › Tour › Inclus) -->
-      <section class="inclusion-premium" id="included" data-tl-tab-en="Included / Not included" data-tl-tab-fr="Inclus / Non inclus">
-        <div class="row g-0">
-          <div class="incl-col incl-col--border">
-            <div class="incl-col-title incl"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.3 14.2L6.5 12l1.4-1.4 2.8 2.8 5.4-5.4 1.4 1.4z"/></svg> <span class="en">Included</span><span class="fr">Inclus</span></div>
-            <ul class="incl-list"><li><span class="incl-icon check"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 10.5l3 3 7-7"/></svg></span><span><span class="en">Arrival assistance and private transfer in Marrakech</span><span class="fr">Assistance à l’arrivée et transfert privé à Marrakech</span></span></li><li><span class="incl-icon check"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 10.5l3 3 7-7"/></svg></span><span><span class="en">Riad night(s) in Marrakech with breakfast</span><span class="fr">Nuit(s) en riad à Marrakech avec petit-déjeuner</span></span></li><li><span class="incl-icon check"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 10.5l3 3 7-7"/></svg></span><span><span class="en">One selected Marrakech activity</span><span class="fr">Une activité sélectionnée à Marrakech</span></span></li><li><span class="incl-icon check"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 10.5l3 3 7-7"/></svg></span><span><span class="en">Domestic flight coordination to Dakhla</span><span class="fr">Coordination du vol intérieur vers Dakhla</span></span></li><li><span class="incl-icon check"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 10.5l3 3 7-7"/></svg></span><span><span class="en">Arrival assistance and transfers in Dakhla</span><span class="fr">Assistance à l’arrivée et transferts à Dakhla</span></span></li><li><span class="incl-icon check"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 10.5l3 3 7-7"/></svg></span><span><span class="en">3 nights in a 4-star hotel in Dakhla, full board</span><span class="fr">3 nuits en hôtel 4 étoiles à Dakhla, en pension complète</span></span></li><li><span class="incl-icon check"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 10.5l3 3 7-7"/></svg></span><span><span class="en">Shellfish safari by 4x4 with lunch</span><span class="fr">Safari coquillages en 4x4 avec déjeuner</span></span></li><li><span class="incl-icon check"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 10.5l3 3 7-7"/></svg></span><span><span class="en">Oyster farm visit and tasting facing the sea</span><span class="fr">Visite d’une ferme ostréicole et dégustation face à la mer</span></span></li><li><span class="incl-icon check"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 10.5l3 3 7-7"/></svg></span><span><span class="en">White Dune and Asma thermal source</span><span class="fr">Dune blanche et source thermale d’Asma</span></span></li><li><span class="incl-icon check"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 10.5l3 3 7-7"/></svg></span><span><span class="en">Beach relaxation excursion with lunch</span><span class="fr">Excursion détente à la plage avec déjeuner</span></span></li></ul>
-          </div>
-          <div class="incl-col">
-            <div class="incl-col-title excl"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.2 12.8l-1.4 1.4L12 13.4l-2.8 2.8-1.4-1.4L10.6 12 7.8 9.2l1.4-1.4L12 10.6l2.8-2.8 1.4 1.4L13.4 12z"/></svg> <span class="en">Not included</span><span class="fr">Non inclus</span></div>
-            <ul class="incl-list"><li><span class="incl-icon cross"><svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8"/></svg></span><span><span class="en">International and domestic flight tickets</span><span class="fr">Billets d’avion internationaux et intérieurs</span></span></li><li><span class="incl-icon cross"><svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8"/></svg></span><span><span class="en">Kitesurf, massage and extra nautical activities</span><span class="fr">Kitesurf, massage et activités nautiques supplémentaires</span></span></li><li><span class="incl-icon cross"><svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8"/></svg></span><span><span class="en">Sea-view room supplement (depending on availability)</span><span class="fr">Supplément chambre vue mer (selon disponibilité)</span></span></li><li><span class="incl-icon cross"><svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8"/></svg></span><span><span class="en">Personal expenses</span><span class="fr">Dépenses personnelles</span></span></li><li><span class="incl-icon cross"><svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8"/></svg></span><span><span class="en">Travel insurance</span><span class="fr">Assurance voyage</span></span></li></ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- Avis (components/details-v2/reviews) -->
-      <section class="product-reviews" id="product-reviews" data-tl-tab-en="Reviews" data-tl-tab-fr="Avis">
-        <div class="reviews-head"><h2 class="section-title" style="margin:0"><span class="en">Reviews</span><span class="fr">Avis</span></h2></div>
-        <div class="product-review-form">
-          <div><h3><span class="en">Write a review</span><span class="fr">Laisser un avis</span></h3><p><span class="en">Sign in to your customer account to share your experience.</span><span class="fr">Connectez-vous à votre compte client pour partager votre expérience.</span></p></div>
-          <a href="#" class="btn btn-line"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg> <span class="en">Sign in to write a review</span><span class="fr">Se connecter pour laisser un avis</span></a>
-        </div>
-      </section>
-    </div>
-
-    <!-- Colonne droite : sans tarif saisi, Lfen affiche le formulaire de demande + le bloc contact -->
-    <aside class="col-side" id="book">
-      <div class="sticky">
-        <div class="book-card">
-          <div class="book-top"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></span><strong class="book-title"><span class="en">Book now</span><span class="fr">Réserver maintenant</span></strong></div>
-          <p class="book-intro"><span class="en">Book your trip in just a few clicks by filling out this form:</span><span class="fr">Réservez votre voyage en quelques clics en remplissant ce formulaire :</span></p>
-          <form class="inquiry-form" novalidate>
-            <div><label for="iq-name"><span class="en">Full name</span><span class="fr">Nom complet</span></label><input id="iq-name" required autocomplete="name"></div>
-            <div><label for="iq-mail"><span class="en">Email</span><span class="fr">E-mail</span></label><input id="iq-mail" type="email" required autocomplete="email"></div>
-            <div><label for="iq-phone"><span class="en">Mobile</span><span class="fr">Téléphone</span></label><input id="iq-phone" type="tel" required autocomplete="tel"></div>
-            <div><label for="iq-msg"><span class="en">Message (optional)</span><span class="fr">Message (optionnel)</span></label><textarea id="iq-msg"></textarea></div>
-            <button class="btn btn-clay" type="submit"><span class="en">Send</span><span class="fr">Envoyer</span></button>
-            <p class="legal"><span class="en">In accordance with the applicable data protection law, you have the right to access, rectify, and object to the processing of your personal data.</span><span class="fr">Conformément à la loi 09-08, vous disposez d’un droit d’accès, de rectification et d’opposition au traitement de vos données personnelles.</span></p>
-          </form>
-          <div class="inquiry-ok"><span class="en">Thank you! An advisor will contact you very soon.</span><span class="fr">Merci ! Un conseiller vous contacte très rapidement.</span></div>
-        </div>
-        <div class="contact-widget">
-          <a href="tel:+212524434903" class="contact-item"><span class="contact-icon-box icon-phone"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><span class="contact-info"><span class="label"><span class="en">Call us</span><span class="fr">Appelez-nous</span></span><span class="value">+212524434903</span></span></a>
-          <a href="https://wa.me/212642443620" target="_blank" rel="noopener" class="contact-item"><span class="contact-icon-box icon-whatsapp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.1z"/></svg></span><span class="contact-info"><span class="label">WhatsApp</span><span class="value">+212642443620</span></span></a>
-        </div>
-      </div>
-    </aside>
+<!-- ============ HERO ============ -->
+<section class="phero">
+  <img src="assets/media/storage/media/2026/11/xWHF6ETBHmO76Y6LtUUeKX2wFq4Mjik5d9rr15RM.webp" alt="Marrakech + Dakhla Escape">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html"><span class="en">Home</span><span class="fr">Accueil</span></a> / <a href="tours.html"><span class="en">Journeys</span><span class="fr">Voyages</span></a> / <span><span class="en">Marrakech + Dakhla Escape</span><span class="fr">Escapade Marrakech + Dakhla</span></span></div>
+    <span class="eyebrow"><span class="en">Offer 2 · A 6-Day Morocco Experience: Riad Warmth, Lagoon Freedom &amp; Ocean Air</span><span class="fr">Offre 2 · Une expérience de 6 jours au Maroc : douceur du riad, liberté de la lagune &amp; air de l’océan</span></span>
+    <h1><span class="en">Marrakech + Dakhla <em>Escape</em></span><span class="fr">Escapade <em>Marrakech + Dakhla</em></span></h1>
+    <p class="lead"><span class="en">From the intimacy of a Marrakech riad to the endless blue of Dakhla.</span><span class="fr">De l’intimité d’un riad à Marrakech au bleu infini de Dakhla.</span></p>
   </div>
-</div>
+</section>
 
-<!-- Produits similaires (shared/_similar-products) -->
-<section class="similar-products">
-  <div class="container">
-    <div class="sp-head">
-      <div><h2><span class="en">Recommended for you</span><span class="fr">Recommandé pour vous</span></h2><p><span class="en">Similar experiences selected based on your interests.</span><span class="fr">Des expériences similaires choisies selon vos intérêts.</span></p></div>
-      <a href="tours.html" class="link-arrow"><span class="en">All journeys</span><span class="fr">Tous les voyages</span></a>
+<!-- ============ FACTS + INTRO ============ -->
+<section id="overview" style="padding-top:0">
+  <div class="wrap">
+    <div class="facts reveal">
+      <div><small><span class="en">Duration</span><span class="fr">Durée</span></small><b><span class="en">6 days</span><span class="fr">6 jours</span></b></div>
+      <div><small><span class="en">Start</span><span class="fr">Départ</span></small><b><span class="en">Marrakech</span><span class="fr">Marrakech</span></b></div>
+      <div><small><span class="en">End</span><span class="fr">Arrivée</span></small><b><span class="en">Dakhla</span><span class="fr">Dakhla</span></b></div>
+      <div><small><span class="en">Style</span><span class="fr">Style</span></small><b><span class="en">Premium, fresh &amp; nature-focused</span><span class="fr">Premium, frais &amp; tourné vers la nature</span></b></div>
     </div>
-    <div class="sp-grid">
-      <a href="tour-sahara.html" class="sp-card">
-        <div class="sp-img"><img loading="lazy" src="assets/media/storage/media/2026/11/EkZs5E3ozegCgE3YIrS4x5kzIL7mNXGlALgISPnE.webp" alt="Marrakech to M'Hamid Sahara Experience"><span class="sp-badge"><span class="en">6 days · 5 nights</span><span class="fr">6 jours · 5 nuits</span></span></div>
-        <div class="sp-body"><h3><span class="en">Marrakech to M'Hamid Sahara Experience</span><span class="fr">Marrakech – M’Hamid Expérience Sahara</span></h3><p><span class="en">From a soft riad welcome in Marrakech to the silence of the Sahara dunes.</span><span class="fr">De l’accueil tout en douceur d’un riad à Marrakech au silence des dunes du Sahara.</span></p><span class="sp-more"><span class="en">See the journey</span><span class="fr">Voir le voyage</span> →</span></div>
-      </a>
-      <a href="tour-grand-tour.html" class="sp-card">
-        <div class="sp-img"><img loading="lazy" src="assets/media/storage/media/2026/11/bZMBRJ7LxgRJ83KpOeTKM3pCdJYiiRK4dTu9XeUF.webp" alt="Grand Tour of Morocco"><span class="sp-badge"><span class="en">7 days · 6 nights</span><span class="fr">7 jours · 6 nuits</span></span></div>
-        <div class="sp-body"><h3><span class="en">Grand Tour of Morocco</span><span class="fr">Grand Tour du Maroc</span></h3><p><span class="en">One journey. A thousand emotions.</span><span class="fr">Un voyage. Mille émotions.</span></p><span class="sp-more"><span class="en">See the journey</span><span class="fr">Voir le voyage</span> →</span></div>
-      </a>
+    <div class="trip-intro" style="margin-top:90px">
+      <div class="reveal">
+        <span class="eyebrow"><span class="en">The journey</span><span class="fr">Le voyage</span></span>
+        <h2><span class="en">Dakhla is Morocco's unexpected escape.</span><span class="fr">Dakhla, l’échappée inattendue du Maroc.</span></h2>
+        <p class="lead"><span class="en">This offer is designed for travelers who want Morocco, but not the usual Morocco. It starts with a soft landing in Marrakech: riad atmosphere, Moroccan hospitality and one curated activity. Then the journey opens toward Dakhla, where the desert meets the Atlantic, and the lagoon becomes the main emotion.</span><span class="fr">Cette offre s’adresse aux voyageurs qui veulent le Maroc, mais pas le Maroc habituel. Elle commence par une arrivée en douceur à Marrakech : atmosphère de riad, hospitalité marocaine et une activité choisie. Puis le voyage s’ouvre vers Dakhla, là où le désert rencontre l’Atlantique et où la lagune devient l’émotion principale.</span></p>
+        <div class="route"><span>Marrakech</span><span><span class="en">Riad stay</span><span class="fr">Séjour en riad</span></span><span><span class="en">Dakhla lagoon</span><span class="fr">Lagune de Dakhla</span></span><span><span class="en">White Dune</span><span class="fr">Dune blanche</span></span><span><span class="en">Asma source</span><span class="fr">Source d’Asma</span></span><span><span class="en">Beach</span><span class="fr">Plage</span></span></div>
+        <div class="highlight">
+          <h3><span class="en">Dakhla is not the Morocco everyone expects. That is exactly why clients remember it.</span><span class="fr">Dakhla n’est pas le Maroc que tout le monde imagine. C’est précisément pour cela que les voyageurs s’en souviennent.</span></h3>
+          <p><span class="en">Located in the south of Morocco, Dakhla is a paradise for nature lovers, surfers, fishermen and travelers looking for space, calm and beauty. With its white sand, warm waters, lagoon views and wild landscapes, it is often described as a Moroccan version of the Caribbean — but with a desert soul. Here, the Atlantic meets the Sahara.</span><span class="fr">Située dans le sud du Maroc, Dakhla est un paradis pour les amoureux de la nature, les surfeurs, les pêcheurs et les voyageurs en quête d’espace, de calme et de beauté. Avec son sable blanc, ses eaux chaudes, ses vues sur la lagune et ses paysages sauvages, on la décrit souvent comme une version marocaine des Caraïbes — mais avec une âme du désert. Ici, l’Atlantique rencontre le Sahara.</span></p>
+          <ul class="checks two">
+            <li><span class="en">White sand and turquoise lagoon views</span><span class="fr">Sable blanc et vues sur la lagune turquoise</span></li>
+            <li><span class="en">Warm ocean atmosphere almost all year</span><span class="fr">Douceur océanique presque toute l’année</span></li>
+            <li><span class="en">Ideal conditions for nautical activities</span><span class="fr">Conditions idéales pour les activités nautiques</span></li>
+            <li><span class="en">Famous for kitesurf and surf culture</span><span class="fr">Réputée pour le kitesurf et la culture surf</span></li>
+            <li><span class="en">Fresh seafood and oyster tasting</span><span class="fr">Fruits de mer frais et dégustation d’huîtres</span></li>
+            <li><span class="en">Wild landscapes, flamingos and open nature</span><span class="fr">Paysages sauvages, flamants roses et grands espaces naturels</span></li>
+          </ul>
+        </div>
+      </div>
+      <aside class="book reveal">
+        <span class="pill"><span class="en">6 days</span><span class="fr">6 jours</span></span>
+        <h3><span class="en">Marrakech + Dakhla Escape</span><span class="fr">Escapade Marrakech + Dakhla</span></h3>
+        <dl>
+          <div><dt><span class="en">Route</span><span class="fr">Itinéraire</span></dt><dd><span class="en">Marrakech → Dakhla</span><span class="fr">Marrakech → Dakhla</span></dd></div>
+          <div><dt>Style</dt><dd><span class="en">Premium, fresh &amp; nature-focused</span><span class="fr">Premium, frais &amp; tourné vers la nature</span></dd></div>
+          <div><dt><span class="en">Price</span><span class="fr">Prix</span></dt><dd><span class="en">On request, per group</span><span class="fr">Sur demande, par groupe</span></dd></div>
+        </dl>
+        <a href="contact.html?service=Circuits%20%26%20Stays&amp;dest=Marrakech%20%2B%20Dakhla%20Escape#form" class="btn btn-clay"><span class="en">Get this programme</span><span class="fr">Recevoir ce programme</span></a>
+        <a href="https://wa.me/212642443620?text=Hello%20Zahr%20Chada%2C%20I%20am%20interested%20in%20the%20journey%20%22Marrakech%20%2B%20Dakhla%20Escape%22." target="_blank" rel="noopener" class="btn btn-line"><span class="en">Talk on WhatsApp</span><span class="fr">Échanger sur WhatsApp</span></a>
+        <p class="note"><span class="en">No commitment · Fully adaptable</span><span class="fr">Sans engagement · Entièrement adaptable</span></p>
+      </aside>
     </div>
   </div>
 </section>
 
-<!-- Barre fixe mobile (pkg-mobile-bar) -->
-<div class="pkg-mobile-bar">
-  <a href="tel:+212524434903" class="pkg-mobile-bar__icon" aria-label="Call us"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
-  <a href="https://wa.me/212642443620" class="pkg-mobile-bar__icon wa-ic" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.1z"/></svg></a>
-  <button type="button" class="pkg-mobile-bar__cta"><span class="en">Book now</span><span class="fr">Réserver</span> →</button>
-</div>
+<!-- ============ DAYS ============ -->
+<section id="days" class="bg-sand">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <h2><span class="en">Day <em>by day</em></span><span class="fr">Jour <em>par jour</em></span></h2>
+      </div>
+    </div>
+    <div class="days">
+      <nav class="days-nav">
+        <a href="#d1"><b><span class="en">Day 1</span><span class="fr">Jour 1</span></b><span class="en">Arrival</span><span class="fr">Arrivée</span></a>
+        <a href="#d2"><b><span class="en">Day 2</span><span class="fr">Jour 2</span></b><span class="en">Marrakech</span><span class="fr">Marrakech</span></a>
+        <a href="#d3"><b><span class="en">Day 3</span><span class="fr">Jour 3</span></b><span class="en">Dakhla</span><span class="fr">Dakhla</span></a>
+        <a href="#d4"><b><span class="en">Day 4</span><span class="fr">Jour 4</span></b><span class="en">Lagoon &amp; White Dune</span><span class="fr">Lagune &amp; Dune blanche</span></a>
+        <a href="#d5"><b><span class="en">Day 5</span><span class="fr">Jour 5</span></b><span class="en">Beach</span><span class="fr">Plage</span></a>
+        <a href="#d6"><b><span class="en">Day 6</span><span class="fr">Jour 6</span></b><span class="en">Departure</span><span class="fr">Départ</span></a>
+      </nav>
+      <div>
+        <article class="day" id="d1">
+          <div>
+            <span class="tag"><span class="en">Day 1</span><span class="fr">Jour 1</span></span>
+            <h3><span class="en">The journey begins with a soft Moroccan welcome</span><span class="fr">Le voyage commence par un accueil marocain tout en douceur</span></h3>
+            <div class="where"><span class="en">Your city → Marrakech</span><span class="fr">Votre ville → Marrakech</span></div>
+            <p><span class="en">Instead of rushing into a busy program, we give them time to land, breathe and feel Morocco from the inside.</span><span class="fr">Plutôt que de se précipiter dans un programme chargé, nous leur laissons le temps d’atterrir, de respirer et de ressentir le Maroc de l’intérieur.</span></p>
+            <ul class="checks">
+              <li><span class="en">Arrival at Marrakech airport</span><span class="fr">Arrivée à l’aéroport de Marrakech</span></li>
+              <li><span class="en">Airport welcome and assistance</span><span class="fr">Accueil et assistance à l’aéroport</span></li>
+              <li><span class="en">Private transfer to the riad</span><span class="fr">Transfert privé jusqu’au riad</span></li>
+              <li><span class="en">Check-in and free time to relax</span><span class="fr">Installation et temps libre pour se détendre</span></li>
+              <li><span class="en">Riad atmosphere: patio, mint tea, calm spaces and Moroccan hospitality</span><span class="fr">Atmosphère du riad : patio, thé à la menthe, espaces paisibles et hospitalité marocaine</span></li>
+            </ul>
+            <div class="opt"><span class="en">Optional add-on: private dinner at the riad — a warm first evening, elegant and relaxed.</span><span class="fr">En option : dîner privé au riad — une première soirée chaleureuse, élégante et détendue.</span></div>
+            <blockquote><span class="en">The riad becomes the first experience: the feeling of being welcomed like guests, not processed like tourists.</span><span class="fr">Le riad devient la première expérience : le sentiment d’être reçus comme des invités, et non traités comme des touristes.</span></blockquote>
+            <div class="night"><span class="en">Night in a riad in Marrakech</span><span class="fr">Nuit en riad à Marrakech</span></div>
+          </div>
+        </article>
+        <article class="day" id="d2">
+          <div>
+            <span class="tag"><span class="en">Day 2</span><span class="fr">Jour 2</span></span>
+            <h3><span class="en">One day to feel Marrakech before the ocean escape</span><span class="fr">Une journée pour ressentir Marrakech avant l’échappée océane</span></h3>
+            <div class="where"><span class="en">One curated activity for the group</span><span class="fr">Une activité choisie pour le groupe</span></div>
+            <p><span class="en">The group enjoys one selected activity depending on the profile of the travelers: cultural, culinary, active, sporty or nature-oriented.</span><span class="fr">Le groupe profite d’une activité choisie selon le profil des voyageurs : culturelle, culinaire, active, sportive ou tournée vers la nature.</span></p>
+            <ul class="checks">
+              <li><span class="en">Breakfast at the riad</span><span class="fr">Petit-déjeuner au riad</span></li>
+              <li><span class="en">One selected Marrakech activity for the group</span><span class="fr">Une activité sélectionnée à Marrakech pour le groupe</span></li>
+              <li><span class="en">Local coordination by our guide</span><span class="fr">Coordination locale par notre guide</span></li>
+            </ul>
+            <div class="opt-grid">
+              <div class="opt"><b><span class="en">Option 1 — Half-Day Medina &amp; Historical Places</span><span class="fr">Option 1 — Demi-journée médina &amp; lieux historiques</span></b><span class="en">A guided introduction to Marrakech: narrow streets, local life, monuments, souks and cultural atmosphere.</span><span class="fr">Une découverte guidée de Marrakech : ruelles, vie locale, monuments, souks et atmosphère culturelle.</span></div>
+              <div class="opt"><b><span class="en">Option 2 — Moroccan Cooking Class</span><span class="fr">Option 2 — Cours de cuisine marocaine</span></b><span class="en">A warm and interactive food experience: spices, local recipes, preparation and shared meal.</span><span class="fr">Une expérience culinaire chaleureuse et interactive : épices, recettes locales, préparation et repas partagé.</span></div>
+              <div class="opt"><b><span class="en">Option 3 — Quad Biking in Agafay Desert</span><span class="fr">Option 3 — Quad dans le désert d’Agafay</span></b><span class="en">A soft adventure near Marrakech with rocky desert landscapes and open-air sensations.</span><span class="fr">Une aventure douce près de Marrakech, entre paysages de désert de pierre et sensations au grand air.</span></div>
+              <div class="opt"><b><span class="en">Option 4 — Biking in Marrakech</span><span class="fr">Option 4 — Vélo dans Marrakech</span></b><span class="en">A dynamic and local way to discover the city differently, through neighborhoods, culture and daily life.</span><span class="fr">Une façon dynamique et locale de découvrir la ville autrement, à travers ses quartiers, sa culture et sa vie quotidienne.</span></div>
+              <div class="opt"><b><span class="en">Option 5 — Ourika Valley Trip</span><span class="fr">Option 5 — Excursion dans la vallée de l’Ourika</span></b><span class="en">A refreshing escape to the Atlas foothills with mountain views, villages and nature.</span><span class="fr">Une escapade rafraîchissante au pied de l’Atlas, entre vues sur les montagnes, villages et nature.</span></div>
+            </div>
+            <div class="night"><span class="en">Night in a riad in Marrakech</span><span class="fr">Nuit en riad à Marrakech</span></div>
+          </div>
+        </article>
+        <article class="day" id="d3">
+          <div>
+            <span class="tag"><span class="en">Day 3</span><span class="fr">Jour 3</span></span>
+            <h3><span class="en">From riad atmosphere to lagoon horizon</span><span class="fr">De l’atmosphère du riad à l’horizon de la lagune</span></h3>
+            <div class="where"><span class="en">Marrakech → Dakhla</span><span class="fr">Marrakech → Dakhla</span></div>
+            <p><span class="en">The arrival in Dakhla changes the energy of the trip: the colors become lighter, the air becomes fresher, and the ocean takes over.</span><span class="fr">L’arrivée à Dakhla change l’énergie du voyage : les couleurs s’éclaircissent, l’air se rafraîchit et l’océan prend le dessus.</span></p>
+            <ul class="checks">
+              <li><span class="en">Breakfast, depending on flight timing</span><span class="fr">Petit-déjeuner, selon l’horaire du vol</span></li>
+              <li><span class="en">Transfer and domestic flight coordination</span><span class="fr">Transfert et coordination du vol intérieur</span></li>
+              <li><span class="en">Arrival assistance at Dakhla airport</span><span class="fr">Assistance à l’arrivée à l’aéroport de Dakhla</span></li>
+              <li><span class="en">Transfer and check-in at the hotel</span><span class="fr">Transfert et installation à l’hôtel</span></li>
+              <li><span class="en">Dinner at the hotel</span><span class="fr">Dîner à l’hôtel</span></li>
+            </ul>
+            <div class="opt"><span class="en">Routing note: the final routing is confirmed according to airline availability and group dates.</span><span class="fr">Note sur l’itinéraire : l’acheminement définitif est confirmé selon les disponibilités aériennes et les dates du groupe.</span></div>
+            <div class="night"><span class="en">Night at the hotel in Dakhla</span><span class="fr">Nuit à l’hôtel à Dakhla</span></div>
+          </div>
+        </article>
+        <article class="day" id="d4">
+          <div>
+            <span class="tag"><span class="en">Day 4</span><span class="fr">Jour 4</span></span>
+            <h3><span class="en">The signature Dakhla day</span><span class="fr">La journée signature de Dakhla</span></h3>
+            <div class="where"><span class="en">Lagoon, oysters, white sand and wild beauty</span><span class="fr">Lagune, huîtres, sable blanc et beauté sauvage</span></div>
+            <p><span class="en">A 4x4 excursion to one of the most exceptional natural sites around Dakhla — ocean, lagoon, seafood, desert and untouched landscapes.</span><span class="fr">Une excursion en 4x4 vers l’un des sites naturels les plus exceptionnels des environs de Dakhla — océan, lagune, fruits de mer, désert et paysages préservés.</span></p>
+            <ul class="checks">
+              <li><span class="en">4x4 safari along the lagoon</span><span class="fr">Safari en 4x4 le long de la lagune</span></li>
+              <li><span class="en">Oyster farm visit and tasting facing the sea</span><span class="fr">Visite d’une ferme ostréicole et dégustation face à la mer</span></li>
+              <li><span class="en">The famous White Dune, around 50 km from Dakhla</span><span class="fr">La célèbre Dune blanche, à environ 50 km de Dakhla</span></li>
+              <li><span class="en">Lagoon landscapes, flamingos and wild nature</span><span class="fr">Paysages de lagune, flamants roses et nature sauvage</span></li>
+              <li><span class="en">Lunch on the beach</span><span class="fr">Déjeuner sur la plage</span></li>
+              <li><span class="en">Around 17:00, visit to the Asma thermal source</span><span class="fr">Vers 17 h, visite de la source thermale d’Asma</span></li>
+            </ul>
+            <blockquote><span class="en">This is the day where Dakhla becomes unforgettable. The group sees the lagoon from different angles, tastes the ocean, touches the desert, and ends the day with warm thermal water in the middle of wild landscapes.</span><span class="fr">C’est le jour où Dakhla devient inoubliable. Le groupe découvre la lagune sous différents angles, goûte l’océan, touche le désert et termine la journée dans une eau thermale chaude, au milieu de paysages sauvages.</span></blockquote>
+            <div class="night"><span class="en">Night at the hotel in Dakhla</span><span class="fr">Nuit à l’hôtel à Dakhla</span></div>
+          </div>
+        </article>
+        <article class="day" id="d5">
+          <div>
+            <span class="tag"><span class="en">Day 5</span><span class="fr">Jour 5</span></span>
+            <h3><span class="en">A slower day by the water</span><span class="fr">Une journée plus lente au bord de l’eau</span></h3>
+            <div class="where"><span class="en">Beach, lagoon and relaxation</span><span class="fr">Plage, lagune et détente</span></div>
+            <p><span class="en">After the emotions of the 4x4 safari, Day 5 is designed for softness and relaxation.</span><span class="fr">Après les émotions du safari en 4x4, le jour 5 est pensé pour la douceur et la détente.</span></p>
+            <ul class="checks">
+              <li><span class="en">Beach relaxation and free time</span><span class="fr">Détente à la plage et temps libre</span></li>
+              <li><span class="en">Lagoon atmosphere and coastal views</span><span class="fr">Atmosphère de lagune et vues sur la côte</span></li>
+              <li><span class="en">On calm days: paddle between dolphins or following flamingos</span><span class="fr">Les jours calmes : paddle entre les dauphins ou à la suite des flamants roses</span></li>
+              <li><span class="en">On windy days: kitesurfing, one of Dakhla's strongest experiences</span><span class="fr">Les jours de vent : kitesurf, l’une des expériences les plus fortes de Dakhla</span></li>
+              <li><span class="en">Late afternoon: optional yoga session or relaxing massage</span><span class="fr">En fin d’après-midi : séance de yoga ou massage relaxant en option</span></li>
+            </ul>
+            <div class="night"><span class="en">Night at the hotel in Dakhla</span><span class="fr">Nuit à l’hôtel à Dakhla</span></div>
+          </div>
+        </article>
+        <article class="day" id="d6">
+          <div>
+            <span class="tag"><span class="en">Day 6</span><span class="fr">Jour 6</span></span>
+            <h3><span class="en">A final morning before leaving the lagoon behind</span><span class="fr">Une dernière matinée avant de quitter la lagune</span></h3>
+            <div class="where"><span class="en">Departure</span><span class="fr">Départ</span></div>
+            <p><span class="en">The last day is intentionally simple.</span><span class="fr">Le dernier jour est volontairement simple.</span></p>
+            <ul class="checks">
+              <li><span class="en">Breakfast at the hotel</span><span class="fr">Petit-déjeuner à l’hôtel</span></li>
+              <li><span class="en">Free morning depending on flight timing</span><span class="fr">Matinée libre selon l’horaire du vol</span></li>
+              <li><span class="en">Transfer to Dakhla airport</span><span class="fr">Transfert à l’aéroport de Dakhla</span></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INCLUDED ============ -->
+<section id="included">
+  <div class="wrap">
+    <div class="incl">
+      <div class="box reveal">
+        <h3><span class="en">Included</span><span class="fr">Inclus</span></h3>
+        <ul class="checks">
+          <li><span class="en">Arrival assistance and private transfer in Marrakech</span><span class="fr">Assistance à l’arrivée et transfert privé à Marrakech</span></li>
+          <li><span class="en">Riad night(s) in Marrakech with breakfast</span><span class="fr">Nuit(s) en riad à Marrakech avec petit-déjeuner</span></li>
+          <li><span class="en">One selected Marrakech activity</span><span class="fr">Une activité sélectionnée à Marrakech</span></li>
+          <li><span class="en">Domestic flight coordination to Dakhla</span><span class="fr">Coordination du vol intérieur vers Dakhla</span></li>
+          <li><span class="en">Arrival assistance and transfers in Dakhla</span><span class="fr">Assistance à l’arrivée et transferts à Dakhla</span></li>
+          <li><span class="en">3 nights in a 4-star hotel in Dakhla, full board</span><span class="fr">3 nuits en hôtel 4 étoiles à Dakhla, en pension complète</span></li>
+          <li><span class="en">Shellfish safari by 4x4 with lunch</span><span class="fr">Safari coquillages en 4x4 avec déjeuner</span></li>
+          <li><span class="en">Oyster farm visit and tasting facing the sea</span><span class="fr">Visite d’une ferme ostréicole et dégustation face à la mer</span></li>
+          <li><span class="en">White Dune and Asma thermal source</span><span class="fr">Dune blanche et source thermale d’Asma</span></li>
+          <li><span class="en">Beach relaxation excursion with lunch</span><span class="fr">Excursion détente à la plage avec déjeuner</span></li>
+        </ul>
+      </div>
+      <div class="box no reveal">
+        <h3><span class="en">Not included</span><span class="fr">Non inclus</span></h3>
+        <ul class="checks">
+          <li><span class="en">International and domestic flight tickets</span><span class="fr">Billets d’avion internationaux et intérieurs</span></li>
+          <li><span class="en">Kitesurf, massage and extra nautical activities</span><span class="fr">Kitesurf, massage et activités nautiques supplémentaires</span></li>
+          <li><span class="en">Sea-view room supplement (depending on availability)</span><span class="fr">Supplément chambre vue mer (selon disponibilité)</span></li>
+          <li><span class="en">Personal expenses</span><span class="fr">Dépenses personnelles</span></li>
+          <li><span class="en">Travel insurance</span><span class="fr">Assurance voyage</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="small-note reveal"><span class="en">Indicative programme: the order of visits, accommodation and activities is adjusted to your dates, group size and availability.</span><span class="fr">Programme indicatif : l’ordre des visites, les hébergements et les activités sont ajustés selon vos dates, la taille du groupe et les disponibilités.</span></p>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section id="gallery" style="padding-top:0">
+  <div class="wrap">
+    <div class="gallery reveal">
+      <div><img loading="lazy" src="assets/media/storage/media/2026/11/jqf885DNX3Cbgy21MHb6IxTN2GQXoe93fHTJQfbn.webp" alt=""></div>
+      <div><img loading="lazy" src="assets/media/storage/media/2026/11/bGSIqNOUtSfYTuKmGQNQyUkmjPjDVKA9QPmGA9Ak.webp" alt=""></div>
+      <div><img loading="lazy" src="assets/media/storage/media/2026/11/XAld8MNV1zLp1bzTXuTV3Ge3wVKpawVjKckTN1WT.webp" alt=""></div>
+      <div><img loading="lazy" src="assets/media/storage/media/2026/11/rEEEAPGMs7W2FBUzXeGllmmIFUOcAbQc3QmbzBro.webp" alt=""></div>
+      <div><img loading="lazy" src="assets/media/storage/media/2026/11/JroMOi6fvChEb1Wo56wbA25eZdHi0Fz7yuPyngU5.webp" alt=""></div>
+      <div><img loading="lazy" src="assets/media/storage/media/2026/11/rNONhGHiCw3w5hjNp85AUFfV4nE4ZnW10epVdL8M.webp" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OTHER JOURNEYS ============ -->
+<section class="bg-sand">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow"><span class="en">Other journeys</span><span class="fr">Autres voyages</span></span>
+        <h2><span class="en">You may <em>also like.</em></span><span class="fr">Vous aimerez <em>aussi.</em></span></h2>
+      </div>
+      <a href="tours.html" class="btn btn-line"><span class="en">All journeys</span><span class="fr">Tous les voyages</span></a>
+    </div>
+    <div class="cards two">
+      <a href="tour-sahara.html" class="card reveal"><div class="img"><img loading="lazy" src="assets/media/storage/media/2026/11/u7fMYZxiqnAOlAwqo2bMVL6J9292OqKlYX3poWoe.webp" alt="Marrakech to M'Hamid Sahara Experience"><span class="badge"><span class="en">6 days · 5 nights</span><span class="fr">6 jours · 5 nuits</span></span></div><div class="body"><h3><span class="en">Marrakech to M'Hamid Sahara Experience</span><span class="fr">Expérience Sahara Marrakech – M’Hamid</span></h3><p><span class="en">From a soft riad welcome in Marrakech to the silence of the Sahara dunes.</span><span class="fr">De l’accueil tout en douceur d’un riad à Marrakech au silence des dunes du Sahara.</span></p></div></a>
+      <a href="tour-grand-tour.html" class="card reveal"><div class="img"><img loading="lazy" src="assets/media/storage/media/2026/11/OhKOOMJ7of4SwzFpCnArBDQkhGi4d5pOjLeM5TyT.webp" alt="Grand Tour of Morocco"><span class="badge"><span class="en">7 days · 6 nights</span><span class="fr">7 jours · 6 nuits</span></span></div><div class="body"><h3><span class="en">Grand Tour of Morocco</span><span class="fr">Grand Tour du Maroc</span></h3><p><span class="en">One journey. A thousand emotions.</span><span class="fr">Un voyage. Mille émotions.</span></p></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta-video">
+  <img loading="lazy" src="assets/media/storage/media/2026/11/bGSIqNOUtSfYTuKmGQNQyUkmjPjDVKA9QPmGA9Ak.webp" alt="Marrakech + Dakhla Escape" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+  <div class="wrap reveal">
+    <h2><span class="en">This journey feels like you? <em>Let’s adapt it together.</em></span><span class="fr">Ce voyage vous ressemble ? <em>Adaptons-le ensemble.</em></span></h2>
+    <div class="acts">
+      <a href="contact.html?service=Circuits%20%26%20Stays&amp;dest=Marrakech%20%2B%20Dakhla%20Escape#form" class="btn btn-clay"><span class="en">Request a proposal</span><span class="fr">Demander une proposition</span></a>
+      <a href="https://wa.me/212642443620" class="btn btn-line">+212 6 42 44 36 20</a>
+    </div>
+  </div>
+</section>
 
 </main>
 <script src="assets/js/site.js?v=9"></script>
-<script src="assets/js/tour-detail.js?v=9"></script>
 </body>
 </html>
