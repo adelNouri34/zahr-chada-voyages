@@ -8,123 +8,82 @@
 <script>try{var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('zc-lang')||((navigator.language||'').toLowerCase().indexOf('fr')===0?'fr':'en');if(l==='fr')document.documentElement.classList.add('fr');if(localStorage.getItem('zc-theme')==='fresh')document.documentElement.classList.add('fresh')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=8">
-<link rel="stylesheet" href="assets/css/pages.css?v=8">
-<link rel="stylesheet" href="assets/css/theme.css?v=8">
-<link rel="stylesheet" href="assets/css/brand.css?v=8">
-<style>
-html.fr .article>p.fr.drop::first-letter{font-family:var(--serif);float:left;font-size:4.2rem;line-height:.9;padding:6px 10px 0 0;color:var(--clay)}
-.byline .dot{opacity:.5}
-.share .lbl{font-weight:700;color:var(--cedar);margin-right:6px}
-.article-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.cta-video>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cards.two-up{grid-template-columns:repeat(2,1fr)}
-@media (max-width:760px){.cards.two-up{grid-template-columns:1fr}}
-</style>
+<link rel="stylesheet" href="assets/css/style.css?v=9">
+<link rel="stylesheet" href="assets/css/pages.css?v=9">
+<link rel="stylesheet" href="assets/css/theme.css?v=9">
+<link rel="stylesheet" href="assets/css/brand.css?v=9">
+<link rel="stylesheet" href="assets/css/blog-detail.css?v=9">
 </head>
-<body data-page="blog">
-<main id="top">
+<body data-page="blog" data-article="riad">
+<main class="blog-article-page">
 
-<!-- ============ HERO ============ -->
-<section class="phero">
-  <img src="assets/media/storage/media/2026/11/lpqlVTSTWhDpicGxfVDBUH8YuW8aSbQb5FZJ4vGV.webp" alt="Door of a traditional riad in Marrakech">
-  <div class="wrap">
-    <div class="crumbs"><a href="index.html"><span class="en">Home</span><span class="fr">Accueil</span></a> / <a href="blog.html">Blog</a> / <span><span class="en">Why the First Evening in a Riad Matters</span><span class="fr">Pourquoi la première soirée dans un riad compte</span></span></div>
-    <span class="eyebrow">Marrakech</span>
-    <h1><span class="en">Why the First Evening in a Riad Matters</span><span class="fr">Pourquoi la première soirée dans un riad compte</span></h1>
-    <p class="lead"><span class="en">A trip is not only about hotels, transfers and activities. It starts with the moment travelers arrive and feel welcomed.</span><span class="fr">Un voyage ne se résume pas aux hôtels, aux transferts et aux activités. Il commence au moment où les voyageurs arrivent et se sentent accueillis.</span></p>
-    <div class="byline"><span>Zahr Chada Voyages</span><span class="dot">·</span><span><span class="en">2 November 2026</span><span class="fr">2 novembre 2026</span></span><span class="dot">·</span><span>Blog</span><span class="dot">·</span><span><span class="en">2 min read</span><span class="fr">2 min de lecture</span></span></div>
-  </div>
-</section>
+<!-- Fil d'Ariane (partials/detail-breadcrumb) -->
+<nav class="detail-breadcrumb container" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="index.html"><span class="en">Home</span><span class="fr">Accueil</span></a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li aria-current="page"><span class="en">Why the First Evening in a Riad Matters</span><span class="fr">Pourquoi la première soirée dans un riad compte</span></li>
+  </ol>
+</nav>
 
-<!-- ============ ARTICLE ============ -->
-<section>
-  <div class="wrap">
-    <div class="article">
-      <p class="en">At Zahr Chada Voyages, we believe that a successful trip is not only about hotels, transfers and activities. It is about the moment your clients arrive and feel welcomed. The first glass of mint tea. The calm after a long day.</p>
-      <p class="fr drop">Chez Zahr Chada Voyages, nous croyons qu’un voyage réussi ne se résume pas aux hôtels, aux transferts et aux activités. Il tient au moment où vos clients arrivent et se sentent accueillis. Le premier verre de thé à la menthe. Le calme après une longue journée.</p>
-
-      <h2><span class="en">Let travelers arrive properly</span><span class="fr">Laisser les voyageurs vraiment arriver</span></h2>
-      <p class="en">Instead of rushing clients directly into the program, we let them arrive properly: meet &amp; greet at Marrakech airport, a private transfer, then the riad — its patio, its tea, its calm spaces and Moroccan details.</p>
-      <p class="fr">Plutôt que de plonger les clients directement dans le programme, nous les laissons vraiment arriver : accueil personnalisé à l’aéroport de Marrakech, transfert privé, puis le riad — son patio, son thé, ses espaces paisibles et ses détails marocains.</p>
-
-      <blockquote><span class="en">The riad becomes their first emotional contact with Morocco: intimate, calm, authentic and human.</span><span class="fr">Le riad devient leur premier contact émotionnel avec le Maroc : intime, calme, authentique et humain.</span></blockquote>
-
-
-      <h2><span class="en">A warm first evening</span><span class="fr">Une première soirée chaleureuse</span></h2>
-      <p class="en">As an option, a private dinner at the riad gives the journey a warm, elegant and relaxed start, with Moroccan flavors. The next day, the group enjoys one curated Marrakech activity — the medina, a cooking class, quad biking in Agafay, biking in the city or the Ourika valley — chosen according to their profile.</p>
-      <p class="fr">En option, un dîner privé au riad offre au voyage un départ chaleureux, élégant et détendu, aux saveurs marocaines. Le lendemain, le groupe profite d’une activité soigneusement choisie à Marrakech — la médina, un cours de cuisine, du quad dans l’Agafay, du vélo en ville ou la vallée de l’Ourika — selon son profil.</p>
-      <p class="en">Small details, but they are the ones that make travelers feel safe, cared for and inspired.</p>
-      <p class="fr">Ce sont de petits détails, mais ce sont eux qui font que les voyageurs se sentent en sécurité, choyés et inspirés.</p>
-
-      <div class="share">
-        <span class="lbl"><span class="en">Share</span><span class="fr">Partager</span></span>
-        <a data-share="fb" href="https://www.facebook.com/sharer/sharer.php" target="_blank" rel="noopener">Facebook</a>
-        <a data-share="wa" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a>
-        <a data-share="li" href="https://www.linkedin.com/sharing/share-offsite/" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-      <div class="article-ctas">
-        <a href="contact.html#form" class="btn btn-clay"><span class="en">Request a proposal</span><span class="fr">Demander une proposition</span></a>
-        <a href="https://wa.me/212642443620" target="_blank" rel="noopener" class="btn btn-line">+212 6 42 44 36 20</a>
-      </div>
+<!-- Bandeau : image de l'article (Admin › Blog › Image) + titre -->
+<section class="blog-article-hero">
+  <div class="blog-article-hero__image" style="background-image:url('assets/media/storage/media/2026/11/lpqlVTSTWhDpicGxfVDBUH8YuW8aSbQb5FZJ4vGV.webp')" role="img" aria-label="Door of a traditional riad in Marrakech">
+    <div class="blog-article-hero__overlay">
+      <div class="container"><h1><span class="en">Why the First Evening in a Riad Matters</span><span class="fr">Pourquoi la première soirée dans un riad compte</span></h1></div>
     </div>
   </div>
 </section>
 
-<!-- ============ MORE NOTES ============ -->
-<section class="bg-sand">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div>
-        <span class="eyebrow"><span class="en">Keep reading</span><span class="fr">Continuer la lecture</span></span>
-        <h2><span class="en">More <em>travel notes.</em></span><span class="fr">Plus de <em>carnets de voyage.</em></span></h2>
+<section class="blog-article-body">
+  <div class="container">
+    <div class="row">
+      <div class="col-main">
+        <!-- Admin › Blog › Description (une version par langue) -->
+        <article class="blog-article-content">
+          <div class="en">
+<p><strong>Marrakech · 2 November 2026</strong></p>
+<p>A trip is not only about hotels, transfers and activities. It starts with the moment travelers arrive and feel welcomed.</p>
+<p>At Zahr Chada Voyages, we believe that a successful trip is not only about hotels, transfers and activities. It is about the moment your clients arrive and feel welcomed. The first glass of mint tea. The calm after a long day.</p>
+      <h2>Let travelers arrive properly</h2>
+      <p>Instead of rushing clients directly into the program, we let them arrive properly: meet &amp; greet at Marrakech airport, a private transfer, then the riad — its patio, its tea, its calm spaces and Moroccan details.</p>
+      <blockquote>The riad becomes their first emotional contact with Morocco: intimate, calm, authentic and human.</blockquote>
+      <h2>A warm first evening</h2>
+      <p>As an option, a private dinner at the riad gives the journey a warm, elegant and relaxed start, with Moroccan flavors. The next day, the group enjoys one curated Marrakech activity — the medina, a cooking class, quad biking in Agafay, biking in the city or the Ourika valley — chosen according to their profile.</p>
+      <p>Small details, but they are the ones that make travelers feel safe, cared for and inspired.</p>
+          </div>
+          <div class="fr">
+<p><strong>Marrakech · 2 novembre 2026</strong></p>
+<p>Un voyage ne se résume pas aux hôtels, aux transferts et aux activités. Il commence au moment où les voyageurs arrivent et se sentent accueillis.</p>
+<p>Chez Zahr Chada Voyages, nous croyons qu’un voyage réussi ne se résume pas aux hôtels, aux transferts et aux activités. Il tient au moment où vos clients arrivent et se sentent accueillis. Le premier verre de thé à la menthe. Le calme après une longue journée.</p>
+      <h2>Laisser les voyageurs vraiment arriver</h2>
+      <p>Plutôt que de plonger les clients directement dans le programme, nous les laissons vraiment arriver : accueil personnalisé à l’aéroport de Marrakech, transfert privé, puis le riad — son patio, son thé, ses espaces paisibles et ses détails marocains.</p>
+      <blockquote>Le riad devient leur premier contact émotionnel avec le Maroc : intime, calme, authentique et humain.</blockquote>
+      <h2>Une première soirée chaleureuse</h2>
+      <p>En option, un dîner privé au riad offre au voyage un départ chaleureux, élégant et détendu, aux saveurs marocaines. Le lendemain, le groupe profite d’une activité soigneusement choisie à Marrakech — la médina, un cours de cuisine, du quad dans l’Agafay, du vélo en ville ou la vallée de l’Ourika — selon son profil.</p>
+      <p>Ce sont de petits détails, mais ce sont eux qui font que les voyageurs se sentent en sécurité, choyés et inspirés.</p>
+          </div>
+        </article>
       </div>
-      <a href="blog.html" class="link-arrow"><span class="en">All articles</span><span class="fr">Tous les articles</span></a>
-    </div>
-    <div class="cards two-up">
-      <a href="article-dakhla.html" class="card reveal">
-        <div class="img"><img loading="lazy" src="assets/media/storage/media/2026/11/5Z5I613Go236eZ2cuKYnJrVUyLA126wYjTsPkNn0.webp" alt="The Dakhla lagoon and its white sand"><span class="badge">Dakhla</span></div>
-        <div class="body">
-          <span class="kicker"><span class="en">20 October 2026 · 2 min read</span><span class="fr">20 octobre 2026 · 2 min de lecture</span></span>
-          <h3><span class="en">Dakhla, Morocco’s Unexpected Escape</span><span class="fr">Dakhla, l’évasion inattendue du Maroc</span></h3>
-          <p><span class="en">White sand, a turquoise lagoon and a desert soul: Dakhla is not the Morocco everyone expects. That is exactly why clients remember it.</span><span class="fr">Sable blanc, lagune turquoise et âme du désert : Dakhla n’est pas le Maroc que tout le monde imagine. C’est précisément pour cela que les clients s’en souviennent.</span></p>
-          <span class="more"><span class="en">Read the article</span><span class="fr">Lire l’article</span></span>
-        </div>
-      </a>
-      <a href="article-chigaga.html" class="card reveal">
-        <div class="img"><img loading="lazy" src="assets/media/storage/media/2026/11/QMXql0fzTlBLX8QbIhUjcuuXjPvS67tEylFd8tVl.webp" alt="Nomadic-style camp in the Sahara at dusk"><span class="badge">Sahara</span></div>
-        <div class="body">
-          <span class="kicker"><span class="en">6 October 2026 · 2 min read</span><span class="fr">6 octobre 2026 · 2 min de lecture</span></span>
-          <h3><span class="en">A Night in the Sea of Sand: Erg Chigaga</span><span class="fr">Une nuit dans la mer de sable : l’Erg Chigaga</span></h3>
-          <p><span class="en">Beyond M’Hamid, the tracks lead to the great dunes of Erg Chigaga — wide, remote and deeply emotional. Here is how a night in the desert unfolds.</span><span class="fr">Au-delà de M’Hamid, les pistes mènent aux grandes dunes de l’Erg Chigaga — vastes, isolées et profondément émouvantes. Voici comment se déroule une nuit dans le désert.</span></p>
-          <span class="more"><span class="en">Read the article</span><span class="fr">Lire l’article</span></span>
-        </div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<section class="cta-video">
-  <img loading="lazy" src="assets/media/assets/site/img/dunes-merzouga.webp" alt="Dunes of Merzouga at sunset">
-  <div class="wrap reveal">
-    <h2><span class="en">Inspired? <em>Let’s build your journey.</em></span><span class="fr">Inspiré ? <em>Construisons votre voyage.</em></span></h2>
-    <div class="acts">
-      <a href="contact.html#form" class="btn btn-clay"><span class="en">Request a proposal</span><span class="fr">Demander une proposition</span></a>
-      <a href="https://wa.me/212642443620" target="_blank" rel="noopener" class="btn btn-line">+212 6 42 44 36 20</a>
+      <div class="col-side">
+        <!-- Articles récents -->
+        <aside class="blog-article-recent" data-blog-recent>
+          <h3 class="blog-article-recent__title"><span class="en">Recent posts</span><span class="fr">Articles récents</span></h3>
+              <a href="article-dakhla.html" class="blog-article-recent__item">
+                <span class="blog-article-recent__thumb"><img src="assets/media/storage/media/2026/11/5Z5I613Go236eZ2cuKYnJrVUyLA126wYjTsPkNn0.webp" alt="The Dakhla lagoon and its white sand" loading="lazy"></span>
+                <span class="blog-article-recent__text"><span class="en">Dakhla, Morocco’s Unexpected Escape</span><span class="fr">Dakhla, l’évasion inattendue du Maroc</span></span>
+              </a>
+              <a href="article-chigaga.html" class="blog-article-recent__item">
+                <span class="blog-article-recent__thumb"><img src="assets/media/storage/media/2026/11/QMXql0fzTlBLX8QbIhUjcuuXjPvS67tEylFd8tVl.webp" alt="Nomadic-style camp in the Sahara at dusk" loading="lazy"></span>
+                <span class="blog-article-recent__text"><span class="en">A Night in the Sea of Sand: Erg Chigaga</span><span class="fr">Une nuit dans la mer de sable : l’Erg Chigaga</span></span>
+              </a>
+        </aside>
+      </div>
     </div>
   </div>
 </section>
 
 </main>
-<script src="assets/js/site.js?v=8"></script>
-<script>
-(function(){
-  var u=location.href.split('#')[0].split('?')[0];
-  var t=document.title.split(' | ')[0];
-  document.querySelectorAll('[data-share=wa]').forEach(function(a){a.href='https://wa.me/?text='+encodeURIComponent(t+' '+u);});
-  document.querySelectorAll('[data-share=fb]').forEach(function(a){a.href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(u);});
-  document.querySelectorAll('[data-share=li]').forEach(function(a){a.href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(u);});
-})();
-</script>
+<script src="assets/js/site.js?v=9"></script>
 </body>
 </html>
