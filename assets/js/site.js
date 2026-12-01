@@ -69,11 +69,21 @@
       <a href="about.html"${cur('about')}>${T('About', 'À propos')}</a>
       <a href="contact.html"${cur('contact')}>Contact</a>
       <div class="nav-account">
-        <a href="#login" data-account="login" class="nav-account-cta">${T('Log in', 'Se connecter')}</a>
-        <a href="#register" data-account="register" class="nav-account-alt">${T('Sign up', 'S’inscrire')}</a>
+        <a href="#login" data-account="login" class="nav-account-alt">${T('Log in', 'Se connecter')}</a>
+        <a href="#register" data-account="register" class="nav-account-cta">${T('Sign up', 'S’inscrire')}</a>
+      </div>
+      <div class="nav-social">
+        <a href="${WA}" class="soc-wa" aria-label="WhatsApp" target="_blank" rel="noopener">${icon.wa}</a>
+        <a href="${FB}" class="soc-fb" aria-label="Facebook" target="_blank" rel="noopener">${icon.fb}</a>
+        <a href="${IG}" class="soc-ig" aria-label="Instagram" target="_blank" rel="noopener">${icon.ig}</a>
       </div>
     </nav>
     <div class="head-actions">
+      <div class="head-social">
+        <a href="${WA}" class="soc-wa" aria-label="WhatsApp" target="_blank" rel="noopener">${icon.wa}</a>
+        <a href="${FB}" class="soc-fb" aria-label="Facebook" target="_blank" rel="noopener">${icon.fb}</a>
+        <a href="${IG}" class="soc-ig" aria-label="Instagram" target="_blank" rel="noopener">${icon.ig}</a>
+      </div>
       <div class="lang" role="group" aria-label="Language">
         <button type="button" data-lang="en">EN</button><button type="button" data-lang="fr">FR</button>
       </div>
