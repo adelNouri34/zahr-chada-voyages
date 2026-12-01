@@ -160,15 +160,21 @@
 .inquiry-form .btn{width:100%;justify-content:center}
 .inquiry-form .legal{font-size:.74rem;line-height:1.45;color:var(--muted);margin:2px 0 0}
 .inquiry-ok{display:none;background:#EAF7F8;color:var(--clay);border-radius:14px;padding:14px;font-weight:600;font-size:.92rem}
-.contact-widget{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:12px}
-.contact-item{display:flex;align-items:center;gap:10px;padding:10px;border-radius:16px;text-decoration:none;color:var(--cedar);transition:background .2s;min-width:0}
+.contact-widget{display:grid;grid-template-columns:1fr;gap:6px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:8px}
+.contact-item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;text-decoration:none;color:var(--cedar);transition:background .2s}
 .contact-item:hover{background:var(--paper)}
-.contact-icon-box{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center}
+.contact-item+.contact-item{border-top:1px solid var(--line);border-radius:0 0 16px 16px}
+.contact-item:first-child{border-radius:16px 16px 0 0}
+.contact-icon-box{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center}
 .contact-icon-box.icon-phone{background:#EAF7F8;color:var(--clay)}
 .contact-icon-box.icon-whatsapp{background:#DDF6E7;color:#1E9E55}
-.contact-info{min-width:0;display:flex;flex-direction:column}
-.contact-info .label{font-size:.74rem;color:var(--muted)}
-.contact-info .value{font-size:.84rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.contact-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;text-align:left}
+/* .label et .value existent aussi dans le site (cartes « valeurs ») : neutralisés ici */
+.contact-widget .contact-info .label,.contact-widget .contact-info .value{background:none;border:0;border-radius:0;padding:0;margin:0;transform:none;box-shadow:none}
+.contact-widget .contact-info .label{font-size:.78rem;font-weight:600;color:var(--muted)}
+.contact-widget .contact-info .value{font-size:1rem;font-weight:700;color:var(--cedar);white-space:nowrap;letter-spacing:.01em}
+.contact-item .go{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--cedar);transition:.2s}
+.contact-item:hover .go{background:var(--cedar);border-color:var(--cedar);color:#fff}
 
 /* ---------- Produits similaires (shared/_similar-products) ---------- */
 .similar-products{margin:30px 12px 0;padding:70px 0;background:#fff;border-radius:32px}
@@ -227,5 +233,4 @@ html.fresh .sp-card{background:#fff;border:1px solid var(--line)}
   .tim-map{height:300px}
   .similar-products{margin:24px 8px 0;padding:46px 0;border-radius:24px}
   .sp-grid{grid-template-columns:1fr}
-  .contact-widget{grid-template-columns:1fr}
 }
