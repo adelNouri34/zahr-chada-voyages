@@ -1,3 +1,6 @@
 .claude/settings.local.json
 Thumbs.db
 .DS_Store
+
+# Local working files (entry sheets, scripts, timeline sources): never published
+integration/
