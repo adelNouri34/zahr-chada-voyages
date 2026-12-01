@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-fr="Pour les agences de voyages | Votre partenaire local au Maroc – Zahr Chada Voyages">For travel agencies | Your local partner in Morocco – Zahr Chada Voyages</title>
 <meta name="description" content="For travel agencies looking for a reliable local partner in Morocco: Zahr Chada Voyages handles arrivals, accommodation, food &amp; experiences and circuits for your groups, from Marrakech.">
-<script>try{var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('zc-lang')||((navigator.language||'').toLowerCase().indexOf('fr')===0?'fr':'en');if(l==='fr')document.documentElement.classList.add('fr')}catch(e){}</script>
+<script>try{var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('zc-lang')||((navigator.language||'').toLowerCase().indexOf('fr')===0?'fr':'en');if(l==='fr')document.documentElement.classList.add('fr');if(localStorage.getItem('zc-theme')==='fresh')document.documentElement.classList.add('fresh')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=6">
-<link rel="stylesheet" href="assets/css/pages.css?v=6">
-<link rel="stylesheet" href="assets/css/theme.css?v=6">
-<link rel="stylesheet" href="assets/css/brand.css?v=6">
+<link rel="stylesheet" href="assets/css/style.css?v=7">
+<link rel="stylesheet" href="assets/css/pages.css?v=7">
+<link rel="stylesheet" href="assets/css/theme.css?v=7">
+<link rel="stylesheet" href="assets/css/brand.css?v=7">
 <style>
   .statement{font-family:var(--serif);font-size:clamp(1.5rem,2.6vw,2.2rem);line-height:1.35;color:var(--cedar);max-width:30ch;margin:0 0 28px}
   .statement em{color:var(--clay)}
@@ -26,14 +26,14 @@
   .sets-apart p b{color:var(--cedar)}
   .tour-row .img .badge{position:absolute;top:18px;left:18px;z-index:2;background:var(--saffron);color:var(--cedar);font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:5px 10px}
   .tour-row .sub{font-weight:600;color:var(--cedar)!important;margin-top:-4px}
-  .ag-intro{background:#fff;margin:12px;border-radius:32px}
+  .ag-intro{background:var(--paper);margin:12px;border-radius:32px}
   .ag-intro .statement-wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:start}
   .ag-intro .statement-wrap>.reveal:first-child{position:sticky;top:120px}
   .ag-intro .statement{font-weight:400;color:#55666D;font-size:clamp(1.35rem,2.2vw,1.95rem);line-height:1.45;letter-spacing:-.015em;max-width:none}
   .ag-intro .statement em{font-style:normal;font-weight:500;color:var(--cedar);background:linear-gradient(transparent 64%,rgba(43,179,191,.26) 64%,rgba(43,179,191,.26) 90%,transparent 90%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
   .ag-intro .statement-wrap .lead{margin:0;padding-left:18px;border-left:3px solid var(--turq);color:var(--ink);font-size:1rem}
   .ag-intro .cards.four{grid-template-columns:1fr 1fr;gap:16px;counter-reset:pl}
-  .ag-intro .card.plain{background:var(--paper);border:0;counter-increment:pl;position:relative;transition:.3s}
+  .ag-intro .card.plain{background:#fff;border:1px solid var(--line);counter-increment:pl;position:relative;transition:.3s}
   .ag-intro .card.plain:nth-child(even){margin-top:40px}
   .ag-intro .card.plain:hover{background:var(--cedar)}
   .ag-intro .card.plain:hover h3{color:#fff}
@@ -43,7 +43,11 @@
   .ag-intro .card .ico{background:linear-gradient(135deg,var(--clay),var(--turq));color:#fff}
   .ag-intro .card.plain h3,.ag-intro .card.plain p{transition:color .3s}
   /* What we handle: numbered service index */
-  .handle{background:linear-gradient(160deg,#EAF7F8,#fff 55%);margin:12px;border-radius:32px;border:1px solid var(--line)}
+  .handle{background:var(--paper);margin:12px;border-radius:32px}
+  /* colour mode 2: these two sections keep their white / turquoise backgrounds */
+  html.fresh .ag-intro{background:#fff;border:1px solid var(--line)}
+  html.fresh .ag-intro .card.plain{background:#F3FAFB;border-color:transparent}
+  html.fresh .handle{background:linear-gradient(160deg,#EAF7F8,#fff 55%);border:1px solid var(--line)}
   .handle .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:20px 70px;align-items:start}
   .handle-side{grid-column:1;grid-row:1;position:sticky;top:110px;display:flex;flex-direction:column;gap:28px}
   .handle .section-head{display:block;margin:0}
@@ -235,7 +239,7 @@
 </section>
 
 </main>
-<script src="assets/js/site.js?v=6"></script>
+<script src="assets/js/site.js?v=7"></script>
 <script>(function(){var f=document.getElementById('form');if(f&&!new URLSearchParams(location.search).get('service')){var c=f.querySelector('input[value="Agency"]');if(c)c.checked=true;}})();</script>
 </body>
 </html>

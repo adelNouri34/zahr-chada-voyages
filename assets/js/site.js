@@ -17,6 +17,11 @@
   root.classList.toggle('fr', lang === 'fr');
   root.lang = lang;
 
+  /* ---------- Colour mode: "classic" (cream, default) or "fresh" (white + turquoise) ---------- */
+  let mode = 'classic';
+  try { if (localStorage.getItem('zc-theme') === 'fresh') mode = 'fresh'; } catch (e) {}
+  root.classList.toggle('fresh', mode === 'fresh');
+
   const T = (en, fr) => `<span class="en">${en}</span><span class="fr">${fr}</span>`;
 
   /* ---------- Shared data ---------- */
@@ -64,6 +69,7 @@
       <a href="contact.html"${cur('contact')}>Contact</a>
     </nav>
     <div class="head-actions">
+      <button type="button" class="mode" aria-label="Colour mode" title="Colour mode"><i class="sw sw-a"></i><i class="sw sw-b"></i></button>
       <div class="lang" role="group" aria-label="Language">
         <button type="button" data-lang="en">EN</button><button type="button" data-lang="fr">FR</button>
       </div>
@@ -228,6 +234,17 @@
   }
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
   setLang(lang);
+
+  /* ---------- Colour mode switch ---------- */
+  const modeBtn = document.querySelector('.mode');
+  function setMode(m) {
+    mode = m;
+    root.classList.toggle('fresh', m === 'fresh');
+    modeBtn.setAttribute('aria-pressed', m === 'fresh');
+    try { localStorage.setItem('zc-theme', m); } catch (e) {}
+  }
+  modeBtn.addEventListener('click', () => setMode(mode === 'fresh' ? 'classic' : 'fresh'));
+  setMode(mode);
 
   /* ---------- Mobile nav ---------- */
   const burger = document.querySelector('.burger');

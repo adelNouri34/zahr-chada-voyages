@@ -64,3 +64,8 @@ Facts that belong to the client are kept as they are: services, contact details,
 - **Instagram:** the reel is a tall 9:16 card in the middle, so the whole video shows; two posts sit on each side. On phones the reel comes first, at full width.
 - **Restyled sections:** Stories from the road (editorial layout), The Morocco your clients will remember (Experiences cards with text over the photo), Everything you need (dark version), Four promises (about.html, dark, numbered), We are your local hands… (agencies.html, two columns with staggered cards). The home "For travel agencies" box also got a photo + quote layout.
 - **"Why Zahr Chada" statement:** only the text style changed (centered, highlighted key phrases).
+
+## Colour modes
+- A two-swatch button in the header switches between **mode 1 (classic, cream)**, the default, and **mode 2 (fresh, white + light turquoise)**. The choice is saved in the browser (`zc-theme`) and applies on every page.
+- Mode 2 is `html.fresh` in brand.css. It swaps `--paper` to white and `--sand` to #EAF7F8, and frames the light sections with the turquoise gradient.
+- On agencies.html, "We are your local hands…" and "Everything your clients need…" use the page background in mode 1, and white / the turquoise gradient in mode 2.
