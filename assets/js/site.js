@@ -69,8 +69,8 @@
       <a href="about.html"${cur('about')}>${T('About', 'À propos')}</a>
       <a href="contact.html"${cur('contact')}>Contact</a>
       <div class="nav-account">
-        <a href="#login" data-account="login">${T('Log in', 'Se connecter')}</a>
-        <a href="#register" data-account="register" class="nav-account-cta">${T('Sign up', 'S’inscrire')}</a>
+        <a href="#login" data-account="login" class="nav-account-cta">${T('Log in', 'Se connecter')}</a>
+        <a href="#register" data-account="register" class="nav-account-alt">${T('Sign up', 'S’inscrire')}</a>
       </div>
     </nav>
     <div class="head-actions">
@@ -79,8 +79,6 @@
       </div>
       <a href="#login" class="head-login" data-account="login" aria-label="Log in / Se connecter">${icon.user}<span class="lbl">${T('Log in', 'Se connecter')}</span></a>
       <a href="#register" class="head-signup" data-account="register">${T('Sign up', 'S’inscrire')}</a>
-      <a href="${WA}" class="head-wa" aria-label="WhatsApp">${icon.wa}</a>
-      <a href="contact.html#form" class="btn btn-clay">${T('Request a proposal', 'Demander une proposition')}</a>
       <button class="burger" aria-label="Menu" aria-controls="nav" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </div></header>`;

@@ -130,33 +130,30 @@ html.fresh .exp-tabs,html.fresh #experiences .exp-tabs{background:#EAF7F8}
 @media (max-width:640px){html.fresh .bg-sand,html.fresh .journal{margin-left:8px;margin-right:8px;border-radius:24px}}
 
 /* ---------- Header: Log in / Sign up (like the booking system header) ---------- */
-.head-login{display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);color:var(--cedar);font-weight:600;font-size:.88rem;text-decoration:none;white-space:nowrap;transition:.2s}
-.head-login:hover{border-color:var(--cedar)}
-.head-signup{display:inline-flex;align-items:center;height:42px;padding:0 16px;border-radius:999px;background:#EAF7F8;color:var(--clay);font-weight:700;font-size:.88rem;text-decoration:none;white-space:nowrap;transition:.2s}
-.head-signup:hover{background:var(--turq);color:var(--cedar)}
+/* Se connecter : couleur de l'ancien bouton « Request a proposal » ; S'inscrire : couleur de l'ancienne icône WhatsApp */
+.head-login{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;background:var(--cedar);color:#fff;font-weight:600;font-size:.9rem;text-decoration:none;white-space:nowrap;transition:background .2s,transform .2s}
+.head-login:hover{background:var(--clay);transform:translateY(-1px)}
+.head-signup{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;background:#EEF0F0;color:var(--cedar);font-weight:600;font-size:.9rem;text-decoration:none;white-space:nowrap;transition:background .2s,transform .2s}
+.head-signup:hover{background:#E1E6E7;transform:translateY(-1px)}
 .nav-account{display:none}
 header.site .wrap{max-width:1400px}
 nav.main a{white-space:nowrap}
-@media (max-width:1440px) and (min-width:1061px){
-  .head-wa{display:none}
-  .head-login{width:42px;padding:0;justify-content:center}
-  .head-login .lbl{display:none}
-  .head-actions{gap:8px}
-}
 @media (max-width:1280px) and (min-width:1061px){
   nav.main{gap:16px}
   nav.main a{font-size:.88rem}
-  .head-actions .btn{padding:12px 15px;font-size:.86rem}
+  .head-actions{gap:8px}
+  .head-login,.head-signup{padding:0 15px;font-size:.86rem}
 }
-@media (max-width:1180px) and (min-width:1061px){
-  .head-actions .btn{display:none}
+@media (max-width:1140px) and (min-width:1061px){
+  .head-login svg{display:none}
 }
 @media (max-width:1060px){
   .head-login,.head-signup{display:none}
   .nav-account{display:flex;gap:10px;padding-top:14px;margin-top:4px;border-top:1px solid var(--line)}
-  .nav-account a{flex:1;display:flex;justify-content:center;align-items:center;height:44px;border-radius:999px;border:1.5px solid var(--line);font-weight:600}
+  .nav-account a{flex:1;display:flex;justify-content:center;align-items:center;height:44px;border-radius:999px;font-weight:600}
   .nav-account a::after{content:none!important}
-  .nav-account a.nav-account-cta{background:var(--cedar);color:#fff;border-color:var(--cedar)}
+  .nav-account a.nav-account-cta{background:var(--cedar);color:#fff}
+  .nav-account a.nav-account-alt{background:#EEF0F0;color:var(--cedar)}
 }
 
 /* ---------- Colour mode switch: floating, outside the navigation bar ---------- */
