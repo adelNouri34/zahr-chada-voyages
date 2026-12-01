@@ -48,7 +48,7 @@ section.contact:last-of-type{margin-bottom:12px}
 @media (max-width:640px){.ribbon{margin:24px 0 4px}.ribbon-track span{padding:10px 16px 10px 12px;font-size:.9rem}}
 
 /* ---------- Footer (round 3) ---------- */
-footer{position:relative;overflow:hidden;padding:64px 0 22px;margin-top:28px!important;
+footer{position:relative;overflow:hidden;padding:64px 0 22px;margin:28px 0 0!important;border-radius:0!important;
   background:radial-gradient(900px 420px at 88% -12%,rgba(43,179,191,.24),transparent 62%),
              radial-gradient(700px 400px at -5% 105%,rgba(10,79,92,.6),transparent 62%),var(--cedar)}
 .foot-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;padding-bottom:46px;margin-bottom:46px;border-bottom:1px solid rgba(255,255,255,.1)}
