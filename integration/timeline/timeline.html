@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Zahr Chada Voyages – Website integration: timeline and deadline</title>
+<style>
+@font-face{font-family:"Seg";src:local("Segoe UI"),url("file:///C:/Windows/Fonts/segoeui.ttf")}
+@font-face{font-family:"Seg";font-weight:600;src:local("Segoe UI Semibold"),url("file:///C:/Windows/Fonts/seguisb.ttf")}
+@font-face{font-family:"Seg";font-weight:700;src:local("Segoe UI Bold"),url("file:///C:/Windows/Fonts/segoeuib.ttf")}
+@page{size:A4;margin:16mm 15mm 18mm}
+:root{--ink:#07141C;--teal:#0A4F5C;--turq:#2BB3BF;--mint:#EAF7F8;--sand:#F3F0EA;--line:#DCE3E5;--muted:#5B6B72;--amber:#C9822B}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font-family:"Seg","Segoe UI",Arial,sans-serif;font-size:9.6pt;line-height:1.45;color:var(--ink);background:#fff}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.01em}
+h2{font-size:14pt;color:var(--teal);margin:0 0 8px;display:flex;align-items:center;gap:8px}
+h2 .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;font-size:9.5pt}
+h3{font-size:10.5pt;margin:12px 0 5px}
+p{margin:0 0 6px}
+.muted{color:var(--muted)}
+section{margin-bottom:16px}
+.page-break{break-before:page}
+.keep{break-inside:avoid}
+
+/* Cover band */
+.cover{background:var(--ink);color:#fff;border-radius:14px;padding:22px 24px 20px;position:relative;overflow:hidden}
+.cover::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(43,179,191,.45),transparent 65%)}
+.cover .top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;position:relative;z-index:1}
+.cover img{height:34px;background:#fff;border-radius:8px;padding:5px 9px}
+.cover .doc{font-size:8.5pt;text-align:right;color:rgba(255,255,255,.7);line-height:1.5}
+.cover h1{font-size:21pt;line-height:1.15;margin:18px 0 6px;position:relative;z-index:1}
+.cover h1 em{font-style:normal;color:#8FE3EA}
+.cover .sub{color:rgba(255,255,255,.78);font-size:10pt;max-width:150mm;position:relative;z-index:1}
+
+/* Key figures */
+.kpis{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:8px;margin:12px 0 14px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kpi small{display:block;font-size:7.6pt;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.kpi b{display:block;font-size:12pt;margin-top:2px;color:var(--ink)}
+.kpi span{font-size:8.2pt;color:var(--muted)}
+.kpi.main{background:var(--teal);border-color:var(--teal);color:#fff}
+.kpi.main small,.kpi.main span{color:rgba(255,255,255,.75)}
+.kpi.main b{color:#fff;font-size:14pt}
+
+/* Tables */
+table{width:100%;border-collapse:collapse;font-size:8.5pt}
+th{background:var(--mint);color:var(--teal);text-align:left;font-weight:700;font-size:8pt;letter-spacing:.03em;text-transform:uppercase;padding:6px 8px;border-bottom:1.5px solid var(--turq)}
+td{padding:4px 8px;line-height:1.36;border-bottom:1px solid var(--line);vertical-align:top}
+td.d,th.d{text-align:right;white-space:nowrap;width:16mm}
+td.w,th.w{white-space:nowrap;width:18mm}
+tr.phase td{background:var(--sand);font-weight:700;color:var(--ink);border-bottom:1px solid #E3DED4}
+tr.phase td.d{color:var(--teal)}
+tr.total td{font-weight:700;background:var(--ink);color:#fff;border:0}
+.tag{display:inline-block;font-size:7.3pt;font-weight:700;border-radius:999px;padding:1px 7px;white-space:nowrap}
+.t-ex{background:#E4F4EA;color:#1E7A45}
+.t-opt{background:#FFF2DE;color:#9A5C12}
+.t-html{background:#E8EEF9;color:#2F4F8F}
+.t-tpl{background:var(--mint);color:var(--teal)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 8px;font-size:8.2pt;color:var(--muted)}
+
+/* Two columns */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.box ul{margin:4px 0 0;padding-left:16px}
+.box li{margin:2px 0}
+
+/* Gantt */
+.gantt{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.g-row{display:grid;grid-template-columns:44mm repeat(19,1fr)}
+.g-row>div{border-right:1px solid #EEF1F2;min-height:22px;display:flex;align-items:center}
+.g-row>div:last-child{border-right:0}
+.g-head>div{background:var(--ink);color:#fff;font-size:6.6pt;font-weight:600;justify-content:center;flex-direction:column;line-height:1.15;padding:4px 0}
+.g-head>div:first-child{align-items:flex-start;padding-left:8px;font-size:8pt}
+.g-head>div.res{background:#5B6B72}
+.g-row .lbl{font-size:8.2pt;padding:0 8px;font-weight:600}
+.g-row .lbl small{font-weight:400;color:var(--muted);margin-left:4px}
+.g-row:nth-child(even) .lbl{background:#FAFBFB}
+.g-row+.g-row{border-top:1px solid #EEF1F2}
+.bar{height:13px;width:100%;margin:0 1px}
+.ba{background:var(--teal)} .bb{background:var(--turq)} .bab{background:linear-gradient(180deg,var(--teal) 50%,var(--turq) 50%)}
+.bq{background:var(--amber)} .bd{background:var(--ink)}
+.bar.l{border-radius:4px 0 0 4px}.bar.r{border-radius:0 4px 4px 0}.bar.lr{border-radius:4px}
+.bar.half-r{width:50%;margin-right:auto}.bar.half-l{width:50%;margin-left:auto}
+.res-cell{background:repeating-linear-gradient(45deg,#F4F6F7,#F4F6F7 4px,#fff 4px,#fff 8px)}
+.ms{font-size:10pt;color:var(--amber);width:100%;text-align:center;font-weight:700}
+.g-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:8pt;color:var(--muted);margin-top:6px}
+.g-legend i{display:inline-block;width:14px;height:9px;border-radius:2px;margin-right:4px;vertical-align:middle}
+
+.milestones{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.mst{border-left:3px solid var(--turq);background:#F7FBFB;padding:7px 9px;border-radius:0 8px 8px 0}
+.mst b{display:block;font-size:9pt}
+.mst span{font-size:8pt;color:var(--muted)}
+
+.note{background:#FFF8EC;border:1px solid #F1DDBA;border-radius:10px;padding:9px 12px;font-size:8.8pt}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.sign div{border-top:1px solid var(--ink);padding-top:5px;font-size:8.4pt;color:var(--muted);height:24mm}
+footer.pf{position:fixed;bottom:-11mm;left:0;right:0;font-size:7.6pt;color:var(--muted);display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:4px}
+</style>
+</head>
+<body>
+
+
+<!-- ======================= PAGE 1 ======================= -->
+<div class="cover">
+  <div class="top">
+    <img src="../../assets/media/assets/site/img/logo-teal.svg" alt="Zahr Chada Voyages">
+    <div class="doc">Project timeline<br>Version 2 · 1 December 2026</div>
+  </div>
+  <h1>Zahr Chada Voyages website<br><em>Integration timeline and deadline</em></h1>
+  <p class="sub">Turning the approved bilingual mockup (EN / FR, 16 pages) into the live website on our platform: Admin (Page Builder, Theme Builder, Tours, Blog) and the website engine. Each part below is listed with its duration.</p>
+</div>
+
+<div class="kpis">
+  <div class="kpi main"><small>Go-live deadline</small><b>Monday 28 Dec 2026</b><span>1 developer · target Wed 23 Dec</span></div>
+  <div class="kpi"><small>Duration</small><b>16 working days</b><span>+ 3 reserve days · Wed 2 → Mon 28 Dec</span></div>
+  <div class="kpi"><small>Staging preview</small><b>Fri 18 Dec</b><span>client review</span></div>
+  <div class="kpi"><small>Work planned</small><b>15.5 days</b><span>1 developer, Mon–Fri</span></div>
+</div>
+
+<section>
+  <h2><span class="n">1</span>Scope</h2>
+  <p>The website is built from the mockup the client approved: same texts, the agency’s own photos, videos and Instagram content, the Zahr Chada fonts and colours, in English and French.</p>
+  <div class="cols">
+    <div class="box">
+      <h3 style="margin-top:0">16 pages</h3>
+      <ul>
+        <li><b>11 Page Builder pages:</b> Home, Services, Journeys, Umrah &amp; Hajj, For Agencies, About, Blog, Contact, Legal notice, Photo credits.</li>
+        <li><b>3 tour pages</b> (Sahara, Marrakech + Dakhla, Grand Tour) generated from <i>Admin › Tours</i>.</li>
+        <li><b>3 blog articles</b> generated from <i>Admin › Blog</i>.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3 style="margin-top:0">Site-wide</h3>
+      <ul>
+        <li>Header: floating bar, Services menu, EN / FR, WhatsApp, <i>Request a proposal</i>, <i>Log in</i> / <i>Sign up</i>.</li>
+        <li>Footer with offers, contacts and the Zahr Chada wordmark.</li>
+        <li>Two colour modes (classic cream / fresh white-turquoise).</li>
+        <li>Desktop, tablet and mobile.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">2</span>How we keep it short</h2>
+  <div class="cols">
+    <div class="box"><b>Reuse what the platform already has.</b> 14 of the mockup’s section types already exist as plugins: hero video, section titles, icon blocks, image + text, galleries, video, tours, blog, Umrah offers, FAQ, forms, newsletter. Each gets the Zahr Chada styling, and the agency can edit it with normal form fields.</div>
+    <div class="box"><b>Plain HTML for text-only sections.</b> Sections that are only text (statement, marquee, steps, lists, legal pages) go into the existing <i>Text Editor</i> plugin as styled HTML. No new plugin is developed for them.</div>
+    <div class="box"><b>Detail pages already aligned.</b> The tour and blog pages of the mockup were redesigned on the platform’s own structure. Integration means applying the Zahr Chada style, not rebuilding the pages.</div>
+    <div class="box"><b>Content loaded by script.</b> The 16 pages are created in the Page Builder from the approved mockup (EN + FR) by a script. This avoids manual copy-paste errors. Tour and blog entry sheets are already prepared.</div>
+  </div>
+</section>
+
+<!-- ======================= PAGE 2 ======================= -->
+<section class="page-break">
+  <h2><span class="n">3</span>Detailed breakdown and durations</h2>
+  <div class="legend">
+    <span><span class="tag t-ex">Existing</span> plugin already in the platform, styling only</span>
+    <span><span class="tag t-opt">Option</span> small option added to an existing plugin</span>
+    <span><span class="tag t-html">HTML</span> styled HTML in the Text Editor</span>
+    <span><span class="tag t-tpl">Template</span> page template / theme</span>
+  </div>
+  <table>
+    <thead><tr><th style="width:9mm">#</th><th>Part</th><th class="w">Type</th><th class="d">Days</th></tr></thead>
+    <tbody>
+      <tr class="phase"><td>1</td><td>Theme and site-wide elements</td><td></td><td class="d">3</td></tr>
+      <tr><td>1.1</td><td>Theme Builder settings: colours, Outfit / Manrope fonts, page background, buttons</td><td><span class="tag t-tpl">Template</span></td><td class="d">0.5</td></tr>
+      <tr><td>1.2</td><td>Header model 3: floating bar, Services menu with descriptions, EN / FR, WhatsApp, <i>Request a proposal</i>, <i>Log in</i> / <i>Sign up</i>, mobile menu</td><td><span class="tag t-tpl">Template</span></td><td class="d">1</td></tr>
+      <tr><td>1.3</td><td>Footer model 3: promise line and buttons, 4 columns, offers card and newsletter, Zahr Chada wordmark, bottom bar</td><td><span class="tag t-tpl">Template</span></td><td class="d">1</td></tr>
+      <tr><td>1.4</td><td>Two colour modes with the floating switch, floating WhatsApp button, scroll animations</td><td><span class="tag t-tpl">Template</span></td><td class="d">0.5</td></tr>
+
+      <tr class="phase"><td>2</td><td>Existing plugins: Zahr Chada styling and small options</td><td></td><td class="d">3</td></tr>
+      <tr><td>2.1</td><td>Hero model 3 (home video hero) + “background video” option, reused for inner page heroes and the video call-to-action</td><td><span class="tag t-opt">Option</span></td><td class="d">0.5</td></tr>
+      <tr><td>2.2</td><td>Section title, Engagements (icon cards): dark and numbered variants, background photo option</td><td><span class="tag t-opt">Option</span></td><td class="d">0.5</td></tr>
+      <tr><td>2.3</td><td>Image + text block (quote on photo option), Highlight block, Category cards</td><td><span class="tag t-opt">Option</span></td><td class="d">0.5</td></tr>
+      <tr><td>2.4</td><td>Photo gallery + Video (9:16 reel, muted autoplay option): Instagram section</td><td><span class="tag t-opt">Option</span></td><td class="d">0.5</td></tr>
+      <tr><td>2.5</td><td>Activities: Marrakech / Sahara / Dakhla tabs (Experiences section)</td><td><span class="tag t-opt">Option</span></td><td class="d">0.5</td></tr>
+      <tr><td>2.6</td><td>Tours, Blog (editorial layout), Umrah offers, FAQ, Form (service pre-selection), Newsletter</td><td><span class="tag t-ex">Existing</span></td><td class="d">0.5</td></tr>
+
+      <tr class="phase"><td>3</td><td>Text-only sections as HTML</td><td></td><td class="d">2</td></tr>
+      <tr><td>3.1</td><td>Mockup styles ported to the platform (scoped to Zahr Chada), CSS classes allowed in the Text Editor</td><td><span class="tag t-html">HTML</span></td><td class="d">1</td></tr>
+      <tr><td>3.2</td><td>Statement, services marquee, process steps, “What we handle” list, promise cards, Services sticky menu, services bento (route card, boarding pass, visa checklist), contact details, Legal and Credits pages</td><td><span class="tag t-html">HTML</span></td><td class="d">1</td></tr>
+
+      <tr class="phase"><td>4</td><td>Detail and list pages</td><td></td><td class="d">2.5</td></tr>
+      <tr><td>4.1</td><td>Tour page: gallery, section tabs, day-by-day programme, itinerary map, included / not included, reviews, request form, similar tours</td><td><span class="tag t-tpl">Template</span></td><td class="d">1</td></tr>
+      <tr><td>4.2</td><td>Blog article page: banner, article, recent posts</td><td><span class="tag t-tpl">Template</span></td><td class="d">0.5</td></tr>
+      <tr><td>4.3</td><td>Journeys list, Umrah page, Blog list</td><td><span class="tag t-tpl">Template</span></td><td class="d">1</td></tr>
+
+      <tr class="phase"><td>5</td><td>Content</td><td></td><td class="d">2</td></tr>
+      <tr><td>5.1</td><td>Script creating the 16 pages in the Page Builder (EN + FR) + upload of the agency’s 95 photos and videos</td><td><span class="tag t-tpl">Template</span></td><td class="d">1</td></tr>
+      <tr><td>5.2</td><td><i>Admin › Tours</i>: 3 tours (programme, inclusions, gallery). <i>Admin › Blog</i>: 3 articles</td><td><span class="tag t-ex">Existing</span></td><td class="d">1</td></tr>
+
+      <tr class="phase"><td>6</td><td>Testing and client corrections</td><td></td><td class="d">1.5</td></tr>
+      <tr><td>6.1</td><td>Desktop / tablet / mobile, EN / FR, both colour modes, forms, links; check that other sites on the same theme are unchanged; one round of client corrections</td><td></td><td class="d">1.5</td></tr>
+
+      <tr class="phase"><td>7</td><td>Deployment</td><td></td><td class="d">1.5</td></tr>
+      <tr><td>7.1</td><td>Zahr Chada platform in Admin, website configuration, domain (DNS) and SSL certificate, database updates, form e-mails, final checks</td><td></td><td class="d">1.5</td></tr>
+
+      <tr class="total"><td></td><td>Total: 15.5 days of work, done in sequence by one developer: 16 working days, plus 3 reserve days (section 5)</td><td></td><td class="d">15.5</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ======================= PAGE 3 ======================= -->
+<section class="page-break">
+  <h2><span class="n">4</span>Every section of the mockup and how it is built</h2>
+  <table>
+    <thead><tr><th style="width:30mm">Page</th><th>Mockup section</th><th>Built with</th><th class="w">Type</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="12"><b>Home</b></td><td>Video hero “Not just Morocco…”</td><td>Hero model 3 (background video)</td><td><span class="tag t-ex">Existing</span></td></tr>
+      <tr><td>Services marquee</td><td>Text Editor</td><td><span class="tag t-html">HTML</span></td></tr>
+      <tr><td>“At Zahr Chada Voyages, we believe…” + 4 pillars</td><td>Text Editor + Engagements</td><td><span class="tag t-html">HTML</span></td></tr>
+      <tr><td>“Everything you need. Organized with care.”</td><td>Section title + services bento</td><td><span class="tag t-html">HTML</span></td></tr>
+      <tr><td>“The Morocco your clients will remember.” (experiences)</td><td>Activities + tabs</td><td><span class="tag t-opt">Option</span></td></tr>
+      <tr><td>Journeys (Morocco and abroad)</td><td>Tours</td><td><span class="tag t-ex">Existing</span></td></tr>
+      <tr><td>How we work (4 steps)</td><td>Text Editor</td><td><span class="tag t-html">HTML</span></td></tr>
+      <tr><td>For travel agencies (photo, quote, services)</td><td>Image + text block (quote option)</td><td><span class="tag t-opt">Option</span></td></tr>
+      <tr><td>“Stories from the road.”</td><td>Blog (editorial layout)</td><td><span class="tag t-ex">Existing</span></td></tr>
+      <tr><td>“Our latest departures in pictures.” (Instagram + reel)</td><td>Photo gallery + Video 9:16</td><td><span class="tag t-opt">Option</span></td></tr>
+      <tr><td>“Morocco becomes more than a destination.”</td><td>Hero background video option</td><td><span class="tag t-opt">Option</span></td></tr>
+      <tr><td>Contact + request form</td><td>Text Editor + Form</td><td><span class="tag t-ex">Existing</span></td></tr>
+      <tr><td rowspan="3"><b>Services</b></td><td>Page hero, sticky section menu</td><td>Hero option + Text Editor</td><td><span class="tag t-html">HTML</span></td></tr>
+      <tr><td>Transfers, accommodation, circuits, groups, flights, visa</td><td>Image + text block</td><td><span class="tag t-ex">Existing</span></td></tr>
+      <tr><td>13 activities</td><td>Activities + tabs</td><td><span class="tag t-opt">Option</span></td></tr>
+      <tr><td><b>Journeys</b></td><td>Tour list with filters</td><td>Tours list page</td><td><span class="tag t-tpl">Template</span></td></tr>
+      <tr><td><b>Tour pages ×3</b></td><td>Gallery, tabs, day-by-day, map, inclusions, reviews, form, similar tours</td><td>Tour page from <i>Admin › Tours</i></td><td><span class="tag t-tpl">Template</span></td></tr>
+      <tr><td><b>Umrah &amp; Hajj</b></td><td>Offers, programme, FAQ</td><td>Umrah offers + FAQ</td><td><span class="tag t-ex">Existing</span></td></tr>
+      <tr><td rowspan="4"><b>For Agencies</b></td><td>“We are your local hands, eyes and heart in Morocco” + pillars</td><td>Text Editor + Engagements</td><td><span class="tag t-html">HTML</span></td></tr>
+      <tr><td>“Everything your clients need. Organized with care.”</td><td>Text Editor (numbered list)</td><td><span class="tag t-html">HTML</span></td></tr>
+      <tr><td>“Your clients will remember how Morocco made them feel.”</td><td>Engagements (background photo)</td><td><span class="tag t-opt">Option</span></td></tr>
+      <tr><td>Group programmes, partnership form</td><td>Tours + Form</td><td><span class="tag t-ex">Existing</span></td></tr>
+      <tr><td rowspan="3"><b>About</b></td><td>“A successful trip is a feeling.”</td><td>Image + text block</td><td><span class="tag t-ex">Existing</span></td></tr>
+      <tr><td>“Four promises behind every trip.”</td><td>Engagements (dark, numbered)</td><td><span class="tag t-opt">Option</span></td></tr>
+      <tr><td>8 services</td><td>Category cards</td><td><span class="tag t-ex">Existing</span></td></tr>
+      <tr><td><b>Blog</b> + <b>articles ×3</b></td><td>Article list; banner, article, recent posts</td><td>Blog list + article page from <i>Admin › Blog</i></td><td><span class="tag t-tpl">Template</span></td></tr>
+      <tr><td><b>Contact</b></td><td>Contact details, form, FAQ, map</td><td>Text Editor + Form + FAQ</td><td><span class="tag t-ex">Existing</span></td></tr>
+      <tr><td><b>Legal, Credits</b></td><td>Text pages</td><td>Text Editor</td><td><span class="tag t-html">HTML</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ======================= PAGE 4 ======================= -->
+<section class="page-break keep">
+  <h2><span class="n">5</span>Schedule (1 developer, Monday to Friday)</h2>
+  <div class="gantt">
+    <div class="g-row g-head"><div>Part</div><div>Wed<br>2 Dec</div><div>Thu<br>3</div><div>Fri<br>4</div><div>Mon<br>7</div><div>Tue<br>8</div><div>Wed<br>9</div><div>Thu<br>10</div><div>Fri<br>11</div><div>Mon<br>14</div><div>Tue<br>15</div><div>Wed<br>16</div><div>Thu<br>17</div><div>Fri<br>18</div><div>Mon<br>21</div><div>Tue<br>22</div><div>Wed<br>23</div><div class="res">Thu<br>24</div><div class="res">Fri<br>25</div><div class="res">Mon<br>28</div></div>
+    <div class="g-row"><div class="lbl">1 · Theme and site-wide</div><div><i class="bar ba l"></i></div><div><i class="bar ba"></i></div><div><i class="bar ba r"></i></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div class="res-cell"></div><div class="res-cell"></div><div class="res-cell"></div></div>
+    <div class="g-row"><div class="lbl">2 · Existing plugins</div><div></div><div></div><div></div><div><i class="bar ba l"></i></div><div><i class="bar ba"></i></div><div><i class="bar ba r"></i></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div class="res-cell"></div><div class="res-cell"></div><div class="res-cell"></div></div>
+    <div class="g-row"><div class="lbl">3 · HTML sections</div><div></div><div></div><div></div><div></div><div></div><div></div><div><i class="bar ba l"></i></div><div><i class="bar ba r"></i></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div class="res-cell"></div><div class="res-cell"></div><div class="res-cell"></div></div>
+    <div class="g-row"><div class="lbl">4 · Detail and list pages</div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><i class="bar ba l"></i></div><div><i class="bar ba"></i></div><div><i class="bar ba r half-r"></i></div><div></div><div></div><div></div><div></div><div></div><div class="res-cell"></div><div class="res-cell"></div><div class="res-cell"></div></div>
+    <div class="g-row"><div class="lbl">5 · Content</div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><i class="bar ba l half-l"></i></div><div><i class="bar ba"></i></div><div><i class="bar ba r half-r"></i></div><div></div><div></div><div></div><div class="res-cell"></div><div class="res-cell"></div><div class="res-cell"></div></div>
+    <div class="g-row"><div class="lbl">6 · Testing and corrections</div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><i class="bar bq l half-l"></i></div><div><i class="bar bq r"></i></div><div></div><div></div><div class="res-cell"></div><div class="res-cell"></div><div class="res-cell"></div></div>
+    <div class="g-row"><div class="lbl">7 · Deployment</div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><i class="bar bd l"></i></div><div><i class="bar bd r half-r"></i></div><div class="res-cell"></div><div class="res-cell"></div><div class="res-cell"></div></div>
+    <div class="g-row"><div class="lbl">Staging preview</div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><span class="ms">◆</span></div><div></div><div></div><div></div><div class="res-cell"></div><div class="res-cell"></div><div class="res-cell"></div></div>
+    <div class="g-row"><div class="lbl">Target go-live</div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><span class="ms">◆</span></div><div class="res-cell"></div><div class="res-cell"></div><div class="res-cell"></div></div>
+    <div class="g-row"><div class="lbl">Latest go-live (reserve)</div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div class="res-cell"></div><div class="res-cell"></div><div class="res-cell"><span class="ms">◆</span></div></div>
+      </div>
+  <div class="g-legend">
+    <span><i style="background:var(--teal)"></i>Development and content</span>
+    <span><i style="background:var(--amber)"></i>Testing and client corrections</span>
+    <span><i style="background:var(--ink)"></i>Deployment</span>
+    <span><i class="res-cell" style="border:1px solid var(--line)"></i>Reserve days (used only if client feedback arrives late)</span>
+  </div>
+
+  <div class="milestones">
+    <div class="mst"><b>Wed 2 Dec</b><span>Kick-off, work starts</span></div>
+    <div class="mst"><b>Fri 18 Dec</b><span>Staging preview sent to the client</span></div>
+    <div class="mst"><b>Mon 21 Dec</b><span>Client feedback (one round)</span></div>
+    <div class="mst" style="border-left-color:var(--teal);background:var(--mint)"><b>Wed 23 Dec</b><span>Target go-live · latest Mon 28 Dec</span></div>
+  </div>
+</section>
+
+<section class="keep">
+  <h2><span class="n">6</span>Option with a second developer</h2>
+  <table>
+    <thead><tr><th>Team</th><th>Working days</th><th>Staging preview</th><th>Go-live</th></tr></thead>
+    <tbody>
+      <tr><td><b>1 developer (this plan)</b></td><td>19 (16 + 3 reserve)</td><td>Fri 18 Dec 2026</td><td><b>Mon 28 Dec 2026</b> (target Wed 23 Dec)</td></tr>
+      <tr><td>2 developers in parallel</td><td>10 (+ 2 reserve)</td><td>Thu 10 Dec 2026</td><td><b>Tue 15 Dec 2026</b></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="keep">
+  <h2><span class="n">7</span>What we need from the client</h2>
+  <div class="cols">
+    <div class="box">
+      <h3 style="margin-top:0">To keep the deadline</h3>
+      <ul>
+        <li><b>By Fri 11 Dec:</b> access to the domain (DNS) and the e-mail address that receives the website requests.</li>
+        <li><b>By Fri 11 Dec:</b> company details for the legal notice; real testimonials if wanted.</li>
+        <li><b>Mon 21 Dec:</b> feedback on the staging preview, in one list, within one working day.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3 style="margin-top:0">Not included in this timeline</h3>
+      <ul>
+        <li>New texts, translations other than English and French, new photos or videos.</li>
+        <li>Changes requested after the staging approval (handled as a separate round).</li>
+        <li>An automatic Instagram feed. The Instagram section is updated from the Admin.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note" style="margin-top:10px">Online booking, payment, customer accounts and the Admin are existing features of the platform. This timeline covers the Zahr Chada design, the pages and their content, not the development of those features.</p>
+
+  <div class="sign">
+    <div>Approved for the agency (name, date, signature)</div>
+    <div>Approved for the project team (name, date, signature)</div>
+  </div>
+</section>
+
+</body>
+</html>
