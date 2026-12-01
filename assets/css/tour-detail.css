@@ -52,7 +52,7 @@
 .zc-lightbox .lb-count{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.75);font-size:.9rem}
 
 /* ---------- Onglets de sections (components/details-v2/section-tabs, tl-detail-tabs.js) ---------- */
-.tl-dtabs{position:sticky;top:88px;z-index:30;margin:22px 0 30px;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px;padding:5px;box-shadow:0 12px 30px -24px rgba(7,20,28,.45)}
+.tl-dtabs{position:sticky;top:12px;z-index:30;margin:22px 0 30px;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px;padding:5px;box-shadow:0 12px 30px -24px rgba(7,20,28,.45)}
 .tl-dtabs[hidden]{display:none}
 .tl-dtabs__inner{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .tl-dtabs__inner::-webkit-scrollbar{display:none}
@@ -222,7 +222,7 @@ html.fresh .sp-card{background:#fff;border:1px solid var(--line)}
   .clean-gallery__grid{grid-template-columns:1fr 1fr;grid-template-rows:240px 120px;border-radius:22px}
   .clean-gallery__item--main{grid-column:1/-1;grid-row:auto}
   .clean-gallery__item:nth-child(n+4){display:none}
-  .tl-dtabs{top:76px;margin:16px -4px 24px}
+  .tl-dtabs{top:10px;margin:16px -4px 24px}
   .accordion-body{padding:0 18px 22px}
   .clean-accordion-toggle{padding:16px;gap:12px}
   .clean-accordion-toggle .day-num{width:40px;height:40px}
@@ -234,3 +234,10 @@ html.fresh .sp-card{background:#fff;border:1px solid var(--line)}
   .similar-products{margin:24px 8px 0;padding:46px 0;border-radius:24px}
   .sp-grid{grid-template-columns:1fr}
 }
+
+/* Un seul menu à la fois : la barre d'onglets fixée remplace le menu principal pendant la lecture de la fiche */
+header.site{transition:transform .35s ease,opacity .25s ease}
+body.dtabs-stuck header.site{transform:translateY(-140%);opacity:0;pointer-events:none}
+body.dtabs-stuck .tl-dtabs{box-shadow:0 16px 34px -20px rgba(7,20,28,.5)}
+.details-clean .col-main>section,.details-clean .col-main>.pdf-card{scroll-margin-top:90px}
+.col-side .sticky{top:84px}

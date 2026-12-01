@@ -20,6 +20,14 @@
       inner.appendChild(a);
     });
     nav.hidden = false;
+    // Un seul menu à la fois : quand la barre d'onglets se fixe en haut, le menu principal se retire
+    const sentinel = document.createElement('div');
+    sentinel.setAttribute('aria-hidden', 'true');
+    nav.before(sentinel);
+    const stick = () => document.body.classList.toggle('dtabs-stuck', sentinel.getBoundingClientRect().top < 14);
+    addEventListener('scroll', stick, { passive: true });
+    addEventListener('resize', stick);
+    stick();
     const links = [...inner.children];
     const onScroll = () => {
       let cur = 0;

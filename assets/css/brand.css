@@ -68,7 +68,7 @@ footer ul a:hover{color:#fff;transform:translateX(4px)}
 .foot-card p{margin-top:0}
 .foot-card ul a{color:#fff}
 .foot-news{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
-.foot-word{font-size:clamp(2.6rem,14.2vw,14rem);white-space:nowrap;line-height:.8;letter-spacing:-.06em;margin:70px 0 -.12em;color:transparent;
+.foot-word{font-size:clamp(2.4rem,13.6vw,12.8rem);white-space:nowrap;line-height:.8;letter-spacing:-.06em;margin:70px 0 -.12em;color:transparent;
   background:linear-gradient(180deg,rgba(143,227,234,.4),rgba(143,227,234,.02) 85%);-webkit-background-clip:text;background-clip:text}
 footer .bottom{position:relative;z-index:1;margin-top:0;border-top:0;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:14px 26px;align-items:center;color:rgba(255,255,255,.55)}
 footer .bottom a{color:rgba(255,255,255,.75)}
