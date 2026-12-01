@@ -41,6 +41,7 @@
   ];
 
   const icon = {
+    user: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>',
     ig: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
     fb: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.4V11H7v4h3v7h4v-7h3l1-4h-4V8.6c0-.4.3-.6.6-.6z"/></svg>',
     wa: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.1z"/></svg>',
@@ -67,12 +68,17 @@
       <a href="blog.html"${cur('blog')}>Blog</a>
       <a href="about.html"${cur('about')}>${T('About', 'À propos')}</a>
       <a href="contact.html"${cur('contact')}>Contact</a>
+      <div class="nav-account">
+        <a href="#login" data-account="login">${T('Log in', 'Se connecter')}</a>
+        <a href="#register" data-account="register" class="nav-account-cta">${T('Sign up', 'S’inscrire')}</a>
+      </div>
     </nav>
     <div class="head-actions">
-      <button type="button" class="mode" aria-label="Colour mode" title="Colour mode"><i class="sw sw-a"></i><i class="sw sw-b"></i></button>
       <div class="lang" role="group" aria-label="Language">
         <button type="button" data-lang="en">EN</button><button type="button" data-lang="fr">FR</button>
       </div>
+      <a href="#login" class="head-login" data-account="login" aria-label="Log in / Se connecter">${icon.user}<span class="lbl">${T('Log in', 'Se connecter')}</span></a>
+      <a href="#register" class="head-signup" data-account="register">${T('Sign up', 'S’inscrire')}</a>
       <a href="${WA}" class="head-wa" aria-label="WhatsApp">${icon.wa}</a>
       <a href="contact.html#form" class="btn btn-clay">${T('Request a proposal', 'Demander une proposition')}</a>
       <button class="burger" aria-label="Menu" aria-controls="nav" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -213,6 +219,47 @@
   /* ---------- Mount ---------- */
   document.body.insertAdjacentHTML('afterbegin', headerHTML);
   document.body.insertAdjacentHTML('beforeend', footerHTML);
+
+  /* Colour mode switch: floating, outside the navigation bar */
+  document.body.insertAdjacentHTML('beforeend', `
+  <div class="mode-float">
+    <button type="button" class="mode" aria-label="Colour mode" title="Colour mode"><i class="sw sw-a"></i><i class="sw sw-b"></i></button>
+    <span class="mode-tip">${T('Colour mode', 'Mode couleur')}</span>
+  </div>`);
+
+  /* Customer account window (demo): Log in / Sign up tabs, like the customer page of the booking system */
+  document.body.insertAdjacentHTML('beforeend', `
+  <div class="acc-modal" id="accModal" role="dialog" aria-modal="true" aria-labelledby="accTitle" hidden>
+    <div class="acc-box">
+      <button type="button" class="acc-close" aria-label="Close">✕</button>
+      <img src="${MEDIA}/assets/site/img/logo-teal.svg" alt="Zahr Chada" class="acc-logo">
+      <div class="acc-tabs" role="tablist">
+        <button type="button" role="tab" data-acc-tab="login">${T('Log in', 'Se connecter')}</button>
+        <button type="button" role="tab" data-acc-tab="register">${T('Sign up', 'S’inscrire')}</button>
+      </div>
+      <form class="acc-form" data-acc-panel="login" novalidate>
+        <h3 id="accTitle">${T('Welcome back', 'Bon retour parmi nous')}</h3>
+        <div class="field"><label for="acc-l-mail">Email</label><input id="acc-l-mail" type="email" required autocomplete="email"></div>
+        <div class="field"><label for="acc-l-pass">${T('Password', 'Mot de passe')}</label><input id="acc-l-pass" type="password" required autocomplete="current-password"></div>
+        <a href="#" class="acc-forgot">${T('Forgot your password?', 'Mot de passe oublié ?')}</a>
+        <button class="btn btn-clay" type="submit">${T('Log in', 'Se connecter')}</button>
+        <p class="acc-switch">${T('No account yet?', 'Pas encore de compte ?')} <a href="#register" data-acc-tab="register">${T('Sign up', 'S’inscrire')}</a></p>
+      </form>
+      <form class="acc-form" data-acc-panel="register" novalidate hidden>
+        <h3>${T('Create your account', 'Créez votre compte')}</h3>
+        <div class="acc-row">
+          <div class="field"><label for="acc-r-first">${T('First name', 'Prénom')}</label><input id="acc-r-first" required autocomplete="given-name"></div>
+          <div class="field"><label for="acc-r-last">${T('Last name', 'Nom')}</label><input id="acc-r-last" required autocomplete="family-name"></div>
+        </div>
+        <div class="field"><label for="acc-r-mail">Email</label><input id="acc-r-mail" type="email" required autocomplete="email"></div>
+        <div class="field"><label for="acc-r-phone">${T('Phone', 'Téléphone')}</label><input id="acc-r-phone" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="acc-r-pass">${T('Password', 'Mot de passe')}</label><input id="acc-r-pass" type="password" required autocomplete="new-password"></div>
+        <button class="btn btn-clay" type="submit">${T('Create my account', 'Créer mon compte')}</button>
+        <p class="acc-switch">${T('Already have an account?', 'Déjà un compte ?')} <a href="#login" data-acc-tab="login">${T('Log in', 'Se connecter')}</a></p>
+      </form>
+      <p class="acc-ok" hidden>${T('Demo only: customer accounts will be connected to the booking system.', 'Démo : les comptes clients seront reliés au système de réservation.')}</p>
+    </div>
+  </div>`);
   document.querySelectorAll('[data-include]').forEach(el => {
     const html = BLOCKS[el.dataset.include];
     if (html) el.outerHTML = html;
@@ -245,6 +292,36 @@
   }
   modeBtn.addEventListener('click', () => setMode(mode === 'fresh' ? 'classic' : 'fresh'));
   setMode(mode);
+
+  /* ---------- Customer account window ---------- */
+  const acc = document.getElementById('accModal');
+  function accTab(t) {
+    acc.querySelectorAll('.acc-tabs [data-acc-tab]').forEach(b => { b.classList.toggle('active', b.dataset.accTab === t); b.setAttribute('aria-selected', b.dataset.accTab === t); });
+    acc.querySelectorAll('[data-acc-panel]').forEach(p => { p.hidden = p.dataset.accPanel !== t; });
+    acc.querySelector('.acc-ok').hidden = true;
+  }
+  function accOpen(t) {
+    accTab(t);
+    acc.hidden = false;
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => acc.querySelector(`[data-acc-panel="${t}"] input`)?.focus(), 50);
+  }
+  function accClose() { acc.hidden = true; document.body.style.overflow = ''; }
+  document.querySelectorAll('[data-account]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    document.getElementById('nav')?.classList.remove('open');
+    accOpen(a.dataset.account);
+  }));
+  acc.querySelectorAll('[data-acc-tab]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); accTab(b.dataset.accTab); }));
+  acc.querySelector('.acc-close').addEventListener('click', accClose);
+  acc.addEventListener('click', e => { if (e.target === acc) accClose(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !acc.hidden) accClose(); });
+  acc.querySelectorAll('.acc-form').forEach(f => f.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!f.checkValidity()) { f.reportValidity(); return; }
+    f.hidden = true;
+    acc.querySelector('.acc-ok').hidden = false;
+  }));
 
   /* ---------- Mobile nav ---------- */
   const burger = document.querySelector('.burger');
