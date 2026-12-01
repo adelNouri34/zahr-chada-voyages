@@ -48,7 +48,7 @@ section.contact:last-of-type{margin-bottom:12px}
 @media (max-width:640px){.ribbon{margin:24px 0 4px}.ribbon-track span{padding:10px 16px 10px 12px;font-size:.9rem}}
 
 /* ---------- Footer (round 3) ---------- */
-footer{position:relative;overflow:hidden;padding:64px 0 22px;
+footer{position:relative;overflow:hidden;padding:64px 0 22px;margin-top:28px!important;
   background:radial-gradient(900px 420px at 88% -12%,rgba(43,179,191,.24),transparent 62%),
              radial-gradient(700px 400px at -5% 105%,rgba(10,79,92,.6),transparent 62%),var(--cedar)}
 .foot-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;padding-bottom:46px;margin-bottom:46px;border-bottom:1px solid rgba(255,255,255,.1)}
@@ -82,8 +82,11 @@ footer .bottom a{color:rgba(255,255,255,.75)}
 }
 
 /* ---------- Instagram: reel shown whole (9:16) between posts ---------- */
-.instagram .reels{grid-template-columns:1fr 1.42fr 1fr;gap:16px}
-.instagram .reels>.reel{display:block;aspect-ratio:4/5}
+/* --h = reel height: fits the screen (below the menu bar), never above the video's native 768px */
+.instagram .reels{--g:16px;--h:min(calc(100vh - 170px),720px,calc((100vw - 80px)/1.42));
+  grid-template-columns:calc((var(--h) - var(--g))/2*.8) calc(var(--h)*9/16) calc((var(--h) - var(--g))/2*.8);
+  grid-template-rows:repeat(2,calc((var(--h) - var(--g))/2));gap:var(--g);justify-content:center}
+.instagram .reels>.reel{display:block;aspect-ratio:auto}
 .instagram .reels>.reel:nth-child(1){grid-column:1;grid-row:1}
 .instagram .reels>.reel:nth-child(2){grid-column:1;grid-row:2}
 .instagram .reels>.reel:nth-child(3){grid-column:2;grid-row:1/3;aspect-ratio:auto;background:#000;box-shadow:0 30px 60px -30px rgba(7,20,28,.55)}
@@ -93,8 +96,9 @@ footer .bottom a{color:rgba(255,255,255,.75)}
 .instagram .reel:nth-child(3)::after{background:linear-gradient(0deg,rgba(0,0,0,.18),transparent 30%)}
 .instagram .reel:hover video{transform:none}
 @media (max-width:640px){
-  .instagram .reels{grid-template-columns:1fr 1fr;gap:10px}
-  .instagram .reels>.reel:nth-child(3){grid-column:1/-1;grid-row:1;aspect-ratio:9/16}
+  .instagram .reels{grid-template-columns:1fr 1fr;grid-template-rows:none;gap:10px;justify-content:stretch}
+  .instagram .reels>.reel{aspect-ratio:4/5}
+  .instagram .reels>.reel:nth-child(3){grid-column:1/-1;grid-row:1;aspect-ratio:9/16;width:min(100%,calc((100vh - 150px)*9/16));justify-self:center}
   .instagram .reels>.reel:nth-child(1){grid-column:1;grid-row:2}
   .instagram .reels>.reel:nth-child(2){grid-column:2;grid-row:2}
   .instagram .reels>.reel:nth-child(4){grid-column:1;grid-row:3}
