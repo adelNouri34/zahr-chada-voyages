@@ -450,10 +450,37 @@
   /* En-tête : transparent sur les héros plein écran, blanc et fixe au défilement */
   const header = document.getElementById('hzHeader');
   // Pages avec un héros plein écran : en-tête transparent sur l'image, blanc au défilement
-  if (document.querySelector('.hz-hero, .hz-phero')) document.body.classList.add('hz-over');
+  if (document.querySelector('.hz-hero, .hz-phero, .zs')) document.body.classList.add('hz-over');
   const onScroll = () => header.classList.toggle('scrolled', scrollY > 40);
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+
+  /* ---------- Slider de l'accueil (#zs) : défilement auto, flèches, vignettes ---------- */
+  const zs = document.getElementById('zs');
+  if (zs) {
+    const D = 6000, slides = zs.querySelectorAll('.zs-slide'), thumbs = zs.querySelectorAll('.zs-t'), num = document.getElementById('zsN');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let i = 0, timer = null, paused = false;
+    zs.style.setProperty('--zs-d', D / 1000 + 's');
+    const schedule = () => { clearTimeout(timer); if (!still && !paused && !document.hidden) timer = setTimeout(() => go(i + 1), D); };
+    function go(n) {
+      i = (n + slides.length) % slides.length;
+      slides.forEach((s, k) => { s.classList.toggle('on', k === i); s.toggleAttribute('aria-hidden', k !== i); });
+      thumbs.forEach((b, k) => { b.classList.remove('on'); void b.offsetWidth; b.classList.toggle('on', k === i); });
+      num.textContent = ('0' + (i + 1)).slice(-2);
+      schedule();
+    }
+    zs.querySelectorAll('.zs-arr').forEach(a => a.addEventListener('click', () => go(i + Number(a.dataset.d))));
+    thumbs.forEach((b, k) => b.addEventListener('click', () => go(k)));
+    // pause au survol / au clavier, et quand l'onglet est caché
+    const pause = p => { paused = p; zs.classList.toggle('is-paused', p); if (p) clearTimeout(timer); else schedule(); };
+    zs.addEventListener('mouseenter', () => pause(true));
+    zs.addEventListener('mouseleave', () => pause(false));
+    zs.addEventListener('focusin', () => pause(true));
+    zs.addEventListener('focusout', e => { if (!zs.contains(e.relatedTarget)) pause(false); });
+    document.addEventListener('visibilitychange', schedule);
+    schedule();
+  }
 
   /* ---------- Bouton WhatsApp flottant : choix entre les deux numéros ---------- */
   const waBtn = document.querySelector('.hz-wa-btn'), waMenu = document.getElementById('hzWaMenu');

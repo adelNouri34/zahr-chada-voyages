@@ -9,7 +9,8 @@ The previous site is kept as it was on the **version1** branch.
   - logo on the left, menu in the centre with a Services submenu;
   - on the right, the language selector (globe + "FR", opening a panel), Log in and Sign up;
   - modern look: a full-width bar (square edges) with a frosted-glass effect, pill-shaped menu links and a gradient Sign up button;
-- **Home hero:** modern design with a glass badge, a large title with "Voyages" in a gold gradient, a glass card "Votre voyage, de A à Z" on wide screens, destination chips and a scroll indicator;
+- **Home hero:** a full-screen slider with 4 slides (Marrakech, Désert d'Agafay, Montagnes de l'Atlas, Omra). Each has a title, short text, three key points and two buttons. It changes every 6 seconds, with arrows, a counter and thumbnails with a progress bar (thumbnails hidden below 900px); it pauses on hover or keyboard focus and stays still when reduced motion is preferred.
+- **Header on small screens:**
   - below 1200px: round icons, a burger and a full-screen menu;
   - transparent over full-screen heroes (the builder's "transparent" mode), then white and fixed when you scroll.
 - **Spacing:** cards are always separated by at least 16–24px. The numbered lists on Agencies and Omra are now separate cards.
