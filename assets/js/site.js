@@ -221,7 +221,7 @@
     <div class="hz-field hz-field-full">
       <label for="f-type">${T('Your request concerns', 'Votre demande concerne', 'Su solicitud se refiere a')}</label>
       <select id="f-type" name="type">
-        <option value="">${T('Choose…', 'Choisir…', 'Elegir…')}</option>
+        <option value="" data-en="Select your request" data-fr="Sélectionnez votre demande" data-es="Seleccione su solicitud">Sélectionnez votre demande</option>
         ${OPTS.map(o => `<option value="${o[0]}" data-en="${o[1].replace('&amp;', '&')}" data-fr="${o[2].replace('&amp;', '&')}" data-es="${o[3].replace('&amp;', '&')}">${o[2]}</option>`).join('')}
       </select>
     </div>
