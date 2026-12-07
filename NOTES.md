@@ -4,6 +4,7 @@
 The previous site is kept as it was on the **version1** branch, and a copy is published in **v1/** so both versions can be shown:
 - **versions.html** presents the two versions side by side (version 1 = v1/, version 2 = the site root).
 - On every page, a small "V1 / V2" tab on the left edge (bottom left on phones) opens the same page in the other version, in the same language (Spanish falls back to English in version 1). It comes from `assets/js/versions.js`; to remove it, delete that file and its <script> tag.
+- In v1/, the header now has the same form as version 2 (`v1/assets/css/hz-header.css`, a copy of the header rules of hz-chrome.css, plus the header template in `v1/assets/js/site.js`), with version 1 menu items and EN/FR only. The v1 home page uses the version 2 photos (same subjects, section by section) and its videos: the Pexels desert video in the hero and the Pexels video in the final banner.
 - v1/ reuses the shared `assets/media/` folder (same files) and its pages are marked noindex.
 
 - **Design:** new, built around the logo's teal (#0A4F5C) with a soft gold accent. Heroes are full-screen photos or videos.
