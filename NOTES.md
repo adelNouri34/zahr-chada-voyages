@@ -1,7 +1,10 @@
 # Zahr Chada Voyages: maquette v3 « Horizon » (full site, FR / EN / ES)
 
 ## Version 3 « Horizon » (current, branch main)
-The previous site is kept as it was on the **version1** branch.
+The previous site is kept as it was on the **version1** branch, and a copy is published in **v1/** so both versions can be shown:
+- **versions.html** presents the two versions side by side (version 1 = v1/, version 2 = the site root).
+- On every page, a small "V1 / V2" tab on the left edge (bottom left on phones) opens the same page in the other version, in the same language (Spanish falls back to English in version 1). It comes from `assets/js/versions.js`; to remove it, delete that file and its <script> tag.
+- v1/ reuses the shared `assets/media/` folder (same files) and its pages are marked noindex.
 
 - **Design:** new, built around the logo's teal (#0A4F5C) with a soft gold accent. Heroes are full-screen photos or videos.
 - **Font:** Open Sans for both titles and text, the same font as the Lfen Theme Builder.

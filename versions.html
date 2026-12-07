@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Zahr Chada Voyages – Choisir une version de la maquette</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;font-family:"Open Sans",system-ui,sans-serif;color:#0f172a;background:linear-gradient(180deg,#F4F8F8 0%,#fff 60%);display:flex;flex-direction:column}
+  .wrap{width:min(1120px,100% - 40px);margin:0 auto}
+  header{padding:36px 0 10px;text-align:center}
+  header img{height:54px}
+  h1{margin:28px 0 10px;font-size:clamp(1.7rem,3.4vw,2.6rem);font-weight:800;letter-spacing:-.02em;color:#06343D}
+  .lead{margin:0 auto;max-width:620px;font-size:1.05rem;line-height:1.6;color:#475569}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin:44px 0 56px}
+  .card{display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:#fff;border:1px solid rgba(10,79,92,.1);box-shadow:0 30px 60px -36px rgba(6,52,61,.45);text-decoration:none;color:inherit;transition:transform .25s,box-shadow .25s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 40px 70px -36px rgba(6,52,61,.55)}
+  .shot{position:relative;aspect-ratio:16/10;background:#06343D center/cover no-repeat}
+  .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,52,61,.55),transparent 55%)}
+  .tag{position:absolute;z-index:1;left:18px;bottom:16px;padding:7px 14px;border-radius:999px;background:#fff;color:#06343D;font-weight:700;font-size:.85rem}
+  .tag.new{background:#B8975A;color:#fff}
+  .body{padding:24px 26px 28px;display:flex;flex-direction:column;flex:1}
+  h2{margin:0 0 8px;font-size:1.35rem;font-weight:800;color:#06343D}
+  .body p{margin:0 0 16px;color:#475569;line-height:1.6}
+  ul{margin:0 0 22px;padding:0;list-style:none;display:grid;gap:8px;color:#334155;font-size:.95rem}
+  li{display:flex;gap:10px;align-items:flex-start}
+  li::before{content:"";flex:none;width:7px;height:7px;margin-top:8px;border-radius:50%;background:#B8975A}
+  .go{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;border-radius:999px;background:linear-gradient(135deg,#1F6F7C,#06343D);color:#fff;font-weight:700}
+  .note{margin:0 0 40px;text-align:center;color:#64748b;font-size:.92rem;line-height:1.6}
+  @media (max-width:800px){.grid{grid-template-columns:1fr;gap:22px;margin:32px 0 40px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <img src="assets/media/assets/site/img/logo-teal.svg" alt="Zahr Chada Voyages">
+    <h1>Deux versions de la maquette</h1>
+    <p class="lead">Ouvrez chaque version pour la parcourir. Sur toutes les pages, l’onglet « V1 / V2 » au bord gauche de l’écran ouvre la même page dans l’autre version.</p>
+  </header>
+
+  <div class="grid">
+    <a class="card" href="v1/index.html?lang=fr">
+      <div class="shot" style="background-image:url('assets/media/assets/site/video/hero-poster.webp')"><span class="tag">Version 1</span></div>
+      <div class="body">
+        <h2>Version 1</h2>
+        <p>La première maquette, en anglais et en français.</p>
+        <ul>
+          <li>Polices Outfit et Manrope, fond crème et accents turquoise</li>
+          <li>Menu flottant en pastille, héros vidéo encadré</li>
+          <li>Deux modes de couleur (classique et frais)</li>
+        </ul>
+        <span class="go">Voir la version 1 <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
+    <a class="card" href="index.html?lang=fr">
+      <div class="shot" style="background-image:url('https://images.unsplash.com/photo-1597212618440-806262de4f6b?auto=format&fit=crop&w=1200&q=70')"><span class="tag new">Version 2 · nouvelle</span></div>
+      <div class="body">
+        <h2>Version 2</h2>
+        <p>La nouvelle maquette, en français, anglais et espagnol.</p>
+        <ul>
+          <li>Police Open Sans, bleu canard du logo et touches dorées</li>
+          <li>En-tête pleine largeur inspiré du Lfen Theme Builder</li>
+          <li>Slider plein écran sur l’accueil (Marrakech, Agafay, Atlas, Omra)</li>
+        </ul>
+        <span class="go">Voir la version 2 <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
+  </div>
+  <p class="note">Maquettes de présentation : les photos, textes et formulaires sont des exemples à valider.</p>
+</main>
+</body>
+</html>
