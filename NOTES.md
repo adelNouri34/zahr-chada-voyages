@@ -8,7 +8,8 @@ The previous site is kept as it was on the **version1** branch.
 - **Header:** copied from header model 1 of the Lfen Theme Builder (`lfen/resources/views/themes/builder/partials/headers/header-model-1.blade.php`):
   - logo on the left, menu in the centre with a Services submenu;
   - on the right, the language selector (globe + "FR", opening a panel), Log in and Sign up;
-  - modern look: a floating rounded bar with a frosted-glass effect, pill-shaped menu links and a gradient Sign up button;
+  - modern look: a full-width bar (square edges) with a frosted-glass effect, pill-shaped menu links and a gradient Sign up button;
+- **Home hero:** modern design with a glass badge, a large title with "Voyages" in a gold gradient, a glass card "Votre voyage, de A à Z" on wide screens, destination chips and a scroll indicator;
   - below 1200px: round icons, a burger and a full-screen menu;
   - transparent over full-screen heroes (the builder's "transparent" mode), then white and fixed when you scroll.
 - **Spacing:** cards are always separated by at least 16–24px. The numbered lists on Agencies and Omra are now separate cards.
