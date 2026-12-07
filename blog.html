@@ -1,89 +1,106 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-fr="Blog | Carnets de voyage au Maroc – Zahr Chada Voyages">Blog | Travel notes from Morocco – Zahr Chada Voyages</title>
-<meta name="description" content="Travel notes from the Zahr Chada Voyages team in Marrakech: the Sahara, Dakhla, riads, food and the small details that make a trip in Morocco unforgettable.">
-<script>try{var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('zc-lang')||((navigator.language||'').toLowerCase().indexOf('fr')===0?'fr':'en');if(l==='fr')document.documentElement.classList.add('fr');if(localStorage.getItem('zc-theme')==='fresh')document.documentElement.classList.add('fresh')}catch(e){}</script>
+<title data-en="Morocco travel blog – Stories from the road | Zahr Chada Voyages, Marrakech travel agency" data-es="Blog de viajes a Marruecos – Relatos de ruta | Zahr Chada Voyages, agencia de viajes en Marrakech">Blog voyage Maroc – Récits de la route | Zahr Chada Voyages, agence de voyages Marrakech</title>
+<meta name="description" content="Blog voyage Maroc de Zahr Chada Voyages, agence de voyages à Marrakech : Sahara, Dakhla, riads et petits détails qui rendent un séjour inoubliable." data-en="Morocco travel blog by Zahr Chada Voyages, a travel agency in Marrakech: the Sahara, Dakhla, riads and the small details that make a trip unforgettable." data-es="Blog de viajes a Marruecos de Zahr Chada Voyages, agencia de viajes en Marrakech: Sáhara, Dajla, riads y los detalles que hacen un viaje inolvidable.">
+<script>try{var q=new URLSearchParams(location.search).get('lang'),s=localStorage.getItem('zc-lang'),L=['fr','en','es'],l=L.indexOf(q)>-1?q:(L.indexOf(s)>-1?s:'fr'),c=document.documentElement.classList;if(l==='fr')c.add('fr');if(l==='es')c.add('es');document.documentElement.lang=l;if(localStorage.getItem('zc-theme')==='fresh')c.add('fresh')}catch(e){document.documentElement.classList.add('fr')}</script>
+<link rel="alternate" hreflang="fr" href="https://zahrchada.com/blog.html?lang=fr"><link rel="alternate" hreflang="en" href="https://zahrchada.com/blog.html?lang=en"><link rel="alternate" hreflang="es" href="https://zahrchada.com/blog.html?lang=es"><link rel="alternate" hreflang="x-default" href="https://zahrchada.com/blog.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Zahr Chada Voyages"><meta property="og:title" content="Blog voyage Maroc – Récits de la route | Zahr Chada Voyages"><meta property="og:description" content="Carnets de voyage de notre agence de voyages à Marrakech : Sahara, Dakhla, riads et conseils du terrain."><meta property="og:image" content="https://images.unsplash.com/photo-1771148886150-fe1784951a68?auto=format&fit=crop&w=1600&q=80"><meta property="og:locale" content="fr_FR"><meta property="og:locale:alternate" content="en_GB"><meta property="og:locale:alternate" content="es_ES">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=17">
-<link rel="stylesheet" href="assets/css/pages.css?v=17">
-<link rel="stylesheet" href="assets/css/theme.css?v=17">
-<link rel="stylesheet" href="assets/css/brand.css?v=17">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/hz-chrome.css?v=30">
+<link rel="stylesheet" href="assets/css/hz.css?v=30">
 <style>
-.blog-filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:40px}
-.cta-video>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+body[data-page="blog"] .hz-grid-3{gap:44px 32px}
+body[data-page="blog"] .hz-post .hz-link{margin-top:16px;font-size:.92rem}
+body[data-page="blog"] .hz-band .hz-acts{margin-top:0;flex-direction:column;align-items:stretch}
+@media (max-width:760px){body[data-page="blog"] .hz-band .hz-btn{white-space:normal;height:auto;min-height:48px;padding-top:12px;padding-bottom:12px}}
 </style>
 </head>
-<body data-page="blog">
-<main id="top">
+<body class="hz" data-page="blog">
+<main>
 
-<!-- ============ HERO ============ -->
-<section class="phero short">
-  <img src="assets/media/assets/site/img/epices.webp" alt="Spices in a Marrakech souk">
-  <div class="wrap">
-    <div class="crumbs"><a href="index.html"><span class="en">Home</span><span class="fr">Accueil</span></a> / <span>Blog</span></div>
-    <span class="eyebrow"><span class="en">Travel notes</span><span class="fr">Carnets de voyage</span></span>
-    <h1><span class="en">Stories from <em>the road.</em></span><span class="fr">Récits <em>de la route.</em></span></h1>
-    <p class="lead"><span class="en">The Sahara, Dakhla, riads and tea rituals: what we see on the ground, shared by our team in Marrakech.</span><span class="fr">Le Sahara, Dakhla, les riads et les rituels du thé : ce que nous voyons sur le terrain, partagé par notre équipe à Marrakech.</span></p>
+<!-- ============ HÉROS ============ -->
+<section class="hz-phero">
+  <img src="https://images.unsplash.com/photo-1771148886150-fe1784951a68?auto=format&fit=crop&w=1600&q=80" alt="Lanternes en métal ciselé illuminant un souk de Marrakech la nuit">
+  <div class="hz-wrap">
+    <ol class="hz-crumbs">
+      <li><a href="index.html"><span class="en">Home</span><span class="fr">Accueil</span><span class="es">Inicio</span></a></li>
+      <li aria-current="page">Blog</li>
+    </ol>
+    <p class="hz-kicker"><span class="en">Morocco travel blog · Travel notes</span><span class="fr">Blog voyage Maroc · Carnets de voyage</span><span class="es">Blog de viajes a Marruecos · Cuadernos de viaje</span></p>
+    <h1><span class="en">Stories from <em>the road.</em></span><span class="fr">Récits <em>de la route.</em></span><span class="es">Relatos <em>de ruta.</em></span></h1>
+    <p class="hz-lead"><span class="en">The Sahara, Dakhla, riads and tea rituals: what we see on the ground, shared by our team in Marrakech.</span><span class="fr">Le Sahara, Dakhla, les riads et les rituels du thé : ce que nous voyons sur le terrain, partagé par notre équipe à Marrakech.</span><span class="es">El Sáhara, Dajla, los riads y los rituales del té: lo que vemos sobre el terreno, compartido por nuestro equipo en Marrakech.</span></p>
+    <div class="hz-acts">
+      <a href="#articles" class="hz-btn hz-btn-glass hz-btn-lg"><span class="en">Our latest articles</span><span class="fr">Nos derniers articles</span><span class="es">Nuestros últimos artículos</span></a>
+    </div>
   </div>
 </section>
 
 <!-- ============ ARTICLES ============ -->
-<section id="articles">
-  <div class="wrap">
-    <div class="blog-filters reveal">
-      <button class="chip active" data-filter="cat:all"><span class="en">All</span><span class="fr">Tous</span></button>
-      <button class="chip" data-filter="cat:marrakech">Marrakech</button>
-      <button class="chip" data-filter="cat:dakhla">Dakhla</button>
-      <button class="chip" data-filter="cat:sahara">Sahara</button>
+<section class="hz-section" id="articles">
+  <div class="hz-wrap">
+    <div class="hz-head hz-head-row reveal">
+      <div>
+        <p class="hz-kicker"><span class="en">Travel notes</span><span class="fr">Carnets de voyage</span><span class="es">Cuadernos de viaje</span></p>
+        <h2><span class="en">Our latest <em>articles</em></span><span class="fr">Nos derniers <em>articles</em></span><span class="es">Nuestros últimos <em>artículos</em></span></h2>
+        <p class="hz-lead"><span class="en">Our Morocco travel blog, written by the Zahr Chada Voyages team, a travel agency in Marrakech, to help you prepare your trip.</span><span class="fr">Notre blog voyage Maroc, écrit par l’équipe de Zahr Chada Voyages, agence de voyages à Marrakech, pour vous aider à préparer votre séjour.</span><span class="es">Nuestro blog de viajes a Marruecos, escrito por el equipo de Zahr Chada Voyages, agencia de viajes en Marrakech, para ayudarle a preparar su viaje.</span></p>
+      </div>
     </div>
-    <div class="cards">
-      <a href="article-riad.html" class="card reveal" data-cat="marrakech">
-        <div class="img"><img loading="lazy" src="assets/media/storage/media/2026/11/lpqlVTSTWhDpicGxfVDBUH8YuW8aSbQb5FZJ4vGV.webp" alt="Door of a traditional riad in Marrakech"><span class="badge">Marrakech</span></div>
-        <div class="body">
-          <span class="kicker"><span class="en">2 November 2026 · 2 min read</span><span class="fr">2 novembre 2026 · 2 min de lecture</span></span>
-          <h3><span class="en">Why the First Evening in a Riad Matters</span><span class="fr">Pourquoi la première soirée dans un riad compte</span></h3>
-          <p><span class="en">A trip is not only about hotels, transfers and activities. It starts with the moment travelers arrive and feel welcomed.</span><span class="fr">Un voyage ne se résume pas aux hôtels, aux transferts et aux activités. Il commence au moment où les voyageurs arrivent et se sentent accueillis.</span></p>
-          <span class="more"><span class="en">Read the article</span><span class="fr">Lire l’article</span></span>
-        </div>
+    <div class="hz-chips reveal" role="group" aria-label="Filtres">
+      <button type="button" class="active" data-filter="cat:all"><span class="en">All</span><span class="fr">Tous</span><span class="es">Todos</span></button>
+      <button type="button" data-filter="cat:marrakech">Marrakech</button>
+      <button type="button" data-filter="cat:dakhla"><span class="en">Dakhla</span><span class="fr">Dakhla</span><span class="es">Dajla</span></button>
+      <button type="button" data-filter="cat:sahara"><span class="en">Sahara</span><span class="fr">Sahara</span><span class="es">Sáhara</span></button>
+    </div>
+    <div class="hz-grid hz-grid-3">
+      <a href="article-riad.html" class="hz-post reveal" data-cat="marrakech">
+        <div class="hz-post-img"><img loading="lazy" src="assets/media/storage/media/2026/11/lpqlVTSTWhDpicGxfVDBUH8YuW8aSbQb5FZJ4vGV.webp" alt="Porte d’un riad traditionnel à Marrakech" data-alt-en="Door of a traditional riad in Marrakech" data-alt-es="Puerta de un riad tradicional en Marrakech"></div>
+        <p class="hz-meta">Marrakech · <span class="en">2 November 2026 · 2 min read</span><span class="fr">2 novembre 2026 · 2 min de lecture</span><span class="es">2 de noviembre de 2026 · 2 min de lectura</span></p>
+        <h3><span class="en">Why the First Evening in a Riad Matters</span><span class="fr">Pourquoi la première soirée dans un riad compte</span><span class="es">Por qué importa la primera noche en un riad</span></h3>
+        <p><span class="en">A trip is not only about hotels, transfers and activities. It starts with the moment travelers arrive and feel welcomed.</span><span class="fr">Un voyage ne se résume pas aux hôtels, aux transferts et aux activités. Il commence au moment où les voyageurs arrivent et se sentent accueillis.</span><span class="es">Un viaje no se reduce a hoteles, traslados y actividades. Empieza en el momento en que los viajeros llegan y se sienten bienvenidos.</span></p>
+        <span class="hz-link"><span class="en">Read the article</span><span class="fr">Lire l’article</span><span class="es">Leer el artículo</span> →</span>
       </a>
-      <a href="article-dakhla.html" class="card reveal" data-cat="dakhla">
-        <div class="img"><img loading="lazy" src="assets/media/storage/media/2026/11/5Z5I613Go236eZ2cuKYnJrVUyLA126wYjTsPkNn0.webp" alt="The Dakhla lagoon and its white sand"><span class="badge">Dakhla</span></div>
-        <div class="body">
-          <span class="kicker"><span class="en">20 October 2026 · 2 min read</span><span class="fr">20 octobre 2026 · 2 min de lecture</span></span>
-          <h3><span class="en">Dakhla, Morocco’s Unexpected Escape</span><span class="fr">Dakhla, l’évasion inattendue du Maroc</span></h3>
-          <p><span class="en">White sand, a turquoise lagoon and a desert soul: Dakhla is not the Morocco everyone expects. That is exactly why clients remember it.</span><span class="fr">Sable blanc, lagune turquoise et âme du désert : Dakhla n’est pas le Maroc que tout le monde imagine. C’est précisément pour cela que les clients s’en souviennent.</span></p>
-          <span class="more"><span class="en">Read the article</span><span class="fr">Lire l’article</span></span>
-        </div>
+      <a href="article-dakhla.html" class="hz-post reveal" data-cat="dakhla">
+        <div class="hz-post-img"><img loading="lazy" src="assets/media/storage/media/2026/11/5Z5I613Go236eZ2cuKYnJrVUyLA126wYjTsPkNn0.webp" alt="La lagune de Dakhla et son sable blanc" data-alt-en="The Dakhla lagoon and its white sand" data-alt-es="La laguna de Dajla y su arena blanca"></div>
+        <p class="hz-meta"><span class="en">Dakhla · 20 October 2026 · 2 min read</span><span class="fr">Dakhla · 20 octobre 2026 · 2 min de lecture</span><span class="es">Dajla · 20 de octubre de 2026 · 2 min de lectura</span></p>
+        <h3><span class="en">Dakhla, Morocco’s Unexpected Escape</span><span class="fr">Dakhla, l’évasion inattendue du Maroc</span><span class="es">Dajla, la escapada inesperada de Marruecos</span></h3>
+        <p><span class="en">White sand, a turquoise lagoon and a desert soul: Dakhla is not the Morocco everyone expects. That is exactly why clients remember it.</span><span class="fr">Sable blanc, lagune turquoise et âme du désert : Dakhla n’est pas le Maroc que tout le monde imagine. C’est précisément pour cela que les clients s’en souviennent.</span><span class="es">Arena blanca, laguna turquesa y alma del desierto: Dajla no es el Marruecos que todos imaginan. Precisamente por eso los clientes la recuerdan.</span></p>
+        <span class="hz-link"><span class="en">Read the article</span><span class="fr">Lire l’article</span><span class="es">Leer el artículo</span> →</span>
       </a>
-      <a href="article-chigaga.html" class="card reveal" data-cat="sahara">
-        <div class="img"><img loading="lazy" src="assets/media/storage/media/2026/11/QMXql0fzTlBLX8QbIhUjcuuXjPvS67tEylFd8tVl.webp" alt="Nomadic-style camp in the Sahara at dusk"><span class="badge">Sahara</span></div>
-        <div class="body">
-          <span class="kicker"><span class="en">6 October 2026 · 2 min read</span><span class="fr">6 octobre 2026 · 2 min de lecture</span></span>
-          <h3><span class="en">A Night in the Sea of Sand: Erg Chigaga</span><span class="fr">Une nuit dans la mer de sable : l’Erg Chigaga</span></h3>
-          <p><span class="en">Beyond M’Hamid, the tracks lead to the great dunes of Erg Chigaga — wide, remote and deeply emotional. Here is how a night in the desert unfolds.</span><span class="fr">Au-delà de M’Hamid, les pistes mènent aux grandes dunes de l’Erg Chigaga — vastes, isolées et profondément émouvantes. Voici comment se déroule une nuit dans le désert.</span></p>
-          <span class="more"><span class="en">Read the article</span><span class="fr">Lire l’article</span></span>
-        </div>
+      <a href="article-chigaga.html" class="hz-post reveal" data-cat="sahara">
+        <div class="hz-post-img"><img loading="lazy" src="assets/media/storage/media/2026/11/QMXql0fzTlBLX8QbIhUjcuuXjPvS67tEylFd8tVl.webp" alt="Campement de style nomade dans le Sahara au crépuscule" data-alt-en="Nomadic-style camp in the Sahara at dusk" data-alt-es="Campamento de estilo nómada en el Sáhara al atardecer"></div>
+        <p class="hz-meta"><span class="en">Sahara · 6 October 2026 · 2 min read</span><span class="fr">Sahara · 6 octobre 2026 · 2 min de lecture</span><span class="es">Sáhara · 6 de octubre de 2026 · 2 min de lectura</span></p>
+        <h3><span class="en">A Night in the Sea of Sand: Erg Chigaga</span><span class="fr">Une nuit dans la mer de sable : l’Erg Chigaga</span><span class="es">Una noche en el mar de arena: Erg Chigaga</span></h3>
+        <p><span class="en">Beyond M’Hamid, the tracks lead to the great dunes of Erg Chigaga — wide, remote and deeply emotional. Here is how a night in the desert unfolds.</span><span class="fr">Au-delà de M’Hamid, les pistes mènent aux grandes dunes de l’Erg Chigaga — vastes, isolées et profondément émouvantes. Voici comment se déroule une nuit dans le désert.</span><span class="es">Más allá de M’Hamid, las pistas llevan a las grandes dunas del Erg Chigaga — amplias, remotas y profundamente emocionantes. Así transcurre una noche en el desierto.</span></p>
+        <span class="hz-link"><span class="en">Read the article</span><span class="fr">Lire l’article</span><span class="es">Leer el artículo</span> →</span>
       </a>
     </div>
   </div>
 </section>
 
-<section class="cta-video">
-  <img loading="lazy" src="assets/media/assets/site/img/dunes-merzouga.webp" alt="Dunes of Merzouga at sunset">
-  <div class="wrap reveal">
-    <h2><span class="en">Inspired? <em>Let’s build your journey.</em></span><span class="fr">Inspiré ? <em>Construisons votre voyage.</em></span></h2>
-    <div class="acts">
-      <a href="contact.html#form" class="btn btn-clay"><span class="en">Request a proposal</span><span class="fr">Demander une proposition</span></a>
-      <a href="https://wa.me/212642443620" target="_blank" rel="noopener" class="btn btn-line">+212 6 42 44 36 20</a>
+<!-- ============ APPEL À L'ACTION ============ -->
+<section class="hz-section hz-section-tight hz-section-alt">
+  <div class="hz-wrap">
+    <div class="hz-band reveal">
+      <div>
+        <p class="hz-kicker"><span class="en">Your project</span><span class="fr">Votre projet</span><span class="es">Su proyecto</span></p>
+        <h2><span class="en">Inspired? <em>Let’s build your journey.</em></span><span class="fr">Inspiré ? <em>Construisons votre voyage.</em></span><span class="es">¿Inspirado? <em>Construyamos su viaje.</em></span></h2>
+        <p><span class="en">Tell us about your project: our team in Marrakech will send you a tailored proposal.</span><span class="fr">Parlez-nous de votre projet : notre équipe à Marrakech vous envoie une proposition adaptée.</span><span class="es">Cuéntenos su proyecto: nuestro equipo en Marrakech le enviará una propuesta adaptada.</span></p>
+      </div>
+      <div class="hz-acts">
+        <a href="contact.html#form" class="hz-btn hz-btn-gold hz-btn-lg"><span class="en">Request a proposal</span><span class="fr">Demander une proposition</span><span class="es">Solicitar una propuesta</span></a>
+        <a href="https://wa.me/212664000335" target="_blank" rel="noopener" class="hz-btn hz-btn-glass hz-btn-lg">WhatsApp +212 6 64 00 03 35</a>
+      </div>
     </div>
   </div>
 </section>
+
+<div data-include="instagram"></div>
 
 </main>
-<script src="assets/js/site.js?v=17"></script>
+<script src="assets/js/site.js?v=30"></script>
 </body>
 </html>
