@@ -65,57 +65,87 @@
   const page = document.body.dataset.page || '';
   const cur = p => (p === page ? ' aria-current="page"' : '');
 
+  const globe = '<svg class="hz-ls-globe" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 12h17M12 3.5c2.2 2.4 3.5 5.3 3.5 8.5s-1.3 6.1-3.5 8.5M12 3.5C9.8 5.9 8.5 8.8 8.5 12s1.3 6.1 3.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  const LANG_NAMES = { fr: 'Français', en: 'English', es: 'Español' };
+  // Sélecteur de langue (comme « _locale-switcher » du Theme Builder) : bouton globe + code, panneau avec la liste
+  const localeHTML = variant => `
+          <div class="hz-ls hz-ls--${variant}">
+            <button type="button" class="hz-ls-trigger" aria-haspopup="dialog" aria-expanded="false" aria-label="Langue / Language / Idioma">
+              ${globe}<span class="hz-ls-current"></span>${variant === 'pill' ? '<svg class="hz-ls-chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : ''}
+            </button>
+            <div class="hz-ls-backdrop" hidden></div>
+            <div class="hz-ls-panel" role="dialog" aria-label="Langue / Language / Idioma" hidden>
+              <div class="hz-ls-head"><strong>${T('Language', 'Langue', 'Idioma')}</strong><button type="button" class="hz-ls-close" aria-label="Fermer / Close"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+              <ul class="hz-ls-list">
+                ${LANGS.map(l => `<li><button type="button" class="hz-ls-opt" data-lang="${l}" lang="${l}"><span class="hz-ls-badge">${l.toUpperCase()}</span><span class="hz-ls-name">${LANG_NAMES[l]}</span><svg class="hz-ls-check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 5 5L20 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>`).join('')}
+              </ul>
+            </div>
+          </div>`;
+
+  const NAV = [
+    ['tours.html', 'tours', T('Destinations', 'Destinations', 'Destinos')],
+    ['agencies.html', 'agencies', T('Inbound Morocco · DMC', 'Réceptif au Maroc', 'Receptivo en Marruecos')],
+    ['about.html', 'about', T('About us', 'À propos', 'Quiénes somos')],
+    ['blog.html', 'blog', 'Blog'],
+    ['contact.html', 'contact', 'Contact'],
+  ];
+  const ADVISOR = T('Talk to an advisor', 'Parler à un conseiller', 'Hablar con un asesor');
+
   const headerHTML = `
   <header class="hz-header" id="hzHeader">
-    <div class="hz-topbar">
-      <div class="hz-wrap hz-topbar-in">
-        <p class="hz-tagline">${T('Travel agency in Marrakech · Inbound agency in Morocco', 'Agence de voyages à Marrakech · Agence réceptive au Maroc', 'Agencia de viajes en Marrakech · Agencia receptiva en Marruecos')}</p>
-        <div class="hz-topbar-contacts">
-          ${WA_NUMBERS.map(n => `<a href="${n.href}" target="_blank" rel="noopener">${icon.wa}<span>${n.label}</span></a>`).join('')}
-          <a href="mailto:${EMAIL}" class="hz-top-mail">${icon.mail}<span>${EMAIL}</span></a>
+    <div class="hz-wrap hz-hd-bar">
+      <a class="hz-brand" href="index.html" aria-label="Zahr Chada Voyages – agence de voyages à Marrakech"><img class="hz-logo-w" src="${MEDIA}/assets/site/img/logo-blanc.svg" alt=""><img class="hz-logo-c" src="${MEDIA}/assets/site/img/logo-teal.svg" alt="Zahr Chada Voyages – agence de voyages à Marrakech"></a>
+
+      <nav class="hz-hd-nav" aria-label="Menu">
+        <div class="hz-hd-item">
+          <a href="services.html" class="hz-hd-link${page === 'services' ? ' is-active' : ''}"${cur('services')}>${T('Our services', 'Nos services', 'Servicios')}<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="hz-hd-sub">
+            ${SERVICES.map(sv => `<a href="${svcHref(sv)}" class="hz-hd-sublink">${T(sv[1], sv[2], sv[3])}</a>`).join('')}
+          </div>
         </div>
+        ${NAV.map(n => `<div class="hz-hd-item"><a href="${n[0]}" class="hz-hd-link${page === n[1] ? ' is-active' : ''}"${cur(n[1])}>${n[2]}</a></div>`).join('')}
+      </nav>
+
+      <div class="hz-hd-actions">
+        ${localeHTML('pill')}
+        <a href="#login" class="hz-hd-login" data-account="login">${T('Log in', 'Se connecter', 'Iniciar sesión')}</a>
+        <a href="#register" class="hz-hd-cta" data-account="register">${T('Sign up', 'S’inscrire', 'Registrarse')}</a>
+        <a href="${WA}" class="hz-hd-cta hz-hd-cta--advisor" target="_blank" rel="noopener" title="WhatsApp">${icon.wa}${ADVISOR}</a>
       </div>
+
+      <div class="hz-hd-mobile">
+        <a href="${WA}" class="hz-hd-icon hz-hd-icon--advisor" target="_blank" rel="noopener" aria-label="WhatsApp">${icon.wa}</a>
+        ${localeHTML('icon')}
+        <a href="#login" class="hz-hd-icon" data-account="login" aria-label="${'Se connecter / Log in'}">${icon.user}</a>
+      </div>
+
+      <button type="button" class="hz-burger" aria-label="Menu" aria-controls="hzDrawer" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
     </div>
-    <div class="hz-bar">
-      <div class="hz-wrap hz-bar-in">
-        <a class="hz-brand" href="index.html" aria-label="Zahr Chada Voyages – ${'agence de voyages à Marrakech'}"><img class="hz-logo-w" src="${MEDIA}/assets/site/img/logo-blanc.svg" alt=""><img class="hz-logo-c" src="${MEDIA}/assets/site/img/logo-teal.svg" alt="Zahr Chada Voyages – agence de voyages à Marrakech"></a>
-        <nav class="hz-nav" id="hzNav" aria-label="Menu">
-          <div class="hz-dd">
-            <a href="services.html"${cur('services')} class="hz-dd-toggle">${T('Our services', 'Nos services', 'Servicios')} ${icon.chev}</a>
-            <div class="hz-dd-menu">
-              ${SERVICES.map(s => `<a href="${svcHref(s)}"><b>${T(s[1], s[2], s[3])}</b><small>${T(s[4], s[5], s[6])}</small></a>`).join('')}
-              <a href="services.html" class="hz-dd-all">${T('All our services', 'Tous nos services', 'Todos nuestros servicios')} ${icon.arrow}</a>
-            </div>
+
+    <div class="hz-drawer" id="hzDrawer" hidden>
+      <div class="hz-drawer-panel">
+        <div class="hz-drawer-head">
+          <span>Menu</span>
+          <button type="button" class="hz-drawer-close" aria-label="Fermer / Close"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        </div>
+        <nav class="hz-drawer-nav" aria-label="Menu">
+          <div>
+            <a href="services.html"${cur('services')}>${T('Our services', 'Nos services', 'Servicios')}</a>
+            <div class="hz-drawer-sub">${SERVICES.map(sv => `<a href="${svcHref(sv)}">${T(sv[1], sv[2], sv[3])}</a>`).join('')}</div>
           </div>
-          <a href="tours.html"${cur('tours')}>${T('Destinations', 'Destinations', 'Destinos')}</a>
-          <a href="agencies.html"${cur('agencies')} class="hz-nav-dmc">${T('Inbound Morocco · DMC', 'Réceptif au Maroc', 'Receptivo en Marruecos')}</a>
-          <a href="about.html"${cur('about')}>${T('About us', 'À propos', 'Quiénes somos')}</a>
-          <a href="blog.html"${cur('blog')}>Blog</a>
-          <a href="contact.html"${cur('contact')}>Contact</a>
-          <div class="hz-nav-extra">
-            <div class="hz-nav-account">
-              <a href="#login" data-account="login" class="hz-btn hz-btn-soft">${T('Log in', 'Se connecter', 'Iniciar sesión')}</a>
-              <a href="#register" data-account="register" class="hz-btn hz-btn-dark">${T('Sign up', 'S’inscrire', 'Registrarse')}</a>
-            </div>
-            <div class="hz-social">
-              <a href="${WA}" class="soc-wa" aria-label="WhatsApp" target="_blank" rel="noopener">${icon.wa}</a>
-              <a href="${FB}" class="soc-fb" aria-label="Facebook" target="_blank" rel="noopener">${icon.fb}</a>
-              <a href="${IG}" class="soc-ig" aria-label="Instagram" target="_blank" rel="noopener">${icon.ig}</a>
-            </div>
-          </div>
+          ${NAV.map(n => `<div><a href="${n[0]}"${cur(n[1])}>${n[2]}</a></div>`).join('')}
         </nav>
-        <div class="hz-actions">
-          <div class="hz-social hz-social-bar">
+        <div class="hz-drawer-foot">
+          <div class="hz-drawer-account">
+            <a href="#login" data-account="login" class="hz-hd-login">${T('Log in', 'Se connecter', 'Iniciar sesión')}</a>
+            <a href="#register" data-account="register" class="hz-hd-cta">${T('Sign up', 'S’inscrire', 'Registrarse')}</a>
+          </div>
+          <a href="${WA}" class="hz-hd-cta hz-hd-cta--advisor" target="_blank" rel="noopener">${icon.wa}${ADVISOR}</a>
+          <div class="hz-social">
             <a href="${WA}" class="soc-wa" aria-label="WhatsApp" target="_blank" rel="noopener">${icon.wa}</a>
             <a href="${FB}" class="soc-fb" aria-label="Facebook" target="_blank" rel="noopener">${icon.fb}</a>
             <a href="${IG}" class="soc-ig" aria-label="Instagram" target="_blank" rel="noopener">${icon.ig}</a>
           </div>
-          <div class="hz-lang" role="group" aria-label="Langue / Language / Idioma">
-            <button type="button" data-lang="fr">FR</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button>
-          </div>
-          <a href="#login" class="hz-btn hz-btn-soft hz-login" data-account="login">${icon.user}<span>${T('Log in', 'Se connecter', 'Iniciar sesión')}</span></a>
-          <a href="#register" class="hz-btn hz-btn-dark hz-signup" data-account="register">${T('Sign up', 'S’inscrire', 'Registrarse')}</a>
-          <button class="hz-burger" aria-label="Menu" aria-controls="hzNav" aria-expanded="false"><span></span><span></span><span></span></button>
         </div>
       </div>
     </div>
@@ -332,7 +362,8 @@
   function setLang(l) {
     lang = l;
     applyLangClass(l);
-    document.querySelectorAll('[data-lang]').forEach(b => { b.classList.toggle('active', b.dataset.lang === l); b.setAttribute('aria-pressed', b.dataset.lang === l); });
+    document.querySelectorAll('[data-lang]').forEach(b => { b.classList.toggle('is-on', b.dataset.lang === l); b.setAttribute('aria-current', b.dataset.lang === l); });
+    document.querySelectorAll('.hz-ls-current').forEach(c => { c.textContent = l.toUpperCase(); });
     const t = document.querySelector('title');
     if (t) {
       // Nouvelles pages : titre en français + data-en / data-es. Fiches tour/articles : titre anglais + data-fr.
@@ -391,22 +422,36 @@
     acc.querySelector('.acc-ok').hidden = false;
   }));
 
-  /* ---------- Menu mobile ---------- */
+  /* ---------- Menu mobile : tiroir plein écran (comme le Theme Builder) ---------- */
   const burger = document.querySelector('.hz-burger');
-  const nav = document.getElementById('hzNav');
-  function closeNav() { nav.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); document.body.classList.remove('hz-nav-open'); }
-  burger.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
-    burger.setAttribute('aria-expanded', open);
-    document.body.classList.toggle('hz-nav-open', open);
-  });
-  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { if (!a.classList.contains('hz-dd-toggle') || innerWidth > 1100) closeNav(); }));
-  const ddToggle = nav.querySelector('.hz-dd-toggle');
-  ddToggle.addEventListener('click', e => {
-    if (innerWidth <= 1100) { e.preventDefault(); ddToggle.parentElement.classList.toggle('open'); }
-  });
+  const drawer = document.getElementById('hzDrawer');
+  function closeNav() { drawer.hidden = true; drawer.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); document.body.classList.remove('hz-nav-open'); }
+  function openNav() { drawer.hidden = false; requestAnimationFrame(() => drawer.classList.add('open')); burger.setAttribute('aria-expanded', 'true'); document.body.classList.add('hz-nav-open'); }
+  burger.addEventListener('click', openNav);
+  drawer.querySelector('.hz-drawer-close').addEventListener('click', closeNav);
+  drawer.querySelectorAll('a:not([data-account])').forEach(a => a.addEventListener('click', closeNav));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.hidden) closeNav(); });
+  addEventListener('resize', () => { if (innerWidth >= 1200 && !drawer.hidden) closeNav(); });
 
-  /* En-tête : bande de contact repliée au défilement */
+  /* ---------- Sélecteur de langue : panneau (ordinateur) ou feuille du bas (mobile) ---------- */
+  const lsAll = [...document.querySelectorAll('.hz-ls')];
+  function lsClose(ls) { ls.classList.remove('is-open'); ls.querySelector('.hz-ls-panel').hidden = true; ls.querySelector('.hz-ls-backdrop').hidden = true; ls.querySelector('.hz-ls-trigger').setAttribute('aria-expanded', 'false'); }
+  lsAll.forEach(ls => {
+    const trig = ls.querySelector('.hz-ls-trigger');
+    trig.addEventListener('click', e => {
+      e.stopPropagation();
+      const open = !ls.classList.contains('is-open');
+      lsAll.forEach(lsClose);
+      if (open) { ls.classList.add('is-open'); ls.querySelector('.hz-ls-panel').hidden = false; ls.querySelector('.hz-ls-backdrop').hidden = false; trig.setAttribute('aria-expanded', 'true'); }
+    });
+    ls.querySelector('.hz-ls-close').addEventListener('click', () => lsClose(ls));
+    ls.querySelector('.hz-ls-backdrop').addEventListener('click', () => lsClose(ls));
+    ls.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => lsClose(ls)));
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.hz-ls')) lsAll.forEach(lsClose); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') lsAll.forEach(lsClose); });
+
+  /* En-tête : transparent sur les héros plein écran, blanc et fixe au défilement */
   const header = document.getElementById('hzHeader');
   // Pages avec un héros plein écran : en-tête transparent sur l'image, blanc au défilement
   if (document.querySelector('.hz-hero, .hz-phero')) document.body.classList.add('hz-over');

@@ -11,8 +11,8 @@ body[data-tour],body[data-article]{
   --clay:#0A4F5C; --clay-dark:#06343D;
   --turq:#1F6F7C; --saffron:#E9DCC4; --gold:#B8975A;
   --ink:#0D2429; --muted:#5B7277; --line:#DCE6E7;
-  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
-  --sans:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Open Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --sans:"Open Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --radius:18px;
   background:#fff;color:var(--ink);font-family:var(--sans);font-weight:400;
 }
@@ -22,21 +22,21 @@ html.fresh body[data-tour],html.fresh body[data-article]{--paper:#F2EDE5;--sand:
 body[data-tour] .btn-clay,body[data-article] .btn-clay{background:var(--clay);color:#fff;box-shadow:0 14px 30px -16px rgba(10,79,92,.7)}
 body[data-tour] .btn-clay:hover,body[data-article] .btn-clay:hover{background:var(--cedar);color:#fff}
 
-/* Titres : la police serif a un œil plus petit, on compense légèrement */
-body[data-tour] .package-title{font-weight:500;font-size:clamp(2.1rem,4vw,3.3rem);letter-spacing:0}
-body[data-tour] .section-title{font-weight:500;font-size:2.05rem}
-body[data-tour] .clean-accordion-toggle .day-label{font-weight:500;font-size:1.28rem}
-body[data-tour] .incl-col-title,body[data-tour] .book-card strong.book-title,body[data-tour] .sp-card h3,body[data-tour] .product-review-form h3{font-weight:500;font-size:1.4rem}
-body[data-tour] .similar-products h2{font-weight:500}
-body[data-tour] .pkg-description>div>p:nth-child(2){font-weight:500;font-size:1.5rem}
-body[data-tour] .clean-accordion-toggle .day-num{font-style:italic;font-weight:500;font-size:1.2rem}
-body[data-article] .blog-article-hero h1{font-weight:500;letter-spacing:0;font-size:clamp(2.3rem,5vw,4rem)}
-body[data-article] .blog-article-content h2{font-weight:500;font-size:1.95rem}
-body[data-article] .blog-article-content>div>p:nth-child(2){font-weight:500;font-size:1.6rem}
-body[data-article] .blog-article-content blockquote{font-weight:500;font-size:1.5rem}
-body[data-article] .blog-article-recent__title{font-weight:500;font-size:1.5rem}
-body[data-article] .blog-article-content{font-weight:300}
+/* Titres en Open Sans (police du Theme Builder Lfen) : gras, tailles un peu réduites */
+body[data-tour] .package-title{font-weight:700;font-size:clamp(1.8rem,3.4vw,2.7rem);letter-spacing:-.01em;line-height:1.2}
+body[data-tour] .section-title{font-weight:700;font-size:1.6rem}
+body[data-tour] .clean-accordion-toggle .day-label{font-weight:600;font-size:1.08rem}
+body[data-tour] .incl-col-title,body[data-tour] .book-card strong.book-title,body[data-tour] .sp-card h3,body[data-tour] .product-review-form h3{font-weight:700;font-size:1.15rem}
+body[data-tour] .similar-products h2{font-weight:700}
+body[data-tour] .pkg-description>div>p:nth-child(2){font-weight:600;font-size:1.2rem}
+body[data-tour] .clean-accordion-toggle .day-num{font-style:normal;font-weight:700;font-size:1rem}
+body[data-article] .blog-article-hero h1{font-weight:700;letter-spacing:-.01em;line-height:1.2;font-size:clamp(1.9rem,4vw,3.1rem)}
+body[data-article] .blog-article-content h2{font-weight:700;font-size:1.55rem}
+body[data-article] .blog-article-content>div>p:nth-child(2){font-weight:600;font-size:1.25rem}
+body[data-article] .blog-article-content blockquote{font-weight:500;font-style:italic;font-size:1.2rem}
+body[data-article] .blog-article-recent__title{font-weight:700;font-size:1.2rem}
+body[data-article] .blog-article-content{font-weight:400}
 
-/* Place pour le nouvel en-tête (bande de contact + barre) */
+/* Place pour l'en-tête (modèle 1 du Theme Builder) */
 body[data-tour] .tour-detail{padding-top:calc(var(--h-head-h) + 4px)}
 body[data-article] .blog-article-page{padding-top:var(--h-head-h)}

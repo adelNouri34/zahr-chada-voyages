@@ -3,7 +3,14 @@
 ## Version 3 « Horizon » (current, branch main)
 The previous site is kept as it was on the **version1** branch.
 
-- **Design:** new, built around the logo's teal (#0A4F5C) with a soft gold accent. Fonts are Cormorant Garamond for titles and Jost for text. Heroes are full-screen photos or videos, and the header is transparent over them until you scroll.
+- **Design:** new, built around the logo's teal (#0A4F5C) with a soft gold accent. Heroes are full-screen photos or videos.
+- **Font:** Open Sans for both titles and text, the same font as the Lfen Theme Builder.
+- **Header:** copied from header model 1 of the Lfen Theme Builder (`lfen/resources/views/themes/builder/partials/headers/header-model-1.blade.php`):
+  - logo on the left, menu in the centre with a Services submenu;
+  - on the right, the language selector (globe + "FR", opening a panel), Log in, Sign up and "Parler à un conseiller" (WhatsApp). Below 1536px that last button shrinks to a round WhatsApp icon;
+  - below 1200px: round icons, a burger and a full-screen menu;
+  - transparent over full-screen heroes (the builder's "transparent" mode), then white and fixed when you scroll.
+- **Spacing:** cards are always separated by at least 16–24px. The numbered lists on Agencies and Omra are now separate cards.
 - **CSS:**
   - `assets/css/hz-chrome.css`: header, footer, WhatsApp button, colour mode and account modal, loaded on every page.
   - `assets/css/hz.css`: the redesigned pages.
