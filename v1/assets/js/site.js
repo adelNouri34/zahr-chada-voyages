@@ -403,7 +403,7 @@
 
   /* ---------- Header: transparent over full-screen photo heroes, white once scrolled ---------- */
   const hzHeader = document.getElementById('hzHeader');
-  if (document.querySelector('.vhero, .phero:not(.plain), .blog-article-hero')) document.body.classList.add('hz-over');
+  if (document.querySelector('.vhero, .phero, .blog-article-hero')) document.body.classList.add('hz-over');
   const onScroll = () => hzHeader.classList.toggle('scrolled', scrollY > 40);
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
