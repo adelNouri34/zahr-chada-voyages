@@ -458,7 +458,7 @@
   /* ---------- Slider de l'accueil (#zs) : défilement auto, flèches, vignettes ---------- */
   const zs = document.getElementById('zs');
   if (zs) {
-    const D = 6000, slides = zs.querySelectorAll('.zs-slide'), thumbs = zs.querySelectorAll('.zs-t'), num = document.getElementById('zsN');
+    const D = 6000, slides = zs.querySelectorAll('.zs-slide'), thumbs = zs.querySelectorAll('.zs-t');
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let i = 0, timer = null, paused = false;
     zs.style.setProperty('--zs-d', D / 1000 + 's');
@@ -467,10 +467,8 @@
       i = (n + slides.length) % slides.length;
       slides.forEach((s, k) => { s.classList.toggle('on', k === i); s.toggleAttribute('aria-hidden', k !== i); });
       thumbs.forEach((b, k) => { b.classList.remove('on'); void b.offsetWidth; b.classList.toggle('on', k === i); });
-      num.textContent = ('0' + (i + 1)).slice(-2);
       schedule();
     }
-    zs.querySelectorAll('.zs-arr').forEach(a => a.addEventListener('click', () => go(i + Number(a.dataset.d))));
     thumbs.forEach((b, k) => b.addEventListener('click', () => go(k)));
     // pause au survol / au clavier, et quand l'onglet est caché
     const pause = p => { paused = p; zs.classList.toggle('is-paused', p); if (p) clearTimeout(timer); else schedule(); };
