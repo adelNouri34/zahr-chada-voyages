@@ -12,7 +12,7 @@
   --h-sans:"Open Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --h-r:14px; --h-r-lg:22px;
   --h-shadow:0 24px 50px -30px rgba(6,52,61,.35);
-  --h-head-h:73px;
+  --h-head-h:92px;
 }
 html.fresh{ --h-bg:#FBF9F5; --h-alt:#F2EDE5; --h-teal-xl:#F2EDE5; --h-line:#E4DDD1 }
 
@@ -49,7 +49,7 @@ html:not(.es) .es{display:none!important}
 .hz-social .soc-ig:hover{background:radial-gradient(circle at 30% 110%,#FDCB52 0%,#FD5949 40%,#D6249F 65%,#285AEB 100%)}
 .hz-social-dark a{background:rgba(255,255,255,.1);color:#fff}
 
-/* ---------- En-tête : modèle 1 du Theme Builder Lfen (logo à gauche | menu centré | langue + compte + conseiller) ---------- */
+/* ---------- En-tête : modèle 1 du Theme Builder Lfen (logo à gauche | menu centré | langue + compte) ---------- */
 .hz-wrap{max-width:1300px;margin:0 auto;padding:0 32px}
 .hz-header{position:fixed;top:0;left:0;right:0;z-index:90;font-family:var(--h-sans);color:var(--h-ink);background:#fff;border-bottom:1px solid var(--h-line);transition:background-color .3s,box-shadow .3s,border-color .3s,transform .35s}
 .hz-header.scrolled{box-shadow:0 0 20px rgba(0,0,0,.1)}
@@ -76,7 +76,6 @@ html:not(.es) .es{display:none!important}
 .hz-hd-cta svg{width:16px;height:16px}
 .hz-hd-icon{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid currentColor;border-radius:50%;color:inherit;text-decoration:none}
 .hz-hd-icon svg{width:16px;height:16px}
-.hz-hd-icon--advisor{background:var(--h-teal);border-color:var(--h-teal);color:#fff}
 .hz-burger{display:inline-flex;align-items:center;justify-content:center;padding:8px;border:1px solid #e2e8f0;border-radius:6px;background:transparent;color:inherit;cursor:pointer}
 .hz-burger svg{width:20px;height:20px}
 
@@ -147,12 +146,6 @@ body.hz-nav-open{overflow:hidden}
   .hz-hd-actions{display:flex;align-items:center;gap:8px;white-space:nowrap}
   .hz-hd-mobile,.hz-burger{display:none}
 }
-/* Bouton « Parler à un conseiller » : texte complet sur grand écran, sinon simple icône WhatsApp ronde */
-@media (min-width:1200px) and (max-width:1535.98px){
-  .hz-hd-actions .hz-hd-cta--advisor{width:38px;height:38px;padding:0;font-size:0;gap:0}
-  .hz-hd-actions .hz-hd-cta--advisor svg{width:18px;height:18px}
-  .hz-hd-nav{gap:1.25rem}
-}
 
 /* En-tête transparent sur les héros plein écran (body.hz-over), comme le mode « transparent » du Theme Builder */
 body.hz-over .hz-header:not(.scrolled){background:transparent;border-color:transparent;box-shadow:none;color:#fff}
@@ -164,6 +157,62 @@ body.hz-over .hz-header:not(.scrolled) .hz-hd-cta{box-shadow:0 1px 8px rgba(0,0,
 body.hz-over .hz-header:not(.scrolled) .hz-hd-login:hover{background:rgba(255,255,255,.15)}
 body.hz-over .hz-header:not(.scrolled) .hz-burger{border-color:rgba(255,255,255,.5)}
 
+/* ---------- Habillage moderne : barre flottante arrondie (verre dépoli), liens en pastilles ---------- */
+.hz-header{background:transparent;border-bottom:0;box-shadow:none;padding:14px 0;pointer-events:none;transition:padding .3s,transform .35s}
+.hz-header>*{pointer-events:auto}
+.hz-header.scrolled{box-shadow:none;padding:8px 0}
+.hz-hd-bar{max-width:1280px;width:calc(100% - 40px);margin:0 auto;padding:10px 12px 10px 26px;border-radius:999px;
+  background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+  border:1px solid rgba(10,79,92,.08);box-shadow:0 12px 40px -18px rgba(6,52,61,.35);transition:background-color .3s,box-shadow .3s,border-color .3s}
+.hz-header.scrolled .hz-hd-bar{background:rgba(255,255,255,.94);box-shadow:0 18px 50px -20px rgba(6,52,61,.45)}
+.hz-hd-link{padding:9px 14px;border-radius:999px;font-weight:500;transition:background-color .2s,color .2s}
+.hz-hd-link:hover{background:rgba(10,79,92,.07);color:var(--h-teal)}
+.hz-hd-link.is-active{background:var(--h-teal-l);color:var(--h-teal-d);font-weight:600}
+.hz-hd-link.is-active::after{display:none}
+.hz-hd-login{border:0;padding:10px 16px;font-size:.875rem;font-weight:600}
+.hz-hd-login:hover{background:rgba(10,79,92,.07)}
+.hz-hd-cta{padding:10px 20px;background:linear-gradient(135deg,var(--h-teal-2),var(--h-teal-d));box-shadow:0 10px 24px -10px rgba(10,79,92,.7);transition:transform .2s,box-shadow .2s}
+.hz-hd-cta:hover{background:linear-gradient(135deg,var(--h-teal),var(--h-teal-d));transform:translateY(-1px);box-shadow:0 14px 28px -10px rgba(10,79,92,.75)}
+.hz-ls-trigger{height:40px;padding:0 14px;border:0;background:rgba(10,79,92,.06)}
+.hz-ls-trigger:hover,.hz-ls.is-open .hz-ls-trigger{border:0;background:rgba(10,79,92,.12)}
+.hz-ls--icon .hz-ls-trigger{height:40px;padding:0 12px}
+.hz-hd-icon{width:40px;height:40px;border:0;background:rgba(10,79,92,.06)}
+.hz-burger{width:42px;height:42px;padding:0;border:0;border-radius:50%;background:var(--h-teal);color:#fff}
+.hz-burger svg{color:#fff}
+.hz-ls-panel{top:calc(100% + 14px);border-radius:18px;border-color:rgba(10,79,92,.08);box-shadow:0 24px 60px -20px rgba(6,52,61,.35)}
+.hz-drawer{pointer-events:auto}
+@media (min-width:1200px){
+  .hz-hd-nav{gap:.25rem;font-size:.9rem}
+  .hz-hd-sub{top:calc(100% + 16px);padding:10px;border-radius:18px;border-color:rgba(10,79,92,.08);box-shadow:0 24px 60px -20px rgba(6,52,61,.35);animation:hz-ls-pop .16s ease-out}
+  .hz-hd-sub::before{top:-18px;height:18px}
+  .hz-hd-sublink{padding:10px 14px;border-radius:12px}
+  .hz-hd-sublink:hover{background:var(--h-teal-xl)}
+}
+/* Sur les héros plein écran : barre translucide, texte blanc */
+body.hz-over .hz-header:not(.scrolled) .hz-hd-bar{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);box-shadow:none}
+body.hz-over .hz-header:not(.scrolled) .hz-hd-link{font-weight:500;text-shadow:none}
+body.hz-over .hz-header:not(.scrolled) .hz-hd-link:hover{background:rgba(255,255,255,.14);color:#fff}
+body.hz-over .hz-header:not(.scrolled) .hz-hd-link.is-active{background:rgba(255,255,255,.2);color:#fff}
+body.hz-over .hz-header:not(.scrolled) .hz-hd-login:hover{background:rgba(255,255,255,.14)}
+body.hz-over .hz-header:not(.scrolled) .hz-hd-cta{background:#fff;color:var(--h-teal-d);box-shadow:none}
+body.hz-over .hz-header:not(.scrolled) .hz-ls-trigger,body.hz-over .hz-header:not(.scrolled) .hz-hd-icon{background:rgba(255,255,255,.14)}
+body.hz-over .hz-header:not(.scrolled) .hz-burger{background:#fff;border:0}
+body.hz-over .hz-header:not(.scrolled) .hz-burger svg{color:var(--h-teal-d)}
+.hz-burger,.hz-hd-icon,.hz-ls-trigger{flex:none}
+@media (min-width:1200px) and (max-width:1365.98px){
+  .hz-hd-nav{gap:2px;font-size:.85rem}
+  .hz-hd-link{padding:8px 10px}
+  .hz-hd-login{padding:10px 12px}
+}
+@media (max-width:760px){
+  :root{--h-head-h:80px}
+  .hz-header{padding:10px 0}
+  .hz-header.scrolled{padding:6px 0}
+  .hz-header .hz-hd-bar{width:calc(100% - 20px);padding:8px 8px 8px 16px;border-radius:20px;gap:8px}
+  .hz-header .hz-brand img{height:34px;max-width:130px}
+}
+@media (max-width:374px){ .hz-header .hz-brand img{max-width:112px} .hz-hd-mobile{gap:6px} }
+
 /* fiches tour : quand la barre d'onglets se fixe, l'en-tête se retire */
 body.dtabs-stuck .hz-header{transform:translateY(-110%)}
 
@@ -173,7 +222,6 @@ body.dtabs-stuck .hz-header{transform:translateY(-110%)}
   .hz-hd-bar{gap:8px;padding-top:14px;padding-bottom:14px}
   .hz-drawer-panel{padding:24px}
 }
-@media (max-width:380px){ .hz-hd-mobile .hz-hd-icon--advisor{display:none} }
 
 /* ---------- Pied de page ---------- */
 .hz-footer{position:relative;background:var(--h-teal-d);color:rgba(255,255,255,.7);font-family:var(--h-sans);font-size:1.02rem;line-height:1.7;overflow:hidden}

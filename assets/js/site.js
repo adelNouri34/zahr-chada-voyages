@@ -89,7 +89,6 @@
     ['blog.html', 'blog', 'Blog'],
     ['contact.html', 'contact', 'Contact'],
   ];
-  const ADVISOR = T('Talk to an advisor', 'Parler à un conseiller', 'Hablar con un asesor');
 
   const headerHTML = `
   <header class="hz-header" id="hzHeader">
@@ -110,11 +109,9 @@
         ${localeHTML('pill')}
         <a href="#login" class="hz-hd-login" data-account="login">${T('Log in', 'Se connecter', 'Iniciar sesión')}</a>
         <a href="#register" class="hz-hd-cta" data-account="register">${T('Sign up', 'S’inscrire', 'Registrarse')}</a>
-        <a href="${WA}" class="hz-hd-cta hz-hd-cta--advisor" target="_blank" rel="noopener" title="WhatsApp">${icon.wa}${ADVISOR}</a>
       </div>
 
       <div class="hz-hd-mobile">
-        <a href="${WA}" class="hz-hd-icon hz-hd-icon--advisor" target="_blank" rel="noopener" aria-label="WhatsApp">${icon.wa}</a>
         ${localeHTML('icon')}
         <a href="#login" class="hz-hd-icon" data-account="login" aria-label="${'Se connecter / Log in'}">${icon.user}</a>
       </div>
@@ -140,7 +137,6 @@
             <a href="#login" data-account="login" class="hz-hd-login">${T('Log in', 'Se connecter', 'Iniciar sesión')}</a>
             <a href="#register" data-account="register" class="hz-hd-cta">${T('Sign up', 'S’inscrire', 'Registrarse')}</a>
           </div>
-          <a href="${WA}" class="hz-hd-cta hz-hd-cta--advisor" target="_blank" rel="noopener">${icon.wa}${ADVISOR}</a>
           <div class="hz-social">
             <a href="${WA}" class="soc-wa" aria-label="WhatsApp" target="_blank" rel="noopener">${icon.wa}</a>
             <a href="${FB}" class="soc-fb" aria-label="Facebook" target="_blank" rel="noopener">${icon.fb}</a>
