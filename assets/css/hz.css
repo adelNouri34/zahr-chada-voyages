@@ -375,7 +375,6 @@ a.hz-svc:hover .hz-svc-img img{transform:scale(1.06)}
 .hz-hero-badge{display:inline-flex;align-items:center;gap:10px;margin:0 0 26px;padding:8px 16px 8px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:.875rem;font-weight:600;letter-spacing:.04em;color:#fff}
 .hz-dot{width:8px;height:8px;border-radius:50%;background:#7FD6A5;box-shadow:0 0 0 4px rgba(127,214,165,.25)}
 .hz-hero h1{margin:0;color:#fff;font-size:clamp(2.7rem,6.4vw,5.6rem);font-weight:800;letter-spacing:-.035em;line-height:.98;text-transform:none}
-.hz-grad{display:block;background:linear-gradient(90deg,#F3E3BF 0%,#D9B97A 45%,#B8975A 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hz-hero-sub{margin:22px 0 18px;font-size:clamp(1.15rem,1.8vw,1.45rem);font-weight:600;font-style:normal;color:#fff}
 .hz-hero-text{max-width:620px;color:rgba(255,255,255,.82);font-size:1.05rem;font-weight:400}
 .hz-hero-text p{margin:0 0 10px}
@@ -422,3 +421,8 @@ a.hz-svc:hover .hz-svc-img img{transform:scale(1.06)}
   .hz-hero-scroll{display:none}
   .hz-video-toggle{right:18px;top:calc(var(--h-head-h) + 14px)}
 }
+
+/* Titre du héros = logo de l’agence (forme exacte du logo) */
+.hz-hero h1.hz-hero-logo{margin:0;line-height:0;font-size:0}
+.hz-hero-logo img{display:block;width:clamp(280px,46vw,640px);max-width:100%;height:auto;filter:drop-shadow(0 8px 28px rgba(0,0,0,.35))}
+@media (max-width:760px){.hz-hero-logo img{width:100%;max-width:420px}}
