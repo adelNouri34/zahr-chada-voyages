@@ -10,7 +10,7 @@
   function getLang() {
     const q = new URLSearchParams(location.search).get('lang');
     if (q === 'fr' || q === 'en') return q;
-    try { const s = localStorage.getItem('zc-lang'); if (s) return s; } catch (e) {}
+    try { const s = localStorage.getItem('zc-lang'); if (s === 'fr' || s === 'en') return s; } catch (e) {}
     return (navigator.language || 'en').toLowerCase().startsWith('fr') ? 'fr' : 'en';
   }
   let lang = getLang();
@@ -47,51 +47,91 @@
     wa: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.1z"/></svg>',
   };
 
-  /* ---------- Header ---------- */
+  /* ---------- Header (same form as version 2: logo | centred menu | language + account) ---------- */
   const page = document.body.dataset.page || '';
-  const cur = p => (p === page ? ' class="current"' : '');
+  const cur = p => (p === page ? ' aria-current="page"' : '');
+  const LANGS = ['en', 'fr'];
+  const LANG_NAMES = { en: 'English', fr: 'Français' };
+  const globe = '<svg class="hz-ls-globe" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 12h17M12 3.5c2.2 2.4 3.5 5.3 3.5 8.5s-1.3 6.1-3.5 8.5M12 3.5C9.8 5.9 8.5 8.8 8.5 12s1.3 6.1 3.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  const localeHTML = variant => `
+          <div class="hz-ls hz-ls--${variant}">
+            <button type="button" class="hz-ls-trigger" aria-haspopup="dialog" aria-expanded="false" aria-label="Language / Langue">
+              ${globe}<span class="hz-ls-current"></span>${variant === 'pill' ? '<svg class="hz-ls-chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : ''}
+            </button>
+            <div class="hz-ls-backdrop" hidden></div>
+            <div class="hz-ls-panel" role="dialog" aria-label="Language / Langue" hidden>
+              <div class="hz-ls-head"><strong>${T('Language', 'Langue')}</strong><button type="button" class="hz-ls-close" aria-label="Close / Fermer"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+              <ul class="hz-ls-list">
+                ${LANGS.map(l => `<li><button type="button" class="hz-ls-opt" data-lang="${l}" lang="${l}"><span class="hz-ls-badge">${l.toUpperCase()}</span><span class="hz-ls-name">${LANG_NAMES[l]}</span><svg class="hz-ls-check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 5 5L20 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>`).join('')}
+              </ul>
+            </div>
+          </div>`;
+
+  const SUB = [...SERVICES.map(s => [`services.html#${s[0]}`, T(s[1], s[2])]), ['umrah.html', T('Umrah &amp; Hajj', 'Omra &amp; Hajj')]];
+  const NAV = [
+    ['tours.html', 'tours', T('Journeys', 'Voyages')],
+    ['agencies.html', 'agencies', T('For Agencies', 'Pour les agences')],
+    ['blog.html', 'blog', 'Blog'],
+    ['about.html', 'about', T('About', 'À propos')],
+    ['contact.html', 'contact', 'Contact'],
+  ];
 
   const headerHTML = `
-  <header class="site"><div class="wrap">
-    <a class="brand" href="index.html" aria-label="Zahr Chada – Your travel partner in Morocco"><img src="${MEDIA}/assets/site/img/logo-teal.svg" alt="Zahr Chada – Your travel partner in Morocco"></a>
-    <nav class="main" id="nav">
-      <div class="dd">
-        <a href="services.html"${cur('services')}>Services ▾</a>
-        <div class="dd-menu">
-          ${SERVICES.map(s => `<a href="services.html#${s[0]}"><b>${T(s[1], s[2])}</b><small>${T(s[3], s[4])}</small></a>`).join('')}
-          <a href="umrah.html"><b>${T('Umrah &amp; Hajj', 'Omra &amp; Hajj')}</b><small>${T('Accompanied packages', 'Forfaits accompagnés')}</small></a>
-          <a href="services.html" class="dd-all">${T('See all our services', 'Voir tous nos services')} →</a>
+  <header class="hz-header" id="hzHeader">
+    <div class="hz-wrap hz-hd-bar">
+      <a class="hz-brand" href="index.html" aria-label="Zahr Chada – Your travel partner in Morocco"><img class="hz-logo-w" src="${MEDIA}/assets/site/img/logo-blanc.svg" alt=""><img class="hz-logo-c" src="${MEDIA}/assets/site/img/logo-teal.svg" alt="Zahr Chada – Your travel partner in Morocco"></a>
+
+      <nav class="hz-hd-nav" aria-label="Menu">
+        <div class="hz-hd-item">
+          <a href="services.html" class="hz-hd-link${page === 'services' ? ' is-active' : ''}"${cur('services')}>Services<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="hz-hd-sub">
+            ${SUB.map(s => `<a href="${s[0]}" class="hz-hd-sublink">${s[1]}</a>`).join('')}
+          </div>
+        </div>
+        ${NAV.map(n => `<div class="hz-hd-item"><a href="${n[0]}" class="hz-hd-link${page === n[1] ? ' is-active' : ''}"${cur(n[1])}>${n[2]}</a></div>`).join('')}
+      </nav>
+
+      <div class="hz-hd-actions">
+        ${localeHTML('pill')}
+        <a href="#login" class="hz-hd-login" data-account="login">${T('Log in', 'Se connecter')}</a>
+        <a href="#register" class="hz-hd-cta" data-account="register">${T('Sign up', 'S’inscrire')}</a>
+      </div>
+
+      <div class="hz-hd-mobile">
+        ${localeHTML('icon')}
+        <a href="#login" class="hz-hd-icon" data-account="login" aria-label="Log in / Se connecter">${icon.user}</a>
+      </div>
+
+      <button type="button" class="hz-burger" aria-label="Menu" aria-controls="hzDrawer" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+    </div>
+
+    <div class="hz-drawer" id="hzDrawer" hidden>
+      <div class="hz-drawer-panel">
+        <div class="hz-drawer-head">
+          <span>Menu</span>
+          <button type="button" class="hz-drawer-close" aria-label="Close / Fermer"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        </div>
+        <nav class="hz-drawer-nav" aria-label="Menu">
+          <div>
+            <a href="services.html"${cur('services')}>Services</a>
+            <div class="hz-drawer-sub">${SUB.map(s => `<a href="${s[0]}">${s[1]}</a>`).join('')}</div>
+          </div>
+          ${NAV.map(n => `<div><a href="${n[0]}"${cur(n[1])}>${n[2]}</a></div>`).join('')}
+        </nav>
+        <div class="hz-drawer-foot">
+          <div class="hz-drawer-account">
+            <a href="#login" data-account="login" class="hz-hd-login">${T('Log in', 'Se connecter')}</a>
+            <a href="#register" data-account="register" class="hz-hd-cta">${T('Sign up', 'S’inscrire')}</a>
+          </div>
+          <div class="hz-social">
+            <a href="${WA}" class="soc-wa" aria-label="WhatsApp" target="_blank" rel="noopener">${icon.wa}</a>
+            <a href="${FB}" class="soc-fb" aria-label="Facebook" target="_blank" rel="noopener">${icon.fb}</a>
+            <a href="${IG}" class="soc-ig" aria-label="Instagram" target="_blank" rel="noopener">${icon.ig}</a>
+          </div>
         </div>
       </div>
-      <a href="tours.html"${cur('tours')}>${T('Journeys', 'Voyages')}</a>
-      <a href="agencies.html"${cur('agencies')}>${T('For Agencies', 'Pour les agences')}</a>
-      <a href="blog.html"${cur('blog')}>Blog</a>
-      <a href="about.html"${cur('about')}>${T('About', 'À propos')}</a>
-      <a href="contact.html"${cur('contact')}>Contact</a>
-      <div class="nav-account">
-        <a href="#login" data-account="login" class="nav-account-alt">${T('Log in', 'Se connecter')}</a>
-        <a href="#register" data-account="register" class="nav-account-cta">${T('Sign up', 'S’inscrire')}</a>
-      </div>
-      <div class="nav-social">
-        <a href="${WA}" class="soc-wa" aria-label="WhatsApp" target="_blank" rel="noopener">${icon.wa}</a>
-        <a href="${FB}" class="soc-fb" aria-label="Facebook" target="_blank" rel="noopener">${icon.fb}</a>
-        <a href="${IG}" class="soc-ig" aria-label="Instagram" target="_blank" rel="noopener">${icon.ig}</a>
-      </div>
-    </nav>
-    <div class="head-actions">
-      <div class="head-social">
-        <a href="${WA}" class="soc-wa" aria-label="WhatsApp" target="_blank" rel="noopener">${icon.wa}</a>
-        <a href="${FB}" class="soc-fb" aria-label="Facebook" target="_blank" rel="noopener">${icon.fb}</a>
-        <a href="${IG}" class="soc-ig" aria-label="Instagram" target="_blank" rel="noopener">${icon.ig}</a>
-      </div>
-      <div class="lang" role="group" aria-label="Language">
-        <button type="button" data-lang="en">EN</button><button type="button" data-lang="fr">FR</button>
-      </div>
-      <a href="#login" class="head-login" data-account="login" aria-label="Log in / Se connecter">${icon.user}<span class="lbl">${T('Log in', 'Se connecter')}</span></a>
-      <a href="#register" class="head-signup" data-account="register">${T('Sign up', 'S’inscrire')}</a>
-      <button class="burger" aria-label="Menu" aria-controls="nav" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
-  </div></header>`;
+  </header>`;
 
   /* ---------- Footer ---------- */
   const footerHTML = `
@@ -212,7 +252,7 @@
 
   const ctaHTML = `
   <section class="cta-video">
-    <img src="${MEDIA}/assets/site/img/dunes-merzouga.webp" alt="Dunes of Merzouga at sunset" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+    ${page === 'home' ? '<video muted loop playsinline preload="none" data-src="https://videos.pexels.com/video-files/39890022/17014402_1280_720_30fps.mp4" poster="https://images.unsplash.com/photo-1770970389629-86cac3ef3e12?auto=format&fit=crop&w=1600&q=70" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>' : '<img src="${MEDIA}/assets/site/img/dunes-merzouga.webp" alt="Dunes of Merzouga at sunset" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">'}
     <div class="wrap reveal">
       <h2>${T('Morocco becomes more than a destination. <em>It becomes a story.</em>', 'Le Maroc devient plus qu’une destination. <em>Il devient une histoire.</em>')}</h2>
       <div class="acts">
@@ -278,7 +318,8 @@
     lang = l;
     root.classList.toggle('fr', l === 'fr');
     root.lang = l;
-    document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('active', b.dataset.lang === l));
+    document.querySelectorAll('[data-lang]').forEach(b => { b.classList.toggle('is-on', b.dataset.lang === l); b.setAttribute('aria-current', b.dataset.lang === l ? 'true' : 'false'); });
+    document.querySelectorAll('.hz-ls-current').forEach(c => { c.textContent = l.toUpperCase(); });
     const t = document.querySelector('title');
     if (t) {
       if (!t.dataset.en) t.dataset.en = t.textContent;
@@ -287,7 +328,7 @@
     document.querySelectorAll('[data-ph-en]').forEach(i => { i.placeholder = l === 'fr' ? i.dataset.phFr : i.dataset.phEn; });
     try { localStorage.setItem('zc-lang', l); } catch (e) {}
   }
-  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
   setLang(lang);
 
   /* ---------- Colour mode switch ---------- */
@@ -317,7 +358,7 @@
   function accClose() { acc.hidden = true; document.body.style.overflow = ''; }
   document.querySelectorAll('[data-account]').forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
-    document.getElementById('nav')?.classList.remove('open');
+    if (!drawer.hidden) closeNav();
     accOpen(a.dataset.account);
   }));
   acc.querySelectorAll('[data-acc-tab]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); accTab(b.dataset.accTab); }));
@@ -331,14 +372,41 @@
     acc.querySelector('.acc-ok').hidden = false;
   }));
 
-  /* ---------- Mobile nav ---------- */
-  const burger = document.querySelector('.burger');
-  const nav = document.getElementById('nav');
-  burger.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
-    burger.setAttribute('aria-expanded', open);
+  /* ---------- Mobile menu: full-screen drawer (as in version 2) ---------- */
+  const burger = document.querySelector('.hz-burger');
+  const drawer = document.getElementById('hzDrawer');
+  function closeNav() { drawer.hidden = true; drawer.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); document.body.classList.remove('hz-nav-open'); }
+  function openNav() { drawer.hidden = false; requestAnimationFrame(() => drawer.classList.add('open')); burger.setAttribute('aria-expanded', 'true'); document.body.classList.add('hz-nav-open'); }
+  burger.addEventListener('click', openNav);
+  drawer.querySelector('.hz-drawer-close').addEventListener('click', closeNav);
+  drawer.querySelectorAll('a:not([data-account])').forEach(a => a.addEventListener('click', closeNav));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.hidden) closeNav(); });
+  addEventListener('resize', () => { if (innerWidth >= 1200 && !drawer.hidden) closeNav(); });
+
+  /* ---------- Language selector: panel (desktop) or bottom sheet (mobile) ---------- */
+  const lsAll = [...document.querySelectorAll('.hz-ls')];
+  function lsClose(ls) { ls.classList.remove('is-open'); ls.querySelector('.hz-ls-panel').hidden = true; ls.querySelector('.hz-ls-backdrop').hidden = true; ls.querySelector('.hz-ls-trigger').setAttribute('aria-expanded', 'false'); }
+  lsAll.forEach(ls => {
+    const trig = ls.querySelector('.hz-ls-trigger');
+    trig.addEventListener('click', e => {
+      e.stopPropagation();
+      const open = !ls.classList.contains('is-open');
+      lsAll.forEach(lsClose);
+      if (open) { ls.classList.add('is-open'); ls.querySelector('.hz-ls-panel').hidden = false; ls.querySelector('.hz-ls-backdrop').hidden = false; trig.setAttribute('aria-expanded', 'true'); }
+    });
+    ls.querySelector('.hz-ls-close').addEventListener('click', () => lsClose(ls));
+    ls.querySelector('.hz-ls-backdrop').addEventListener('click', () => lsClose(ls));
+    ls.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => lsClose(ls)));
   });
-  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+  document.addEventListener('click', e => { if (!e.target.closest('.hz-ls')) lsAll.forEach(lsClose); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') lsAll.forEach(lsClose); });
+
+  /* ---------- Header: transparent over full-screen photo heroes, white once scrolled ---------- */
+  const hzHeader = document.getElementById('hzHeader');
+  if (document.querySelector('.vhero, .phero, .blog-article-hero')) document.body.classList.add('hz-over');
+  const onScroll = () => hzHeader.classList.toggle('scrolled', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
   /* ---------- Reveal on scroll ---------- */
   const reveals = document.querySelectorAll('.reveal');
