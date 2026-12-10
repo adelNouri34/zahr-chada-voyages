@@ -448,6 +448,7 @@ a.hz-svc:hover .hz-svc-img img{transform:scale(1.06)}
 .zs-eye::before{content:"";width:42px;height:2px;background:#B8975A}
 .zs .zs-h{font-size:clamp(38px,4.6vw,64px);line-height:1.05;font-weight:800;margin:0 0 20px;max-width:680px;letter-spacing:-.02em;color:#fff}
 .zs .zs-h em{font-style:normal;color:#B8975A}
+.zs h2.zs-h{font-size:clamp(32px,3.6vw,52px);max-width:760px;line-height:1.1}
 .zs-txt p{font-size:18px;line-height:1.6;color:#E6F0F1;max-width:520px;margin:0 0 30px}
 .zs-meta{display:flex;gap:26px;margin-bottom:34px;font-size:14px;color:#E9DCC4}
 .zs-meta span b{color:#fff;font-size:15px;display:block}
@@ -472,7 +473,8 @@ a.hz-svc:hover .hz-svc-img img{transform:scale(1.06)}
   .zs-slide::after{background:linear-gradient(0deg,rgba(6,52,61,.95) 10%,rgba(6,52,61,.45) 100%)}
 }
 @media (max-width:600px){
-  .zs{min-height:700px}
+  .zs h2.zs-h{font-size:28px}
+  .zs{min-height:840px}
   .zs-txt{padding:110px 20px 150px}
   .zs-bar{bottom:96px}
   .zs-bar .zs-in{padding:0 20px}

@@ -22,7 +22,25 @@ Version 2 was chosen by the client. Each version is kept on its own branch: **ve
 - **Content:**
   - the version 1 texts are kept;
   - the new texts from sections 2 and 3 of the client report are added (positioning, languages and structure, plus new content page by page);
-  - the B2B pitch moves to agencies.html.
+- **Client's changes (December 2026):**
+  - **Direct travellers only:** the site is for individuals, families, groups and Umrah pilgrims.
+    - agencies.html, the « Réceptif au Maroc » menu link, the B2B bands, the agency option in the form and every mention of foreign agencies or tour operators are removed.
+    - « Tourisme réceptif au Maroc » is renamed « Séjours au Maroc » (same #receptif anchor).
+  - **Agréments:**
+    - Agency licensed by the Ministry of Tourism (ODV decision 30162) and member of ARVMS.
+    - Shown in the home agency section, on About, in the footer of every page and in the Schema.org data.
+    - The official logos are not in the project yet: icon badges are used until the client sends them.
+  - **Home page, in the client's order:**
+    - slider: hero (the only h1) plus the 3 univers Agafay, Atlas and Omra (h2);
+    - agency presentation;
+    - Nos engagements 01–04;
+    - Nos formules (3 cards);
+    - experiences and destinations;
+    - process;
+    - the philosophy quote, which replaces « Vos mains, vos yeux et votre cœur au Maroc »;
+    - blog;
+    - an FAQ with 4 questions just before the footer, with FAQPage data.
+  - **Head tags:** the home title and meta description are the client's exact texts. The client wrote in French; the English and Spanish versions are our translation.
 - **Agency identity (SEO):** "agence de voyages à Marrakech" and "agence réceptive au Maroc" appear in titles, meta descriptions, hreflang fr/en/es, Open Graph and the Schema.org TravelAgency data.
 - **WhatsApp:** +212 6 64 00 03 35 and +212 6 64 29 28 90, replacing the old number everywhere.
 - **Media:**

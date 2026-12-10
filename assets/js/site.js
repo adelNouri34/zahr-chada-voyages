@@ -42,7 +42,7 @@
   const SERVICES = [
     ['organises', 'Organised trips', 'Voyages organisés', 'Viajes organizados', 'Ready-made programmes, travel with peace of mind', 'Des programmes préparés pour voyager en toute sérénité', 'Programas preparados para viajar con tranquilidad'],
     ['sur-mesure', 'Tailor-made trips', 'Voyages sur mesure', 'Viajes a medida', 'Your wishes, your pace, your budget', 'Vos envies, votre rythme, votre budget', 'Sus deseos, su ritmo, su presupuesto'],
-    ['receptif', 'Inbound tourism in Morocco', 'Tourisme réceptif au Maroc', 'Turismo receptivo en Marruecos', 'Circuits, hotels, transfers, excursions', 'Circuits, hébergements, transferts, excursions', 'Circuitos, alojamientos, traslados, excursiones'],
+    ['receptif', 'Stays in Morocco', 'Séjours au Maroc', 'Estancias en Marruecos', 'Circuits, hotels, transfers, excursions', 'Circuits, hébergements, transferts, excursions', 'Circuitos, alojamientos, traslados, excursiones'],
     ['affaires', 'Business &amp; corporate travel', 'Voyages d’affaires et entreprises', 'Viajes de negocios y empresas', 'Tickets, seminars, incentives, events', 'Billetterie, séminaires, incentives, événements', 'Billetes, seminarios, incentivos, eventos'],
     ['excursions', 'Excursions &amp; discoveries', 'Excursions et découvertes', 'Excursiones y descubrimientos', 'Day trips and multi-day getaways', 'Escapades à la journée ou sur plusieurs jours', 'Escapadas de un día o de varios días'],
     ['omra', 'Umrah &amp; spiritual journeys', 'Omra et voyages spirituels', 'Umrah y viajes espirituales', 'Preparation, services and support', 'Préparation, prestations et accompagnement', 'Preparación, servicios y acompañamiento'],
@@ -84,7 +84,6 @@
 
   const NAV = [
     ['tours.html', 'tours', T('Destinations', 'Destinations', 'Destinos')],
-    ['agencies.html', 'agencies', T('Inbound Morocco · DMC', 'Réceptif au Maroc', 'Receptivo en Marruecos')],
     ['about.html', 'about', T('About us', 'À propos', 'Quiénes somos')],
     ['blog.html', 'blog', 'Blog'],
     ['contact.html', 'contact', 'Contact'],
@@ -154,7 +153,7 @@
       <div class="hz-foot-top">
         <div class="hz-foot-brand">
           <img src="${MEDIA}/assets/site/img/logo-blanc.svg" alt="Zahr Chada Voyages" class="hz-foot-logo">
-          <p>${T('Travel agency in Marrakech: trips in Morocco and abroad, and an inbound service for travel agencies and tour operators.', 'Agence de voyages à Marrakech : voyages au Maroc et à l’international, et activité réceptive pour les agences et tour-opérateurs.', 'Agencia de viajes en Marrakech: viajes por Marruecos y al extranjero, y servicio receptivo para agencias y turoperadores.')}</p>
+          <p>${T('Licensed travel agency in Marrakech: trips in Morocco and abroad, tailor-made tours, desert excursions and Umrah.', 'Agence de voyages agréée à Marrakech : voyages au Maroc et à l’international, circuits sur mesure, excursions dans le désert et Omra.', 'Agencia de viajes autorizada en Marrakech: viajes por Marruecos y al extranjero, circuitos a medida, excursiones al desierto y Umrah.')}</p>
           <div class="hz-social hz-social-dark">
             <a href="${WA}" class="soc-wa" aria-label="WhatsApp" target="_blank" rel="noopener">${icon.wa}</a>
             <a href="${FB}" class="soc-fb" aria-label="Facebook" target="_blank" rel="noopener">${icon.fb}</a>
@@ -168,7 +167,6 @@
         <div class="hz-foot-col">
           <h4>${T('The agency', 'L’agence', 'La agencia')}</h4>
           <ul>
-            <li><a href="agencies.html">${T('Inbound Morocco · DMC', 'Réceptif au Maroc', 'Receptivo en Marruecos')}</a></li>
             <li><a href="tours.html">${T('Destinations &amp; experiences', 'Destinations et expériences', 'Destinos y experiencias')}</a></li>
             <li><a href="about.html">${T('About us', 'À propos de nous', 'Quiénes somos')}</a></li>
             <li><a href="blog.html">Blog</a></li>
@@ -196,6 +194,10 @@
           <p class="hz-news-ok" hidden>${T('Thank you, you are subscribed.', 'Merci, votre inscription est enregistrée.', 'Gracias, su suscripción está registrada.')}</p>
         </form>
       </div>
+      <ul class="hz-foot-trust" aria-label="Agréments">
+        <li><span class="hz-trust-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><span><b>${T('Travel agency licensed by the Ministry of Tourism', 'Agence de voyages agréée par le Ministère du Tourisme', 'Agencia de viajes autorizada por el Ministerio de Turismo')}</b><small>${T('Operating licence · ODV decision 30162', 'Autorisation d’exercice · Décision ODV 30162', 'Autorización de ejercicio · Decisión ODV 30162')}</small></span></li>
+        <li><span class="hz-trust-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.4"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M15 15.2c.6-.2 1.3-.3 2-.3 2.4 0 4 1.6 4 4.1"/></svg></span><span><b>${T('Member of ARVMS', 'Membre de l’ARVMS', 'Miembro de la ARVMS')}</b><small>${T('Regional Association of Travel Agencies of Marrakech-Safi', 'Association Régionale des Agences de Voyages de Marrakech-Safi', 'Asociación Regional de Agencias de Viajes de Marrakech-Safi')}</small></span></li>
+      </ul>
       <div class="hz-foot-bottom">
         <span>© 2026 Zahr Chada Voyages · ${T('Travel agency in Marrakech', 'Agence de voyages à Marrakech', 'Agencia de viajes en Marrakech')}</span>
         <span><a href="legal.html">${T('Legal notice', 'Mentions légales', 'Aviso legal')}</a> · <a href="credits.html">${T('Photo credits', 'Crédits photos', 'Créditos fotográficos')}</a></span>
@@ -211,7 +213,7 @@
   </div>`;
 
   /* ---------- Blocs partagés (data-include="…") ---------- */
-  const OPTS = [...SERVICES.map(s => [s[0], s[1], s[2], s[3]]), ['agence', 'Travel agency / Tour operator', 'Agence / Tour-opérateur', 'Agencia / Turoperador'], ['autre', 'Other request', 'Autre demande', 'Otra solicitud']];
+  const OPTS = [...SERVICES.map(s => [s[0], s[1], s[2], s[3]]), ['autre', 'Other request', 'Autre demande', 'Otra solicitud']];
   const formHTML = `
   <form class="hz-form" id="form" novalidate>
     <div class="hz-field hz-field-full">
@@ -220,11 +222,6 @@
         <option value="" data-en="Select your request" data-fr="Sélectionnez votre demande" data-es="Seleccione su solicitud">Sélectionnez votre demande</option>
         ${OPTS.map(o => `<option value="${o[0]}" data-en="${o[1].replace('&amp;', '&')}" data-fr="${o[2].replace('&amp;', '&')}" data-es="${o[3].replace('&amp;', '&')}">${o[2]}</option>`).join('')}
       </select>
-    </div>
-    <div class="hz-b2b" hidden>
-      <div class="hz-field"><label for="f-agency">${T('Agency name *', 'Nom de l’agence *', 'Nombre de la agencia *')}</label><input id="f-agency" name="agency" autocomplete="organization"></div>
-      <div class="hz-field"><label for="f-country">${T('Country *', 'Pays *', 'País *')}</label><input id="f-country" name="country" autocomplete="country-name"></div>
-      <div class="hz-field hz-field-full"><label for="f-volume">${T('Estimated volume', 'Volume estimé', 'Volumen estimado')}</label><input id="f-volume" name="volume" data-ph-en="e.g. 10 groups a year, 300 travellers" data-ph-fr="ex. 10 groupes par an, 300 voyageurs" data-ph-es="p. ej. 10 grupos al año, 300 viajeros"></div>
     </div>
     <div class="hz-field"><label for="f-name">${T('Full name *', 'Nom complet *', 'Nombre completo *')}</label><input id="f-name" name="name" required autocomplete="name"></div>
     <div class="hz-field"><label for="f-phone">${T('Phone / WhatsApp *', 'Téléphone / WhatsApp *', 'Teléfono / WhatsApp *')}</label><input id="f-phone" name="phone" type="tel" required autocomplete="tel"></div>
@@ -540,18 +537,9 @@
   const form = document.getElementById('form');
   if (form) {
     const type = form.querySelector('#f-type');
-    const b2b = form.querySelector('.hz-b2b');
-    const syncType = () => {
-      const pro = type.value === 'agence';
-      b2b.hidden = !pro;
-      form.querySelector('#f-agency').required = pro;
-      form.querySelector('#f-country').required = pro;
-    };
-    type.addEventListener('change', syncType);
     const qp = new URLSearchParams(location.search);
     const preset = qp.get('type') || qp.get('service') || form.closest('[data-form-type]')?.dataset.formType || '';
     if (preset && [...type.options].some(o => o.value === preset)) type.value = preset;
-    syncType();
     if (qp.get('dest')) form.querySelector('#f-dest').value = qp.get('dest');
     form.addEventListener('submit', e => {
       e.preventDefault();
@@ -565,7 +553,6 @@
       if (!ok) { form.querySelector('.is-invalid input, .is-invalid select')?.focus(); return; }
       document.getElementById('formOk').hidden = false;
       form.reset();
-      syncType();
-    });
+      });
   }
 })();
