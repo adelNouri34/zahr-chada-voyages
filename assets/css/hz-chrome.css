@@ -251,12 +251,15 @@ body.dtabs-stuck .hz-header{transform:translateY(-110%)}
 
 /* Agréments (pied de page) */
 .hz-foot-trust{list-style:none;margin:0;padding:22px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;border-top:1px solid rgba(255,255,255,.12)}
-.hz-foot-trust li{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
-.hz-trust-ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(233,220,196,.14);color:var(--h-gold-l)}
-.hz-trust-ic svg{width:24px;height:24px}
+.hz-foot-trust li{display:flex;align-items:center;gap:18px;padding:14px 18px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.hz-trust-logo{flex:none;display:flex;align-items:center;padding-right:18px;border-right:1px solid rgba(255,255,255,.14)}
+.hz-trust-logo img{display:block;height:auto}
+.hz-trust-logo--min img{width:210px}
+.hz-trust-logo--ara img{width:50px}
 .hz-foot-trust b{display:block;color:#fff;font-weight:600;font-size:.95rem}
 .hz-foot-trust small{display:block;margin-top:2px;color:rgba(255,255,255,.65);font-size:.875rem}
 @media (max-width:760px){.hz-foot-trust{grid-template-columns:1fr}}
+@media (max-width:480px){.hz-foot-trust li{flex-wrap:wrap;gap:12px}.hz-trust-logo{padding-right:0;border-right:0}.hz-trust-logo--min img{width:220px}}
 
 /* ---------- WhatsApp flottant (deux numéros) ---------- */
 .hz-wa{position:fixed;right:22px;bottom:22px;z-index:85;font-family:var(--h-sans)}
